@@ -91,6 +91,42 @@ h1,h2,h3,p{margin:0}
 .pixdot{width:7px;height:7px;display:inline-block}
 .world-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:7px 12px;background:#0a1211;font-family:var(--mono);font-size:10.5px;color:var(--muted);line-height:1.5}
 .world-foot b{color:#c8d9d2;font-weight:700}
+.map-expand{position:absolute;right:10px;bottom:10px;z-index:5;display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:5px 9px;border:2px solid rgba(49,71,67,.95);background:rgba(6,11,10,.84);color:var(--ink);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.03em;line-height:1;box-shadow:2px 2px 0 rgba(0,0,0,.5);backdrop-filter:blur(3px);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.map-expand:hover{background:#162622;border-color:#5d847c;color:#fff}
+.map-expand:active{transform:translate(2px,2px);box-shadow:0 0 0 rgba(0,0,0,.5)}
+.map-expand:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.map-expand svg{width:12px;height:12px;display:block;flex:0 0 auto}
+
+/* ---------- fullscreen map ---------- */
+html.map-full-open,html.map-full-open body{overflow:hidden;overscroll-behavior:none}
+.map-full{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;width:100vw;height:100vh;height:100dvh;background:#050908;line-height:1.45}
+.mf-bar{position:relative;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 12px;background:linear-gradient(180deg,#13201d,#0a1211);border-bottom:2px solid var(--line2);box-shadow:0 3px 0 rgba(0,0,0,.35);flex:0 0 auto}
+.mf-title{display:flex;flex-direction:column;gap:2px;min-width:0;flex:0 1 auto;margin-right:2px}
+.mf-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;font-weight:800;color:var(--lime);text-transform:uppercase;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.mf-kicker::before{content:"";width:6px;height:6px;background:var(--lime);box-shadow:2px 2px 0 #27411a;flex:0 0 auto}
+#mfTime{font-family:var(--mono);font-size:10px;color:var(--muted);white-space:nowrap}
+.mf-tools{display:flex;align-items:center;gap:5px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:1px}
+.mf-tools::-webkit-scrollbar{display:none}
+.mf-tools .tool-btn{flex:0 0 auto;flex-direction:row;min-height:34px;padding:6px 8px;gap:5px;font-size:10px;white-space:nowrap;box-shadow:2px 2px 0 var(--shadow)}
+.mf-tools .tool-btn .ico{width:15px;height:15px}
+.mf-tools .tool-btn br{display:none}
+.mf-zoom{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.mf-zoom button{min-width:32px;padding:5px 8px;min-height:32px}
+#mfZoomVal{font-family:var(--mono);font-size:11px;font-weight:800;color:var(--ink);min-width:46px;text-align:center;font-variant-numeric:tabular-nums}
+.mf-close{flex:0 0 auto;min-height:32px;padding:6px 10px;gap:5px}
+.mf-stage{position:relative;flex:1 1 auto;min-width:0;min-height:0;overflow:hidden;background:#050908}
+#mfCanvas{position:absolute;inset:0;display:block;width:100%;height:100%;background:#050908;touch-action:none;cursor:grab;outline:none}
+#mfCanvas.dragging{cursor:grabbing !important}
+.mf-hint{position:absolute;left:12px;bottom:12px;z-index:4;display:flex;flex-direction:column;align-items:flex-start;gap:4px;max-width:min(760px,calc(100% - 24px));pointer-events:none;font-family:var(--mono);font-size:10.5px;line-height:1.45}
+#mfToolHint{background:rgba(6,11,10,.84);border:2px solid rgba(49,71,67,.9);padding:5px 8px;color:#e2efe9;box-shadow:2px 2px 0 rgba(0,0,0,.45);backdrop-filter:blur(3px);max-width:100%}
+.mf-gestures{background:rgba(6,11,10,.74);border:1px solid rgba(49,71,67,.65);padding:3px 7px;color:var(--muted);max-width:100%}
+.map-full .inspector{position:absolute;top:12px;right:12px;z-index:6;width:min(320px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;box-shadow:6px 6px 0 rgba(0,0,0,.65)}
+.map-full .inspector:not(.has-sel){display:none}
+.ins-head-right{display:flex;align-items:center;gap:5px;min-width:0}
+.ins-unpick{display:none;appearance:none;width:24px;height:24px;padding:0;border:2px solid var(--line2);background:#0a1211;color:var(--ink);font-family:var(--mono);font-size:14px;font-weight:800;line-height:1;align-items:center;justify-content:center;flex:0 0 auto;box-shadow:2px 2px 0 var(--shadow)}
+.ins-unpick:hover{background:#1a2a26;border-color:#5b7c75}
+.ins-unpick:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.map-full .ins-unpick{display:inline-flex}
 
 /* ---------- tools ---------- */
 .tools-panel{padding:0}
@@ -267,6 +303,21 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   .gene{grid-template-columns:86px minmax(0,1fr) 54px;font-size:10px}
   .log-list{max-height:250px}
   .foot{font-size:9.5px}
+  .map-expand{padding:4px 7px;font-size:9.5px;right:7px;bottom:7px}
+  .mf-bar{padding:7px 8px;gap:6px}
+  .mf-title{flex:0 1 auto;margin-right:auto}
+  #mfTime{display:none}
+  .mf-tools{order:5;flex:1 1 100%;gap:4px;overflow:visible;flex-wrap:wrap}
+  .mf-tools .tool-btn{min-height:32px;padding:5px 7px;font-size:9.5px}
+  .mf-zoom button{padding:5px 7px}
+  #mfZoomVal{min-width:42px;font-size:10px}
+  .mf-close{padding:5px 8px;font-size:11px}
+  .mf-close .txt{display:none}
+  .map-full .inspector{top:auto;left:8px;right:8px;bottom:64px;width:auto;max-height:48%}
+  .mf-hint{left:8px;bottom:8px;max-width:calc(100% - 16px);font-size:9.5px}
+}
+@media (max-width:820px){
+  .mf-gestures{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
 </style>
@@ -310,7 +361,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   <div class="main-col">
     <section class="panel world-panel" aria-label="Simulationswelt">
       <div class="world-frame">
-        <canvas id="world" class="px" width="480" height="288" tabindex="0" role="img" aria-label="Gitterwelt mit Wiese, Wasser und Fels. Klicke auf eine Kreatur, um sie zu untersuchen."></canvas>
+        <canvas id="world" class="px" width="480" height="288" tabindex="0" role="img" aria-label="Gitterwelt mit Wiese, Wasser und Fels. Klicke auf die Karte, um sie im Vollbild zu öffnen."></canvas>
         <div class="hud" aria-hidden="true">
           <div class="hud-chip season-spring" id="hudTimeChip"><i class="dot"></i><span id="hudTime">Tag 1 · Frühling · 07:12</span></div>
           <div class="hud-right">
@@ -322,9 +373,12 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
             </div>
           </div>
         </div>
+        <button class="map-expand" id="btnMapFull" type="button" title="Karte im Vollbild öffnen" aria-label="Karte im Vollbild öffnen">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M1 1h4v2H3v2H1V1zm6 0h4v4H9V3H7V1zM1 7h2v2h2v2H1V7zm8 0h2v4H7V9h2V7z"/></svg><span>Vollbild</span>
+        </button>
       </div>
       <div class="world-foot">
-        <span><b>Klick</b> untersucht Kreaturen · <b>Ziehen</b> wirkt mit Futter und Fels</span>
+        <span><b>Klick</b> öffnet die Vollbildkarte · <b>Kreatur</b> anklicken zeigt ihre Gene · <b>Werkzeug</b> wirkt direkt</span>
         <span id="worldMeta">120 × 72 Felder · 1 Schritt = 1/60 s</span>
       </div>
     </section>
@@ -388,8 +442,8 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   </div>
 
   <aside class="rail" aria-label="Details und Protokoll">
-    <section class="panel inspector" aria-label="Kreatur-Inspektor">
-      <div class="panel-head"><h2>Kreatur</h2><span class="badge" id="insBadge">Keine Auswahl</span></div>
+    <section class="panel inspector" id="inspectorPanel" aria-label="Kreatur-Inspektor">
+      <div class="panel-head"><h2>Kreatur</h2><span class="ins-head-right"><span class="badge" id="insBadge">Keine Auswahl</span><button class="ins-unpick" id="btnInsClose" type="button" title="Auswahl aufheben" aria-label="Auswahl aufheben">×</button></span></div>
       <div class="insp-body">
         <div class="ins-empty" id="insEmpty"><div class="mini-pix">?</div><span>Klicke oder tippe auf eine Kreatur in der Welt. Dann siehst du ihre Gene, Energie und Generation.</span></div>
         <div class="ins-card" id="insCard" hidden>
@@ -434,6 +488,27 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   <span><b>PIXEL LIFE</b> · Deterministische Ökosystem-Simulation · 120 × 72 Gitter · feste Schritte mit 60 Hz</span>
   <span>Offline-fähig · keine Bibliotheken · <b>Leertaste</b> pausiert</span>
 </footer>
+
+<div class="map-full" id="mapFull" hidden role="dialog" aria-modal="true" aria-label="Vollbildkarte">
+  <div class="mf-bar">
+    <div class="mf-title"><span class="mf-kicker">Weltkarte</span><span id="mfTime">Tag 1 · Frühling · 07:12</span></div>
+    <div class="mf-tools" id="mfTools" role="group" aria-label="Werkzeug wählen"></div>
+    <div class="mf-zoom" role="group" aria-label="Kartenzoom">
+      <button class="btn tiny" id="mfZoomOut" type="button" title="Verkleinern (−)" aria-label="Verkleinern">−</button>
+      <span id="mfZoomVal" aria-live="polite">100 %</span>
+      <button class="btn tiny" id="mfZoomIn" type="button" title="Vergrößern (+)" aria-label="Vergrößern">+</button>
+      <button class="btn tiny" id="mfZoomFit" type="button" title="Ganze Karte einpassen (0)" aria-label="Ganze Karte einpassen">Einpassen</button>
+    </div>
+    <button class="btn primary mf-close" id="mfClose" type="button" title="Vollbild schließen (Esc)" aria-label="Vollbild schließen"><span aria-hidden="true">✕</span><span class="txt">Schließen</span></button>
+  </div>
+  <div class="mf-stage" id="mfStage">
+    <canvas id="mfCanvas" class="px" tabindex="0" aria-label="Vollbildkarte. Mit Mausrad oder Plus und Minus zoomen. Mit der Maus ziehen, Pfeiltasten nutzen oder zwei Finger bewegen, um die Karte zu verschieben."></canvas>
+    <div class="mf-hint" aria-hidden="true">
+      <span id="mfToolHint">AUSWAHL · Klicke auf eine Kreatur, um Gene, Energie und Generation zu sehen.</span>
+      <span class="mf-gestures">Ziehen: verschieben · Mausrad / 2 Finger: zoomen · Doppelklick: Zoom · Esc: schließen</span>
+    </div>
+  </div>
+</div>
 
 <script>
 /* =====================================================================
@@ -1299,6 +1374,19 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   const canvas = $('world');
   const ctx = canvas.getContext('2d');
   ctx.imageSmoothingEnabled = false;
+  const worldBuf = document.createElement('canvas');
+  worldBuf.width = CANVAS_W; worldBuf.height = CANVAS_H;
+  const bctx = worldBuf.getContext('2d');
+  bctx.imageSmoothingEnabled = false;
+  const mfEl = $('mapFull'), mfStage = $('mfStage');
+  const mfCanvas = $('mfCanvas'), mfCtx = mfCanvas.getContext('2d');
+  mfCtx.imageSmoothingEnabled = false;
+  const inspectorPanel = $('inspectorPanel'), railEl = document.querySelector('.rail'), logPanel = document.querySelector('.log-panel');
+  const MF_MIN_ZOOM = 1, MF_MAX_ZOOM = 14;
+  const mf = {
+    open: false, zoom: 1, base: 1, scale: 1, x: 0, y: 0, lastFocus: null,
+    pointers: new Map(), drag: null, pinch: null, toolPtr: null
+  };
   const popChart = $('popChart'), geneChart = $('geneChart');
 
   const ui = {
@@ -1379,6 +1467,8 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     const info = TOOL_INFO[tool];
     $('toolLabel').textContent = info[0]; $('toolHint').textContent = info[1];
     canvas.style.cursor = tool === 'select' ? 'pointer' : 'crosshair';
+    mfCanvas.style.cursor = tool === 'select' ? 'grab' : 'crosshair';
+    $('mfToolHint').textContent = info[0] + ' · ' + info[1];
   }
   function eventPos(e) {
     const r = canvas.getBoundingClientRect();
@@ -1445,6 +1535,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       const hit = pickCreature(p, e.pointerType === 'touch' ? 30 : 22);
       ui.selected = hit || null;
       updateInspector();
+      openMapFull();
       return;
     }
     if (ui.tool === 'feed' || ui.tool === 'rock') {
@@ -1471,6 +1562,200 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   canvas.addEventListener('pointerleave', () => { if (!ui.painting) ui.hover = null; });
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
+  // ---------- Vollbildkarte ----------
+  const mfTools = $('mfTools');
+  document.querySelectorAll('.tool-grid .tool-btn').forEach((b) => mfTools.appendChild(b.cloneNode(true)));
+
+  function mfStageSize() { return { w: Math.max(1, mfStage.clientWidth), h: Math.max(1, mfStage.clientHeight) }; }
+  function mfClampPan() {
+    const { w, h } = mfStageSize();
+    const cw = CANVAS_W * mf.scale, ch = CANVAS_H * mf.scale;
+    mf.x = cw <= w ? (w - cw) / 2 : clamp(mf.x, w - cw, 0);
+    mf.y = ch <= h ? (w < 700 ? 8 : (h - ch) / 2) : clamp(mf.y, h - ch, 0);
+  }
+  function mfSyncZoomUI() {
+    $('mfZoomVal').textContent = Math.round(mf.zoom * 100) + ' %';
+    $('mfZoomOut').disabled = mf.zoom <= MF_MIN_ZOOM + 0.001;
+    $('mfZoomIn').disabled = mf.zoom >= MF_MAX_ZOOM - 0.001;
+  }
+  function mfApplyBase(keepCenter) {
+    const { w, h } = mfStageSize();
+    const old = mf.scale || 1;
+    const wx = ((w / 2) - mf.x) / old, wy = ((h / 2) - mf.y) / old;
+    mf.base = Math.min(w / CANVAS_W, h / CANVAS_H);
+    mf.scale = mf.base * mf.zoom;
+    if (keepCenter) { mf.x = w / 2 - wx * mf.scale; mf.y = h / 2 - wy * mf.scale; }
+    mfClampPan(); mfSyncZoomUI();
+  }
+  function mfZoomAt(z, sx, sy) {
+    const nz = clamp(z, MF_MIN_ZOOM, MF_MAX_ZOOM);
+    const wx = (sx - mf.x) / mf.scale, wy = (sy - mf.y) / mf.scale;
+    mf.zoom = nz; mf.scale = mf.base * nz;
+    mf.x = sx - wx * mf.scale; mf.y = sy - wy * mf.scale;
+    mfClampPan(); mfSyncZoomUI();
+  }
+  function mfZoomCenter(mult) { const { w, h } = mfStageSize(); mfZoomAt(mf.zoom * mult, w / 2, h / 2); }
+  function mfFitAll() { mf.zoom = 1; mfApplyBase(false); }
+  function mfPanBy(dx, dy) { mf.x += dx; mf.y += dy; mfClampPan(); }
+  function mfEventPos(e) {
+    const r = mfCanvas.getBoundingClientRect();
+    const sx = clamp(e.clientX - r.left, 0, r.width), sy = clamp(e.clientY - r.top, 0, r.height);
+    const bx = (sx - mf.x) / mf.scale, by = (sy - mf.y) / mf.scale;
+    const inside = bx >= 0 && by >= 0 && bx < CANVAS_W && by < CANVAS_H;
+    const wx = clamp(bx / CELL_PX, 0, WORLD_W - 0.001), wy = clamp(by / CELL_PX, 0, WORLD_H - 0.001);
+    return { sx, sy, inside, wx, wy, cx: clamp(Math.floor(wx), 0, WORLD_W - 1), cy: clamp(Math.floor(wy), 0, WORLD_H - 1), scale: mf.scale * CELL_PX };
+  }
+  function openMapFull() {
+    if (mf.open) return;
+    mf.open = true;
+    mf.lastFocus = document.activeElement;
+    ui.hover = null;
+    ui.painting = false; ui.strokeFood = 0; ui.strokeRock = 0; ui.lastPaintKey = '';
+    mf.pointers.clear(); mf.drag = null; mf.pinch = null; mf.toolPtr = null;
+    mfEl.hidden = false;
+    mfStage.appendChild(inspectorPanel);
+    document.documentElement.classList.add('map-full-open');
+    mf.zoom = 1; mf.base = 1; mf.scale = 1; mf.x = 0; mf.y = 0;
+    mfApplyBase(false);
+    $('mfToolHint').textContent = TOOL_INFO[ui.tool][0] + ' · ' + TOOL_INFO[ui.tool][1];
+    mfCanvas.style.cursor = ui.tool === 'select' ? 'grab' : 'crosshair';
+    updateInspector(); updateHud();
+    try { mfCanvas.focus({ preventScroll: true }); } catch (_) { /* Fokus ist optional */ }
+    drawWorld(performance.now());
+  }
+  function closeMapFull() {
+    if (!mf.open) return;
+    mf.open = false;
+    mf.pointers.clear(); mf.pinch = null;
+    if (mf.drag) mfCanvas.classList.remove('dragging');
+    mf.drag = null; mf.toolPtr = null;
+    if (ui.painting) commitStroke();
+    mfEl.hidden = true;
+    railEl.insertBefore(inspectorPanel, logPanel);
+    document.documentElement.classList.remove('map-full-open');
+    ui.hover = null;
+    const back = mf.lastFocus && document.contains(mf.lastFocus) ? mf.lastFocus : canvas;
+    try { (back || canvas).focus({ preventScroll: true }); } catch (_) { /* Fokus ist optional */ }
+    updateInspector();
+    drawWorld(performance.now());
+  }
+  function mfEndPointer(e, cancelled) {
+    if (!mf.pointers.delete(e.pointerId)) return;
+    try { mfCanvas.releasePointerCapture(e.pointerId); } catch (_) { /* optional */ }
+    if (mf.pinch) { if (mf.pointers.size < 2) mf.pinch = null; return; }
+    if (mf.drag && mf.drag.id === e.pointerId) {
+      const d = mf.drag; mf.drag = null; mfCanvas.classList.remove('dragging');
+      if (!d.moved && !cancelled) {
+        const p = mfEventPos(e);
+        if (p.inside) {
+          if (ui.tool === 'select' && d.button !== 1) {
+            const hit = pickCreature(p, e.pointerType === 'touch' ? 28 : 18);
+            ui.selected = hit || null;
+            updateInspector();
+          }
+          ui.hover = { cx: p.cx, cy: p.cy };
+        }
+      }
+      return;
+    }
+    if (mf.toolPtr === e.pointerId) {
+      mf.toolPtr = null;
+      if (ui.painting) commitStroke();
+    }
+  }
+  mfCanvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const p = mfEventPos(e);
+    const unit = e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? Math.max(1, mfStage.clientHeight) : 1);
+    const dy = clamp(e.deltaY * unit, -400, 400);
+    mfZoomAt(mf.zoom * Math.exp(-dy * 0.0022), p.sx, p.sy);
+  }, { passive: false });
+  mfCanvas.addEventListener('dblclick', (e) => {
+    e.preventDefault();
+    if (ui.tool !== 'select') return;
+    const p = mfEventPos(e);
+    if (mf.zoom > 1.05) mfFitAll(); else mfZoomAt(3, p.sx, p.sy);
+  });
+  mfCanvas.addEventListener('pointerdown', (e) => {
+    if (!mf.open) return;
+    if (e.pointerType === 'mouse' && e.button !== 0 && e.button !== 1) return;
+    e.preventDefault();
+    try { mfCanvas.focus({ preventScroll: true }); } catch (_) { /* optional */ }
+    const p = mfEventPos(e);
+    mf.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try { mfCanvas.setPointerCapture(e.pointerId); } catch (_) { /* optional */ }
+    ui.hover = p.inside && ui.tool !== 'select' ? { cx: p.cx, cy: p.cy } : null;
+    if (mf.pointers.size === 2) {
+      if (ui.painting) commitStroke();
+      mf.drag = null; mf.toolPtr = null; mfCanvas.classList.remove('dragging');
+      const pts = Array.from(mf.pointers.values());
+      const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+      const r = mfCanvas.getBoundingClientRect();
+      const dist = Math.max(1, Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y));
+      mf.pinch = { d0: dist, zoom0: mf.zoom, wx: (mid.x - r.left - mf.x) / mf.scale, wy: (mid.y - r.top - mf.y) / mf.scale };
+      return;
+    }
+    if (mf.pointers.size > 2) return;
+    if (ui.tool === 'select' || e.button === 1) {
+      mf.drag = { id: e.pointerId, button: e.button, startX: e.clientX, startY: e.clientY, x0: mf.x, y0: mf.y, moved: false, touch: e.pointerType === 'touch' };
+      return;
+    }
+    mf.toolPtr = e.pointerId;
+    if (!p.inside) return;
+    if (ui.tool === 'feed' || ui.tool === 'rock') {
+      ui.painting = true; ui.strokeFood = 0; ui.strokeRock = 0; ui.lastPaintKey = p.cx + ',' + p.cy;
+    }
+    handleToolAt(p);
+    updateHud(); updateStats();
+  });
+  mfCanvas.addEventListener('pointermove', (e) => {
+    if (!mf.open) return;
+    if (mf.pointers.has(e.pointerId)) mf.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (mf.pinch && mf.pointers.size >= 2) {
+      const pts = Array.from(mf.pointers.values());
+      const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+      const r = mfCanvas.getBoundingClientRect();
+      const dist = Math.max(1, Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y));
+      const nz = clamp(mf.pinch.zoom0 * dist / mf.pinch.d0, MF_MIN_ZOOM, MF_MAX_ZOOM);
+      mf.zoom = nz; mf.scale = mf.base * nz;
+      mf.x = (mid.x - r.left) - mf.pinch.wx * mf.scale;
+      mf.y = (mid.y - r.top) - mf.pinch.wy * mf.scale;
+      mfClampPan(); mfSyncZoomUI();
+      ui.hover = null;
+      return;
+    }
+    if (mf.drag && mf.drag.id === e.pointerId) {
+      const d = mf.drag;
+      if (!d.moved) {
+        const th = d.touch ? 10 : 4;
+        if (Math.hypot(e.clientX - d.startX, e.clientY - d.startY) > th) {
+          d.moved = true; mfCanvas.classList.add('dragging'); ui.hover = null;
+        }
+      }
+      if (d.moved) {
+        mf.x = d.x0 + (e.clientX - d.startX); mf.y = d.y0 + (e.clientY - d.startY);
+        mfClampPan();
+      }
+      return;
+    }
+    const p = mfEventPos(e);
+    if (p.inside) {
+      ui.hover = { cx: p.cx, cy: p.cy };
+      if (mf.toolPtr === e.pointerId && ui.painting) {
+        const key = p.cx + ',' + p.cy;
+        if (key !== ui.lastPaintKey) {
+          ui.lastPaintKey = key; handleToolAt(p); updateStats();
+        }
+      }
+    } else {
+      ui.hover = null;
+    }
+  });
+  mfCanvas.addEventListener('pointerup', (e) => mfEndPointer(e, false));
+  mfCanvas.addEventListener('pointercancel', (e) => mfEndPointer(e, true));
+  mfCanvas.addEventListener('pointerleave', () => { if (!mf.drag && !mf.pinch) ui.hover = null; });
+  mfCanvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
   // ---------- Globale Bedienung ----------
   $('btnPause').addEventListener('click', togglePause);
   $('btnRestart').addEventListener('click', () => startRun($('seedInput').value, true));
@@ -1487,16 +1772,40 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   }));
   $('mutSlider').addEventListener('input', applyParams);
   $('growthSlider').addEventListener('input', applyParams);
+  $('btnMapFull').addEventListener('click', () => openMapFull());
+  $('mfClose').addEventListener('click', closeMapFull);
+  $('mfZoomIn').addEventListener('click', () => mfZoomCenter(1.4));
+  $('mfZoomOut').addEventListener('click', () => mfZoomCenter(1 / 1.4));
+  $('mfZoomFit').addEventListener('click', mfFitAll);
+  $('btnInsClose').addEventListener('click', () => {
+    ui.selected = null; updateInspector();
+    if (mf.open) { try { mfCanvas.focus({ preventScroll: true }); } catch (_) { /* Fokus ist optional */ } }
+  });
   window.addEventListener('keydown', (e) => {
+    if (mf.open) {
+      if (e.key === 'Escape') { e.preventDefault(); closeMapFull(); return; }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === '+' || e.key === '=') { e.preventDefault(); mfZoomCenter(1.4); return; }
+      if (e.key === '-' || e.key === '_') { e.preventDefault(); mfZoomCenter(1 / 1.4); return; }
+      if (e.key === '0') { e.preventDefault(); mfFitAll(); return; }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        const step = 70;
+        mfPanBy(e.key === 'ArrowLeft' ? step : e.key === 'ArrowRight' ? -step : 0, e.key === 'ArrowUp' ? step : e.key === 'ArrowDown' ? -step : 0);
+        return;
+      }
+    }
     if (e.code !== 'Space') return;
     const tag = (e.target && e.target.tagName ? e.target.tagName : '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || tag === 'select' || tag === 'button') return;
     e.preventDefault(); togglePause();
   });
-  window.addEventListener('resize', scheduleCharts);
+  window.addEventListener('resize', () => { scheduleCharts(); if (mf.open) mfApplyBase(true); });
   if (window.ResizeObserver) {
     const ro = new ResizeObserver(() => scheduleCharts());
     ro.observe(popChart); ro.observe(geneChart);
+    const roMf = new ResizeObserver(() => { if (mf.open) mfApplyBase(true); });
+    roMf.observe(mfStage);
   }
   function scheduleCharts() {
     if (ui.pendingChartFrame) return;
@@ -1513,7 +1822,9 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   function updateHud() {
     if (!sim) return;
     const ti = timeInfo(sim.tick);
-    $('hudTime').textContent = 'Tag ' + ti.day + ' · ' + SEASON_NAMES[ti.season] + ' · ' + clockString(ti);
+    const timeTxt = 'Tag ' + ti.day + ' · ' + SEASON_NAMES[ti.season] + ' · ' + clockString(ti);
+    $('hudTime').textContent = timeTxt;
+    $('mfTime').textContent = timeTxt;
     $('hudTimeChip').className = 'hud-chip season-' + SEASON_CLASS[ti.season] + (ti.darkness > 0.5 ? ' night' : '');
     updateHudRun();
   }
@@ -1536,6 +1847,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   const MODE_LABEL = { flee: ['Flieht', 'hot'], forage: ['Frisst', 'life'], hunt: ['Jagt Beute', 'hot'], mate: ['Sucht Partner', 'amber'], wander: ['Streift umher', ''] };
   function updateInspector() {
     const c = ui.selected;
+    inspectorPanel.classList.toggle('has-sel', !!c);
     if (!c) {
       $('insEmpty').hidden = false; $('insCard').hidden = true;
       $('insBadge').textContent = 'Keine Auswahl'; $('insBadge').className = 'badge';
@@ -1820,34 +2132,33 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       if (p > 3.15) { g.fillStyle = pal.bloom; g.fillRect(bx + 1, y + 1, 1, 1); }
     }
   }
-  function drawWorld(now) {
-    if (!sim) return;
+  function drawWorldTo(g, now) {
     ensureTerrainCache();
-    ctx.drawImage(ui.cache, 0, 0);
+    g.drawImage(ui.cache, 0, 0);
     // Wasser-Schimmer (deterministisch aus Simulationsschritt)
     const water = ui.waterIdx, nW = water.length;
     if (nW) {
       const t = Math.floor(sim.tick / 24);
-      ctx.fillStyle = 'rgba(155,230,235,0.42)';
+      g.fillStyle = 'rgba(155,230,235,0.42)';
       for (let k = 0; k < 22; k++) {
         const idx = water[(k * 97 + t * 13 + k * k) % nW];
         if (sim.terrain[idx] !== WATER) continue;
         const x = (idx % WORLD_W) * 4, y = ((idx / WORLD_W) | 0) * 4;
-        ctx.fillRect(x + ((k + t) & 1) + 1, y + 1 + ((k + (t >> 1)) & 1), 2, 1);
+        g.fillRect(x + ((k + t) & 1) + 1, y + 1 + ((k + (t >> 1)) & 1), 2, 1);
       }
     }
     const pal = SEASON_PAL[sim.season];
-    drawPlants(ctx, pal);
+    drawPlants(g, pal);
     const list = sim.creatures, len = list.length;
     for (let i = 0; i < len; i++) {
       const c = list[i]; if (!c.alive) continue;
-      drawCreature(ctx, c, Math.round(c.x * CELL_PX), Math.round(c.y * CELL_PX));
+      drawCreature(g, c, Math.round(c.x * CELL_PX), Math.round(c.y * CELL_PX));
     }
     // Tag/Nacht und Dämmerung
     const ti = timeInfo(sim.tick);
-    if (ti.darkness > 0.01) { ctx.fillStyle = 'rgba(8,14,42,' + (ti.darkness * 0.50).toFixed(3) + ')'; ctx.fillRect(0, 0, CANVAS_W, CANVAS_H); }
+    if (ti.darkness > 0.01) { g.fillStyle = 'rgba(8,14,42,' + (ti.darkness * 0.50).toFixed(3) + ')'; g.fillRect(0, 0, CANVAS_W, CANVAS_H); }
     const twilight = 4 * ti.daylight * (1 - ti.daylight);
-    if (twilight > 0.02) { ctx.fillStyle = 'rgba(255,120,55,' + (twilight * 0.10).toFixed(3) + ')'; ctx.fillRect(0, 0, CANVAS_W, CANVAS_H); }
+    if (twilight > 0.02) { g.fillStyle = 'rgba(255,120,55,' + (twilight * 0.10).toFixed(3) + ')'; g.fillRect(0, 0, CANVAS_W, CANVAS_H); }
     // Meteor-Effekte
     for (let i = ui.effects.length - 1; i >= 0; i--) {
       const e = ui.effects[i], age = (now - e.start) / 950;
@@ -1855,41 +2166,41 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       const cx = (e.x + 0.5) * 4, cy = (e.y + 0.5) * 4;
       if (age < 0.32) {
         const a = 1 - age / 0.32;
-        ctx.fillStyle = 'rgba(255,224,130,' + (a * 0.65).toFixed(3) + ')';
-        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if (dx * dx + dy * dy <= 6) ctx.fillRect(cx + dx * 4 - 2, cy + dy * 4 - 2, 4, 4);
+        g.fillStyle = 'rgba(255,224,130,' + (a * 0.65).toFixed(3) + ')';
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if (dx * dx + dy * dy <= 6) g.fillRect(cx + dx * 4 - 2, cy + dy * 4 - 2, 4, 4);
       }
       const r = (1.2 + age * 9.6) * 4, segs = 34;
-      ctx.globalAlpha = 1 - age;
+      g.globalAlpha = 1 - age;
       for (let k = 0; k < segs; k++) {
         const a = (k / segs) * TAU + age * 0.5;
-        ctx.fillStyle = k % 3 === 0 ? '#fff3c4' : (k % 3 === 1 ? '#ffc857' : '#ff7a4d');
-        ctx.fillRect(Math.round(cx + Math.cos(a) * r) - 1, Math.round(cy + Math.sin(a) * r) - 1, 3, 3);
+        g.fillStyle = k % 3 === 0 ? '#fff3c4' : (k % 3 === 1 ? '#ffc857' : '#ff7a4d');
+        g.fillRect(Math.round(cx + Math.cos(a) * r) - 1, Math.round(cy + Math.sin(a) * r) - 1, 3, 3);
       }
-      ctx.globalAlpha = 1;
+      g.globalAlpha = 1;
     }
     // Werkzeug-Vorschau
     if (ui.hover && ui.tool !== 'select') {
       const hx = ui.hover.cx * 4, hy = ui.hover.cy * 4;
-      const tip = (px, py, col, alpha) => { ctx.globalAlpha = alpha; ctx.fillStyle = col; ctx.fillRect(Math.round(px) - 1, Math.round(py) - 1, 2, 2); };
+      const tip = (px, py, col, alpha) => { g.globalAlpha = alpha; g.fillStyle = col; g.fillRect(Math.round(px) - 1, Math.round(py) - 1, 2, 2); };
       if (ui.tool === 'feed') {
-        ctx.fillStyle = 'rgba(198,244,95,0.10)';
+        g.fillStyle = 'rgba(198,244,95,0.10)';
         for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
           if (dx * dx + dy * dy > 6.76) continue;
           const x = ui.hover.cx + dx, y = ui.hover.cy + dy; if (x < 0 || y < 0 || x >= WORLD_W || y >= WORLD_H) continue;
-          ctx.fillRect(x * 4, y * 4, 4, 4);
+          g.fillRect(x * 4, y * 4, 4, 4);
         }
         for (let k = 0; k < 28; k++) { const a = k / 28 * TAU; tip(hx + 2 + Math.cos(a) * 2.6 * 4, hy + 2 + Math.sin(a) * 2.6 * 4, '#c6f45f', 0.95); }
       } else if (ui.tool === 'meteor') {
         for (let k = 0; k < 44; k++) { const a = k / 44 * TAU; tip(hx + 2 + Math.cos(a) * 40, hy + 2 + Math.sin(a) * 40, k % 2 ? '#ffc857' : '#ff7a4d', 0.9); }
-        ctx.globalAlpha = 0.85; ctx.fillStyle = '#ffe7ae';
-        ctx.fillRect(hx - 4, hy + 1, 12, 2); ctx.fillRect(hx + 1, hy - 4, 2, 12);
-        ctx.fillRect(hx, hy, 4, 4); ctx.globalAlpha = 1;
+        g.globalAlpha = 0.85; g.fillStyle = '#ffe7ae';
+        g.fillRect(hx - 4, hy + 1, 12, 2); g.fillRect(hx + 1, hy - 4, 2, 12);
+        g.fillRect(hx, hy, 4, 4); g.globalAlpha = 1;
       } else if (ui.tool === 'rock') {
-        ctx.globalAlpha = 0.2; ctx.fillStyle = '#d7eef5'; ctx.fillRect(hx, hy, 8, 8); ctx.globalAlpha = 0.95; ctx.fillStyle = '#d7eef5';
-        ctx.fillRect(hx - 1, hy - 1, 10, 1); ctx.fillRect(hx - 1, hy + 8, 10, 1); ctx.fillRect(hx - 1, hy, 1, 8); ctx.fillRect(hx + 8, hy, 1, 8); ctx.globalAlpha = 1;
+        g.globalAlpha = 0.2; g.fillStyle = '#d7eef5'; g.fillRect(hx, hy, 8, 8); g.globalAlpha = 0.95; g.fillStyle = '#d7eef5';
+        g.fillRect(hx - 1, hy - 1, 10, 1); g.fillRect(hx - 1, hy + 8, 10, 1); g.fillRect(hx - 1, hy, 1, 8); g.fillRect(hx + 8, hy, 1, 8); g.globalAlpha = 1;
       } else {
         const col = ui.tool === 'herb' ? '#a4e65c' : '#ff6b5c';
-        ctx.globalAlpha = 0.22; ctx.fillStyle = col; ctx.fillRect(hx, hy, 4, 4); ctx.globalAlpha = 1;
+        g.globalAlpha = 0.22; g.fillStyle = col; g.fillRect(hx, hy, 4, 4); g.globalAlpha = 1;
         for (let k = 0; k < 12; k++) { const a = k / 12 * TAU; tip(hx + 2 + Math.cos(a) * 9, hy + 2 + Math.sin(a) * 9, col, 0.9); }
       }
     }
@@ -1902,11 +2213,29 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       const sx = Math.round(sel.x * CELL_PX), sy = Math.round(sel.y * CELL_PX);
       const l = sx - w / 2 - 4, r = sx + w / 2 + 4, t = sy - h / 2 - 5, b = sy + h / 2 + 6;
       const on = Math.floor(now / 380) % 2 === 0;
-      ctx.fillStyle = on ? '#f4ffce' : '#c6f45f';
+      g.fillStyle = on ? '#f4ffce' : '#c6f45f';
       const arm = 4;
-      const cr = (x, y, dx, dy) => { ctx.fillRect(dx < 0 ? x : x - arm + 1, y, arm, 1); ctx.fillRect(x, dy < 0 ? y : y - arm + 1, 1, arm); };
+      const cr = (x, y, dx, dy) => { g.fillRect(dx < 0 ? x : x - arm + 1, y, arm, 1); g.fillRect(x, dy < 0 ? y : y - arm + 1, 1, arm); };
       cr(Math.round(l), Math.round(t), 1, 1); cr(Math.round(r), Math.round(t), -1, 1); cr(Math.round(l), Math.round(b), 1, -1); cr(Math.round(r), Math.round(b), -1, -1);
     }
+  }
+  function drawFullMap() {
+    const cw = Math.max(1, mfStage.clientWidth), ch = Math.max(1, mfStage.clientHeight);
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const bw = Math.max(1, Math.round(cw * dpr)), bh = Math.max(1, Math.round(ch * dpr));
+    if (mfCanvas.width !== bw || mfCanvas.height !== bh) { mfCanvas.width = bw; mfCanvas.height = bh; }
+    const c = mfCtx;
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.imageSmoothingEnabled = false;
+    c.fillStyle = '#050908';
+    c.fillRect(0, 0, cw, ch);
+    c.drawImage(worldBuf, mf.x, mf.y, CANVAS_W * mf.scale, CANVAS_H * mf.scale);
+  }
+  function drawWorld(now) {
+    if (!sim) return;
+    drawWorldTo(bctx, now);
+    if (mf.open) drawFullMap();
+    else ctx.drawImage(worldBuf, 0, 0);
   }
 
   // ---------- Sofortige Aktualisierung ----------
