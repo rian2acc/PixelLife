@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070c0b">
+<title>PIXEL LIFE — Ökosystem-Simulation</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23070c0b'/%3E%3Crect x='2' y='5' width='9' height='7' fill='%23c6f45f'/%3E%3Crect x='4' y='3' width='3' height='3' fill='%23e6ff9a'/%3E%3Crect x='11' y='7' width='3' height='3' fill='%2357e2c2'/%3E%3Crect x='5' y='7' width='2' height='2' fill='%230a1211'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#070c0b; --bg2:#0a1211; --panel:#0e1716; --panel2:#121d1b; --line:#21312e; --line2:#314743;
+  --ink:#e8f1e6; --muted:#8aa39b; --dim:#5f7771;
+  --lime:#c6f45f; --teal:#57e2c2; --herb:#a4e65c; --carn:#ff6b5c; --plant:#5acb6c;
+  --amber:#ffc857; --violet:#b79cff; --danger:#ff5f56; --shadow:#020504;
+  --mono:ui-monospace,"SFMono-Regular","Cascadia Mono","Liberation Mono",Consolas,monospace;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.45;min-height:100vh;
+  background-image:radial-gradient(circle at 12% -10%,rgba(70,130,96,.16),transparent 42%),radial-gradient(circle at 100% 0%,rgba(255,120,80,.06),transparent 36%),repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px);
+  overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p{margin:0}
+.px{image-rendering:pixelated;image-rendering:crisp-edges}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(7,12,11,.92);backdrop-filter:blur(8px);border-bottom:2px solid var(--line);
+  box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.topbar-inner{max-width:1480px;margin:0 auto;padding:10px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0;flex:0 0 auto}
+.logo{width:34px;height:34px;flex:0 0 auto;filter:drop-shadow(3px 3px 0 var(--shadow))}
+.brand h1{font-family:var(--mono);font-size:clamp(19px,2.4vw,25px);letter-spacing:.08em;line-height:1;color:var(--lime);
+  text-shadow:2px 2px 0 #1b3a29,4px 4px 0 var(--shadow);white-space:nowrap}
+.brand small{display:block;margin-top:5px;color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.top-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-left:auto}
+.ctl-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.seed-box{display:flex;align-items:stretch;gap:0;border:2px solid var(--line2);background:#0a1211;box-shadow:3px 3px 0 var(--shadow)}
+.seed-box label{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted);padding:0 8px;display:flex;align-items:center;border-right:2px solid var(--line);text-transform:uppercase}
+.seed-box input{width:128px;background:transparent;border:0;outline:none;padding:8px 9px;font-family:var(--mono);font-size:12px;color:var(--ink);min-width:0}
+.seed-box input:focus-visible{background:#13201d;box-shadow:inset 0 0 0 2px var(--teal)}
+.btn{appearance:none;border:2px solid var(--line2);background:var(--panel2);color:var(--ink);padding:8px 11px;font-family:var(--mono);font-size:12px;font-weight:700;
+  letter-spacing:.02em;box-shadow:3px 3px 0 var(--shadow);display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;
+  transition:transform .06s ease,background .12s ease,border-color .12s ease;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.btn:hover{background:#192925;border-color:#43625c}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.btn:focus-visible,.tool-btn:focus-visible,.seg-btn:focus-visible,.card-tab:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.btn.primary{background:var(--lime);color:#13200a;border-color:#e6ff9a;box-shadow:3px 3px 0 #2d4517}
+.btn.primary:hover{background:#d6ff7e}
+.btn.danger{color:#ffd7d2;border-color:#73352f;background:#2a1513}
+.btn.danger:hover{background:#3a1b18;border-color:#b85147}
+.btn.icon{padding:7px 9px;min-width:38px}
+.btn.tiny{min-height:30px;padding:5px 8px;font-size:11px;box-shadow:2px 2px 0 var(--shadow)}
+.btn .ico{width:14px;height:14px;display:block;flex:0 0 auto}
+.seg{display:inline-flex;border:2px solid var(--line2);background:#0a1211;box-shadow:3px 3px 0 var(--shadow)}
+.seg-btn{appearance:none;border:0;border-right:2px solid var(--line);background:transparent;color:var(--muted);padding:8px 10px;font-family:var(--mono);font-size:12px;font-weight:700;min-height:34px;min-width:42px}
+.seg-btn:last-child{border-right:0}
+.seg-btn:hover{color:var(--ink);background:#15221f}
+.seg-btn[aria-pressed="true"]{background:var(--teal);color:#07211c;text-shadow:none}
+.seg-btn:focus-visible{outline-offset:-2px}
+#btnPause{min-width:88px}
+#btnPause.paused{background:var(--amber);color:#2a1d00;border-color:#ffe09a}
+
+/* ---------- layout ---------- */
+.layout{max-width:1480px;margin:0 auto;padding:16px 18px 34px;display:grid;grid-template-columns:minmax(0,1fr) 352px;gap:16px;align-items:start}
+.main-col{min-width:0;display:flex;flex-direction:column;gap:14px}
+.rail{min-width:0;display:flex;flex-direction:column;gap:14px;position:sticky;top:84px}
+.panel{background:var(--panel);border:2px solid var(--line);box-shadow:4px 4px 0 var(--shadow);position:relative}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;border-bottom:2px solid var(--line);background:linear-gradient(180deg,#13201d,#0e1716)}
+.panel-head h2,.panel-head h3{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);font-weight:800;display:flex;align-items:center;gap:8px}
+.panel-head h2::before,.panel-head h3::before{content:"";width:6px;height:6px;background:var(--lime);box-shadow:2px 2px 0 #27411a;flex:0 0 auto}
+.panel-head .sub{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.06em;white-space:nowrap}
+
+/* ---------- world ---------- */
+.world-panel{overflow:hidden}
+.world-frame{position:relative;background:#050908;line-height:0;border-bottom:2px solid var(--line)}
+#world{display:block;width:100%;height:auto;aspect-ratio:5/3;touch-action:none;cursor:crosshair;background:#0a1412;outline:none}
+.hud{position:absolute;inset:0;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;padding:10px;gap:8px;font-family:var(--mono)}
+.hud-chip{display:inline-flex;align-items:center;gap:7px;background:rgba(6,11,10,.78);border:2px solid rgba(49,71,67,.9);padding:5px 8px;font-size:11px;font-weight:700;letter-spacing:.04em;line-height:1;color:var(--ink);box-shadow:2px 2px 0 rgba(0,0,0,.45);backdrop-filter:blur(3px)}
+.hud-chip .dot{width:7px;height:7px;display:inline-block;background:var(--amber);box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+.hud-chip.night .dot{background:#8fa2ff}
+.hud-chip.season-spring .dot{background:#9eee63}.hud-chip.season-summer .dot{background:#ffd35a}.hud-chip.season-autumn .dot{background:#ff9852}.hud-chip.season-winter .dot{background:#b9e6ff}
+.hud-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+#hudRun{color:var(--teal)}
+#hudRun.paused{color:var(--amber)}
+.hud-legend{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.hud-legend span{display:inline-flex;align-items:center;gap:5px;background:rgba(6,11,10,.72);padding:3px 6px;font-size:10px;color:#d7e5df;border:1px solid rgba(49,71,67,.7);line-height:1}
+.pixdot{width:7px;height:7px;display:inline-block}
+.world-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;padding:7px 12px;background:#0a1211;font-family:var(--mono);font-size:10.5px;color:var(--muted);line-height:1.5}
+.world-foot b{color:#c8d9d2;font-weight:700}
+
+/* ---------- tools ---------- */
+.tools-panel{padding:0}
+.tools-body{padding:12px 13px 13px;display:flex;flex-direction:column;gap:11px}
+.tool-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.tool-btn{appearance:none;border:2px solid var(--line2);background:#111c1a;color:#cddbd5;padding:8px 6px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.01em;text-align:center;box-shadow:3px 3px 0 var(--shadow);line-height:1.15;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  transition:transform .06s ease,border-color .12s ease,background .12s ease}
+.tool-btn .ico{width:20px;height:20px;display:block}
+.tool-btn:hover{background:#182824;border-color:#48655f;color:#fff}
+.tool-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.tool-btn[aria-pressed="true"]{background:#1d3322;border-color:var(--lime);color:#eaffb0;box-shadow:3px 3px 0 #2a4117}
+.tool-btn[data-tool="carn"][aria-pressed="true"]{background:#321a17;border-color:var(--carn);color:#ffd7d1;box-shadow:3px 3px 0 #4a1d17}
+.tool-btn[data-tool="meteor"][aria-pressed="true"]{background:#351d0e;border-color:var(--amber);color:#ffe6ae;box-shadow:3px 3px 0 #4b2a0f}
+.tool-btn[data-tool="herb"][aria-pressed="true"]{background:#21331a;border-color:var(--herb);color:#e9ffc0;box-shadow:3px 3px 0 #2d441c}
+.tool-btn[data-tool="feed"][aria-pressed="true"]{background:#152f24;border-color:var(--plant);color:#d6ffe0;box-shadow:3px 3px 0 #1d3e2d}
+.tool-btn[data-tool="rock"][aria-pressed="true"]{background:#1e2a2f;border-color:#a3bcc7;color:#e4f3f8;box-shadow:3px 3px 0 #29383f}
+.tool-hint{font-family:var(--mono);font-size:11px;color:var(--muted);display:flex;gap:7px;align-items:flex-start;min-height:17px;line-height:1.45}
+.tool-hint::before{content:"▸";color:var(--teal);flex:0 0 auto}
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;border-top:2px dashed var(--line);padding-top:11px}
+.slider-row{display:flex;flex-direction:column;gap:5px;min-width:0}
+.slider-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:#cbdad4}
+.slider-top label{display:inline-flex;align-items:center;gap:6px}
+.slider-top label i{display:inline-block;width:6px;height:6px;background:var(--plant);box-shadow:2px 2px 0 #173a21}
+.slider-row.mut .slider-top label i{background:var(--violet);box-shadow:2px 2px 0 #2b2350}
+.slider-top output{color:var(--lime);font-weight:800;font-size:12px;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;margin:0;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:8px;background:#0a1211;border:2px solid var(--line2);box-shadow:2px 2px 0 var(--shadow)}
+input[type=range]::-moz-range-track{height:8px;background:#0a1211;border:2px solid var(--line2);box-shadow:2px 2px 0 var(--shadow)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:20px;margin-top:-8px;background:var(--lime);border:2px solid #0d1608;box-shadow:2px 2px 0 #243a14;cursor:grab}
+input[type=range]::-moz-range-thumb{width:14px;height:18px;border-radius:0;background:var(--lime);border:2px solid #0d1608;box-shadow:2px 2px 0 #243a14;cursor:grab}
+input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{background:var(--panel);border:2px solid var(--line);box-shadow:4px 4px 0 var(--shadow);padding:10px 11px 9px;position:relative;overflow:hidden;min-width:0}
+.stat::after{content:"";position:absolute;right:0;top:0;width:10px;height:10px;background:var(--line);clip-path:polygon(100% 0,0 0,100% 100%)}
+.stat-label{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.stat-label i{width:7px;height:7px;display:inline-block;flex:0 0 auto}
+.stat-val{font-family:var(--mono);font-size:clamp(21px,2.4vw,28px);font-weight:800;line-height:1.15;margin-top:3px;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat-sub{font-family:var(--mono);font-size:10px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.stat.herb .stat-val{color:var(--herb)} .stat.herb .stat-label i{background:var(--herb)}
+.stat.carn .stat-val{color:var(--carn)} .stat.carn .stat-label i{background:var(--carn)}
+.stat.plant .stat-val{color:var(--plant)} .stat.plant .stat-label i{background:var(--plant)}
+.stat.gen .stat-val{color:var(--violet)} .stat.gen .stat-label i{background:var(--violet)}
+
+/* ---------- charts ---------- */
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chart-card{min-width:0}
+.chart-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:2px solid var(--line);background:linear-gradient(180deg,#13201d,#0e1716);flex-wrap:wrap}
+.chart-head h3{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:7px}
+.chart-head h3::before{content:"";width:6px;height:6px;background:var(--teal);box-shadow:2px 2px 0 #1a4740}
+.chart-wrap{position:relative;padding:8px 8px 2px}
+.chart-wrap canvas{display:block;width:100%;height:138px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;padding:4px 12px 10px;font-family:var(--mono);font-size:10.5px;color:var(--muted);min-height:30px}
+.legend .lg{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.legend .lg i{width:9px;height:9px;display:inline-block;flex:0 0 auto}
+.legend .lg b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.mini-seg{display:inline-flex;border:2px solid var(--line);background:#0a1211}
+.mini-seg button{appearance:none;border:0;background:transparent;color:var(--muted);font-family:var(--mono);font-size:10px;font-weight:700;padding:4px 7px;min-height:26px;border-right:2px solid var(--line)}
+.mini-seg button:last-child{border-right:0}
+.mini-seg button[aria-pressed="true"]{background:#23342f;color:var(--lime)}
+.mini-seg button:hover{color:var(--ink)}
+.chart-card.herb-mode .chart-head h3::before{background:var(--herb);box-shadow:2px 2px 0 #2d441c}
+.chart-card.carn-mode .chart-head h3::before{background:var(--carn);box-shadow:2px 2px 0 #4a1d17}
+.legend .lg.herb b{color:var(--herb)} .legend .lg.carn b{color:var(--carn)}
+
+/* ---------- inspector ---------- */
+.inspector{min-width:0}
+.insp-body{padding:12px 13px 13px}
+.ins-empty{display:flex;align-items:center;gap:11px;padding:6px 2px 4px;color:var(--muted);font-size:12.5px;line-height:1.5}
+.ins-empty .mini-pix{flex:0 0 auto;width:34px;height:34px;border:2px dashed var(--line2);display:grid;place-items:center;color:var(--teal);font-family:var(--mono);font-weight:800;font-size:16px;background:#0a1211}
+.ins-card{display:flex;flex-direction:column;gap:10px}
+.ins-top{display:flex;align-items:center;gap:10px}
+.swatch{width:40px;height:40px;flex:0 0 auto;border:2px solid #060a09;box-shadow:3px 3px 0 var(--shadow);background:var(--herb);position:relative;image-rendering:pixelated}
+.swatch::before,.swatch::after{content:"";position:absolute;top:13px;width:5px;height:5px;background:#0b110f}
+.swatch::before{left:8px}.swatch::after{right:8px}
+.swatch.carn::after{background:#fff5e8}
+.ins-title{min-width:0;flex:1 1 auto}
+.ins-name{font-family:var(--mono);font-size:13px;font-weight:800;letter-spacing:.03em;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ins-id{font-family:var(--mono);font-size:10px;color:var(--dim);font-weight:500}
+.badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10px;font-weight:700;padding:3px 6px;border:1px solid var(--line2);background:#0a1211;color:var(--muted);line-height:1.1;white-space:nowrap}
+.badge.hot{color:#ffd3cc;border-color:#7a3a32;background:#2a1613}
+.badge.life{color:#dcffc0;border-color:#3f5e32;background:#172814}
+.badge.amber{color:#ffe3a6;border-color:#6c5322;background:#2a2110}
+.badge.dead{color:#ffd3cc;border-color:#7a3a32;background:#2a1613}
+.ins-energy{display:flex;flex-direction:column;gap:4px}
+.ins-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.03em}
+.ins-row b{color:var(--ink);font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{height:11px;background:#09100f;border:2px solid var(--line2);padding:1px;box-shadow:2px 2px 0 var(--shadow)}
+.bar>i{display:block;height:100%;width:50%;background:var(--lime);transition:width .12s linear}
+.bar.low>i{background:var(--carn)} .bar.mid>i{background:var(--amber)}
+.ins-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.meta-cell{background:#0a1211;border:2px solid var(--line);padding:6px 6px 5px;text-align:center;min-width:0}
+.meta-cell span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--dim);text-transform:uppercase;white-space:nowrap}
+.meta-cell b{display:block;font-family:var(--mono);font-size:13px;color:var(--ink);font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.genes{display:flex;flex-direction:column;gap:7px;border-top:2px dashed var(--line);padding-top:10px}
+.gene{display:grid;grid-template-columns:92px minmax(0,1fr) 56px;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px}
+.gene .gname{color:#b9cbc4;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.gene .gname i{width:6px;height:6px;display:inline-block;flex:0 0 auto}
+.gene .gbar{height:7px;background:#09100f;border:1px solid var(--line2);position:relative;overflow:hidden}
+.gene .gbar>i{position:absolute;left:0;top:0;bottom:0;background:var(--gc,#c6f45f);width:50%}
+.gene .gval{text-align:right;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gene.color .gbar{background:linear-gradient(90deg,#ff5c5c,#ffd65c,#8fe65c,#57e2c2,#6b8cff,#d06bff,#ff5c5c);border-color:#060a09;height:8px}
+.gene.color .gbar>i{background:var(--ink);width:2px;left:50%;box-shadow:0 0 0 1px #060a09}
+.gene-note{font-family:var(--mono);font-size:9.5px;color:var(--dim);line-height:1.45;margin-top:2px}
+
+/* ---------- log ---------- */
+.log-panel{display:flex;flex-direction:column;min-height:0}
+.log-list{list-style:none;margin:0;padding:6px 0;max-height:330px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.log-list li{display:grid;grid-template-columns:58px 8px minmax(0,1fr);gap:7px;align-items:start;padding:6px 12px;font-family:var(--mono);font-size:10.5px;line-height:1.45;border-bottom:1px dashed rgba(49,71,67,.35)}
+.log-list li:last-child{border-bottom:0}
+.log-time{color:var(--dim);white-space:nowrap;font-size:10px;padding-top:1px}
+.log-dot{width:7px;height:7px;margin-top:4px;background:var(--teal);box-shadow:1px 1px 0 rgba(0,0,0,.5)}
+.log-msg{color:#c7d8d1;overflow-wrap:anywhere}
+.log-list li.season .log-dot{background:var(--amber)} .log-list li.season .log-msg{color:#f2dfb7}
+.log-list li.danger .log-dot{background:var(--carn)} .log-list li.danger .log-msg{color:#ffc8c2}
+.log-list li.life .log-dot{background:var(--lime)} .log-list li.life .log-msg{color:#dff5bd}
+.log-list li.world .log-dot{background:var(--teal)}
+.log-list li.tool .log-dot{background:var(--violet)}
+.log-empty{padding:16px 12px;color:var(--dim);font-family:var(--mono);font-size:11px}
+
+/* ---------- footer ---------- */
+.foot{max-width:1480px;margin:0 auto;padding:0 18px 26px;color:var(--dim);font-family:var(--mono);font-size:10px;line-height:1.6;display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between}
+.foot b{color:var(--muted);font-weight:600}
+
+/* ---------- responsive ---------- */
+@media (max-width:1120px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:14px}
+  .rail{position:static;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .log-list{max-height:300px}
+}
+@media (max-width:820px){
+  .topbar-inner{padding:9px 12px;gap:9px 12px}
+  .top-controls{margin-left:0;width:100%;justify-content:space-between;gap:8px}
+  .layout{padding:12px 12px 26px}
+  .tool-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+  .tool-btn{font-size:9.5px;min-height:56px;padding:6px 2px}
+  .charts{grid-template-columns:1fr}
+  .rail{grid-template-columns:minmax(0,1fr)}
+  .foot{padding:0 12px 22px}
+}
+@media (max-width:560px){
+  body{font-size:13px}
+  .brand h1{font-size:20px}
+  .brand small{font-size:9px;letter-spacing:.1em}
+  .logo{width:29px;height:29px}
+  .topbar-inner{padding:8px 10px}
+  .top-controls{gap:7px}
+  .seed-box{flex:1 1 auto;min-width:0}
+  .seed-box input{width:100%;min-width:70px;padding:8px 7px}
+  .seed-box label{padding:0 6px;font-size:9px}
+  #btnRestart{padding:8px 9px;min-width:40px}
+  #btnRestart .txt{display:none}
+  .ctl-group.run{width:100%;justify-content:space-between}
+  #btnPause{flex:1 1 auto}
+  .seg{flex:1 1 auto}
+  .seg-btn{flex:1 1 0;min-width:0;padding:8px 6px}
+  .layout{padding:10px 10px 24px;gap:11px}
+  .main-col,.rail{gap:11px}
+  .tool-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .tool-btn{min-height:52px;font-size:10.5px;flex-direction:row;gap:8px;padding:8px 8px}
+  .tool-btn .ico{width:18px;height:18px}
+  .sliders{grid-template-columns:1fr;gap:9px}
+  .tools-body{padding:10px;gap:9px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .stat{padding:9px 10px 8px}
+  .stat-val{font-size:22px}
+  .hud{padding:6px;gap:5px;font-size:9px}
+  .hud-chip{padding:4px 6px;font-size:9.5px;gap:5px}
+  .hud-legend{display:none}
+  .world-foot{padding:6px 9px;font-size:9.5px}
+  .chart-wrap canvas{height:124px}
+  .gene{grid-template-columns:86px minmax(0,1fr) 54px;font-size:10px}
+  .log-list{max-height:250px}
+  .foot{font-size:9.5px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg class="logo px" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="4" width="10" height="8" fill="#c6f45f"/><rect x="3" y="2" width="3" height="3" fill="#c6f45f"/><rect x="8" y="2" width="3" height="3" fill="#e6ff9a"/><rect x="1" y="5" width="2" height="2" fill="#9ee04a"/><rect x="11" y="6" width="4" height="4" fill="#57e2c2"/><rect x="13" y="4" width="2" height="2" fill="#57e2c2"/><rect x="11" y="7" width="2" height="2" fill="#06110d"/><rect x="2" y="12" width="2" height="2" fill="#314743"/><rect x="8" y="12" width="2" height="2" fill="#314743"/><rect x="4" y="6" width="2" height="2" fill="#f4ffe0"/><rect x="4" y="7" width="1" height="1" fill="#0a1211"/></svg>
+      <div>
+        <h1>PIXEL LIFE</h1>
+        <small>Evolutions-Sandbox</small>
+      </div>
+    </div>
+    <div class="top-controls">
+      <div class="ctl-group seed-group">
+        <div class="seed-box">
+          <label for="seedInput">Seed</label>
+          <input id="seedInput" type="text" value="PIXELLIFE-01" maxlength="32" autocomplete="off" spellcheck="false" aria-label="Seed für die Welt">
+        </div>
+        <button class="btn tiny" id="btnRandomSeed" type="button" title="Zufälligen Seed erzeugen und neu starten">Zufall</button>
+        <button class="btn primary" id="btnRestart" type="button" title="Welt mit diesem Seed neu starten" aria-label="Welt mit diesem Seed neu starten">
+          <svg class="ico px" viewBox="0 0 8 8" aria-hidden="true"><path fill="currentColor" d="M1 1h2v1H2v4h1v1H1V1zm2 3h4V1h1v7H7V6H3V4z"/></svg><span class="txt">Neustart</span>
+        </button>
+      </div>
+      <div class="ctl-group run">
+        <button class="btn" id="btnPause" type="button" aria-pressed="false" title="Simulation pausieren oder fortsetzen (Leertaste)">
+          <svg class="ico px" id="pauseIco" viewBox="0 0 8 8" aria-hidden="true"><path fill="currentColor" d="M1 1h2v6H1V1zm4 0h2v6H7V1z"/></svg><span id="pauseTxt">Pause</span>
+        </button>
+        <div class="seg" role="group" aria-label="Simulationstempo">
+          <button class="seg-btn" type="button" data-speed="1" aria-pressed="true" title="Echtzeit">1×</button>
+          <button class="seg-btn" type="button" data-speed="5" aria-pressed="false" title="Fünffach">5×</button>
+          <button class="seg-btn" type="button" data-speed="20" aria-pressed="false" title="Zwanzigfach">20×</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <div class="main-col">
+    <section class="panel world-panel" aria-label="Simulationswelt">
+      <div class="world-frame">
+        <canvas id="world" class="px" width="480" height="288" tabindex="0" role="img" aria-label="Gitterwelt mit Wiese, Wasser und Fels. Klicke auf eine Kreatur, um sie zu untersuchen."></canvas>
+        <div class="hud" aria-hidden="true">
+          <div class="hud-chip season-spring" id="hudTimeChip"><i class="dot"></i><span id="hudTime">Tag 1 · Frühling · 07:12</span></div>
+          <div class="hud-right">
+            <div class="hud-chip" id="hudRunChip"><span id="hudRun">1× · LÄUFT</span></div>
+            <div class="hud-legend">
+              <span><i class="pixdot" style="background:var(--herb)"></i>Pflanzenfresser</span>
+              <span><i class="pixdot" style="background:var(--carn)"></i>Raubtier</span>
+              <span><i class="pixdot" style="background:var(--plant)"></i>Pflanze</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="world-foot">
+        <span><b>Klick</b> untersucht Kreaturen · <b>Ziehen</b> wirkt mit Futter und Fels</span>
+        <span id="worldMeta">120 × 72 Felder · 1 Schritt = 1/60 s</span>
+      </div>
+    </section>
+
+    <section class="panel tools-panel" aria-label="Werkzeuge und Parameter">
+      <div class="panel-head"><h2>Werkzeuge</h2><span class="sub" id="toolLabel">AUSWAHL</span></div>
+      <div class="tools-body">
+        <div class="tool-grid" role="group" aria-label="Werkzeug wählen">
+          <button class="tool-btn" type="button" data-tool="select" aria-pressed="true">
+            <svg class="ico px" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M2 1h1v1h1v1h1v1h1v1h1v1h1v2H8v1h1v1h1v2H9v-1H8v-1H7V9H6v2H4V9h1V7H4V6H3V5H2V4H1V2h1V1z"/></svg>Auswahl</button>
+          <button class="tool-btn" type="button" data-tool="feed" aria-pressed="false">
+            <svg class="ico px" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M5 1h2v4h4v2H7v4H5V7H1V5h4V1z"/><path fill="#9ee04a" d="M2 9h2v2H2zM8 2h2v2H8z"/></svg>Futter</button>
+          <button class="tool-btn" type="button" data-tool="herb" aria-pressed="false">
+            <svg class="ico px" viewBox="0 0 12 12" aria-hidden="true"><path fill="#a4e65c" d="M2 5h7v5H2zM3 3h2v2H3zM6 3h2v2H6z"/><path fill="#f4ffe0" d="M7 6h1v2H7z"/><path fill="#1a2a12" d="M7 7h1v1H7z"/><path fill="#4f8f2d" d="M3 10h2v1H3zM7 10h2v1H7z"/></svg>Pflanzen-<br>fresser</button>
+          <button class="tool-btn" type="button" data-tool="carn" aria-pressed="false">
+            <svg class="ico px" viewBox="0 0 12 12" aria-hidden="true"><path fill="#ff6b5c" d="M2 5h7v4H2zM8 6h2v2H8zM3 3h2v2H3z"/><path fill="#ffe08a" d="M7 6h2v1H7z"/><path fill="#1a0d0b" d="M8 6h1v2H8z"/><path fill="#fff5e8" d="M9 8h1v2H9z"/><path fill="#7d2a22" d="M3 9h2v1H3zM7 9h2v1H7z"/></svg>Raubtier</button>
+          <button class="tool-btn" type="button" data-tool="rock" aria-pressed="false">
+            <svg class="ico px" viewBox="0 0 12 12" aria-hidden="true"><path fill="#7b939e" d="M3 2h6v8H3zM2 4h8v4H2z"/><path fill="#b9ced6" d="M4 3h3v2H4z"/><path fill="#42545c" d="M3 8h6v2H3z"/></svg>Fels</button>
+          <button class="tool-btn" type="button" data-tool="meteor" aria-pressed="false">
+            <svg class="ico px" viewBox="0 0 12 12" aria-hidden="true"><path fill="#ffc857" d="M7 1h2v2h2v2H9v2H7V5H5V3h2V1z"/><path fill="#ff6b5c" d="M2 2h3v2H2zM1 5h2v2H1zM4 7h2v2H4zM1 9h2v2H1zM9 8h2v2H9z"/></svg>Meteor</button>
+        </div>
+        <p class="tool-hint" id="toolHint">Klicke auf eine Kreatur, um Gene, Energie und Generation zu sehen.</p>
+        <div class="sliders">
+          <div class="slider-row mut">
+            <div class="slider-top"><label for="mutSlider"><i></i>Mutationsrate</label><output id="mutOut" for="mutSlider">12 %</output></div>
+            <input id="mutSlider" type="range" min="0" max="50" step="1" value="12" aria-label="Mutationsrate in Prozent">
+          </div>
+          <div class="slider-row">
+            <div class="slider-top"><label for="growthSlider"><i></i>Pflanzenwachstum</label><output id="growthOut" for="growthSlider">1.00×</output></div>
+            <input id="growthSlider" type="range" min="25" max="250" step="5" value="100" aria-label="Pflanzenwachstum als Faktor">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Ökosystem-Kennzahlen">
+      <div class="stat herb"><div class="stat-label"><i></i>Pflanzenfresser</div><div class="stat-val" id="statHerb">0</div><div class="stat-sub" id="statHerbSub">Ø Generation 0.0</div></div>
+      <div class="stat carn"><div class="stat-label"><i></i>Raubtiere</div><div class="stat-val" id="statCarn">0</div><div class="stat-sub" id="statCarnSub">Ø Generation 0.0</div></div>
+      <div class="stat plant"><div class="stat-label"><i></i>Pflanzendecke</div><div class="stat-val" id="statPlant">0 %</div><div class="stat-sub" id="statPlantSub">Wachstum 1.00×</div></div>
+      <div class="stat gen"><div class="stat-label"><i></i>Generation</div><div class="stat-val" id="statGen">0</div><div class="stat-sub" id="statGenSub">Maximum · Mutation 12 %</div></div>
+    </section>
+
+    <section class="charts" aria-label="Live-Diagramme">
+      <div class="panel chart-card" id="popCard">
+        <div class="chart-head"><h3>Population</h3><span class="sub" style="font-family:var(--mono);font-size:10px;color:var(--dim)">letzte 10 Minuten</span></div>
+        <div class="chart-wrap"><canvas id="popChart" class="px" role="img" aria-label="Liniendiagramm der Population von Pflanzenfressern und Raubtieren"></canvas></div>
+        <div class="legend" id="popLegend"><span class="lg herb"><i style="background:var(--herb)"></i>Pflanzenfresser <b id="legHerb">0</b></span><span class="lg carn"><i style="background:var(--carn)"></i>Raubtiere <b id="legCarn">0</b></span></div>
+      </div>
+      <div class="panel chart-card herb-mode" id="geneCard">
+        <div class="chart-head">
+          <h3>Durchschnittsgene</h3>
+          <div class="mini-seg" role="group" aria-label="Art für Gen-Diagramm">
+            <button type="button" data-gene-species="herb" aria-pressed="true">Pflanzenfresser</button>
+            <button type="button" data-gene-species="carn" aria-pressed="false">Raubtiere</button>
+          </div>
+        </div>
+        <div class="chart-wrap"><canvas id="geneChart" class="px" role="img" aria-label="Liniendiagramm der durchschnittlichen Gene, normiert auf ihren Wertebereich"></canvas></div>
+        <div class="legend" id="geneLegend"></div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="rail" aria-label="Details und Protokoll">
+    <section class="panel inspector" aria-label="Kreatur-Inspektor">
+      <div class="panel-head"><h2>Kreatur</h2><span class="badge" id="insBadge">Keine Auswahl</span></div>
+      <div class="insp-body">
+        <div class="ins-empty" id="insEmpty"><div class="mini-pix">?</div><span>Klicke oder tippe auf eine Kreatur in der Welt. Dann siehst du ihre Gene, Energie und Generation.</span></div>
+        <div class="ins-card" id="insCard" hidden>
+          <div class="ins-top">
+            <div class="swatch" id="insSwatch"></div>
+            <div class="ins-title">
+              <div class="ins-name"><span id="insName">Pflanzenfresser</span><span class="ins-id" id="insId">#0</span></div>
+              <div style="margin-top:5px"><span class="badge life" id="insState">Streift umher</span></div>
+            </div>
+          </div>
+          <div class="ins-energy">
+            <div class="ins-row"><span>ENERGIE</span><b id="insEnergyTxt">0 / 0</b></div>
+            <div class="bar" id="insEnergyBar"><i id="insEnergyFill"></i></div>
+          </div>
+          <div class="ins-meta">
+            <div class="meta-cell"><span>Generation</span><b id="insGen">0</b></div>
+            <div class="meta-cell"><span>Alter</span><b id="insAge">00:00</b></div>
+            <div class="meta-cell"><span>Nachkommen</span><b id="insKids">0</b></div>
+            <div class="meta-cell" id="insExtraCell"><span>Beute</span><b id="insKills">0</b></div>
+          </div>
+          <div class="genes" id="geneRows" aria-label="Gene">
+            <div class="gene" style="--gc:#ffd166"><span class="gname"><i style="background:#ffd166"></i>Tempo</span><span class="gbar"><i id="gbar-speed"></i></span><span class="gval" id="gval-speed">1.00×</span></div>
+            <div class="gene" style="--gc:#57e2c2"><span class="gname"><i style="background:#57e2c2"></i>Sichtweite</span><span class="gbar"><i id="gbar-vision"></i></span><span class="gval" id="gval-vision">8.0</span></div>
+            <div class="gene" style="--gc:#ff9a6b"><span class="gname"><i style="background:#ff9a6b"></i>Größe</span><span class="gbar"><i id="gbar-size"></i></span><span class="gval" id="gval-size">1.00</span></div>
+            <div class="gene" style="--gc:#b79cff"><span class="gname"><i style="background:#b79cff"></i>Stoffwechsel</span><span class="gbar"><i id="gbar-metabolism"></i></span><span class="gval" id="gval-metabolism">1.00</span></div>
+            <div class="gene" style="--gc:#c6f45f"><span class="gname"><i style="background:#c6f45f"></i>Fruchtbarkeit</span><span class="gbar"><i id="gbar-fertility"></i></span><span class="gval" id="gval-fertility">60 %</span></div>
+            <div class="gene color"><span class="gname"><i id="gdot-hue" style="background:#8fe65c"></i>Farbe</span><span class="gbar"><i id="gbar-hue"></i></span><span class="gval" id="gval-hue">H 98°</span></div>
+            <p class="gene-note">Jeder Vorteil kostet laufend Energie. Mutationen verändern Werte bei der Weitergabe leicht.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel log-panel" aria-label="Ereignisprotokoll">
+      <div class="panel-head"><h2>Ereignisse</h2><span class="sub" id="logCount">0 EINTRÄGE</span></div>
+      <ol class="log-list" id="logList" aria-live="polite"></ol>
+    </section>
+  </aside>
+</main>
+
+<footer class="foot">
+  <span><b>PIXEL LIFE</b> · Deterministische Ökosystem-Simulation · 120 × 72 Gitter · feste Schritte mit 60 Hz</span>
+  <span>Offline-fähig · keine Bibliotheken · <b>Leertaste</b> pausiert</span>
+</footer>
+
+<script>
+/* =====================================================================
+   PIXEL LIFE — Simulationskern (deterministisch, ohne DOM)
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  // ---------- Konstanten ----------
+  const WORLD_W = 120, WORLD_H = 72, CELLS = WORLD_W * WORLD_H;
+  const CELL_PX = 4, CANVAS_W = WORLD_W * CELL_PX, CANVAS_H = WORLD_H * CELL_PX;
+  const TICK_RATE = 60;
+  const DAY_TICKS = 5400;            // 90 s bei 1×
+  const DAYS_PER_SEASON = 2;
+  const SEASON_TICKS = DAY_TICKS * DAYS_PER_SEASON;
+  const SEASON_NAMES = ['Frühling', 'Sommer', 'Herbst', 'Winter'];
+  const SEASON_GROWTH = [1.25, 1.05, 0.78, 0.42];
+  const DAY_START_PHASE = 0.30;      // Start 07:12
+  const SAMPLE_TICKS = 300;          // alle 5 s bei 1×
+  const HISTORY_MAX = 360;
+  const CHART_WINDOW = 120;          // letzte 10 Minuten bei 1×
+  const MEADOW = 0, WATER = 1, ROCK = 2;
+  const GRID_CELL = 10;
+  const GRID_W = Math.ceil(WORLD_W / GRID_CELL), GRID_H = Math.ceil(WORLD_H / GRID_CELL);
+  const TAU = Math.PI * 2;
+
+  const PLANT_MAX = 4.0;
+  const PLANT_ENERGY = 9.0;
+  const PLANT_BASE_GROWTH = 0.00048;
+  const INIT_HERB = 80, INIT_CARN = 4;
+  const MAX_CREATURES = 4000;
+
+  const MUT_STEP = { speed: 0.065, vision: 1.1, size: 0.06, metabolism: 0.06, fertility: 0.055, hue: 7 };
+  const GENE_LIMITS = {
+    speed: [0.45, 1.65], vision: [3, 24], size: [0.55, 1.75], metabolism: [0.5, 1.6], fertility: [0.15, 1.0]
+  };
+  const GENE_KEYS = ['speed', 'vision', 'size', 'metabolism', 'fertility'];
+
+  const SPECIES = {
+    herb: {
+      key: 'herb', name: 'Pflanzenfresser', baseHue: 98, hueSpan: 42,
+      defaults: { speed: 1.0, vision: 8, size: 1.0, metabolism: 1.0, fertility: 0.62, hue: 98 },
+      initSd: { speed: 0.08, vision: 1.4, size: 0.08, metabolism: 0.07, fertility: 0.07, hue: 8 },
+      maturity: 4000, lifeMin: 9000, lifeMax: 14000,
+      moveBase: 1 / 5.8, fleeBoost: 1.14,
+      maxEBase: 42, maxESize: 58,
+      upkeepBase: 0.010, cSpeed: 0.008, cVision: 0.0008, cSize: 0.010, cMet: 0.007, cFert: 0.010,
+      hungerFrac: 0.90, breedBase: 0.76, breedFert: 0.12, cooldownBase: 2600,
+      biteBase: 0.040
+    },
+    carn: {
+      key: 'carn', name: 'Raubtier', baseHue: 4, hueSpan: 42,
+      defaults: { speed: 1.0, vision: 11, size: 1.0, metabolism: 1.0, fertility: 0.58, hue: 4 },
+      initSd: { speed: 0.07, vision: 1.8, size: 0.07, metabolism: 0.07, fertility: 0.07, hue: 8 },
+      maturity: 5400, lifeMin: 15000, lifeMax: 21000,
+      moveBase: 1 / 4.8, fleeBoost: 1.0,
+      maxEBase: 52, maxESize: 68,
+      upkeepBase: 0.010, cSpeed: 0.008, cVision: 0.0008, cSize: 0.010, cMet: 0.006, cFert: 0.010,
+      hungerFrac: 0.44, breedBase: 0.68, breedFert: 0.10, cooldownBase: 5600,
+      biteBase: 0
+    }
+  };
+
+  // ---------- Deterministischer Zufall ----------
+  function hashString(str) {
+    let h = 1779033703 ^ str.length;
+    for (let i = 0; i < str.length; i++) {
+      h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
+      h = (h << 13) | (h >>> 19);
+    }
+    h = Math.imul(h ^ (h >>> 16), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function gauss(rng) { return (rng() + rng() + rng() - 1.5) * 2; }
+  function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function smoothstep(a, b, x) {
+    const t = clamp((x - a) / (b - a), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+  function normHue(h) { return ((h % 360) + 360) % 360; }
+  function wrap180(a) { return ((a + 180) % 360 + 360) % 360 - 180; }
+  function clampHueOffset(type, off) {
+    const span = SPECIES[type].hueSpan;
+    return clamp(off, -span, span);
+  }
+
+  // ---------- Zeit, Tag/Nacht, Jahreszeiten ----------
+  function timeInfo(tick) {
+    const daysTotal = tick / DAY_TICKS;
+    const phase = (daysTotal + DAY_START_PHASE) % 1;            // 0 = Mitternacht
+    const daylight = smoothstep(0.20, 0.30, phase) * (1 - smoothstep(0.70, 0.80, phase));
+    const day = Math.floor(daysTotal + DAY_START_PHASE) + 1;
+    const hFloat = phase * 24;
+    const hour = Math.floor(hFloat);
+    const minute = Math.floor((hFloat - hour) * 60 + 1e-6);
+    const season = Math.floor(tick / SEASON_TICKS) % 4;
+    return { phase, daylight, darkness: 1 - daylight, day, hour, minute, season };
+  }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function clockString(ti) { return pad2(ti.hour) + ':' + pad2(ti.minute); }
+  function eventStamp(tick) { const ti = timeInfo(tick); return 'T' + ti.day + ' ' + clockString(ti); }
+  function simDuration(tick) {
+    const sec = Math.floor(tick / TICK_RATE);
+    return pad2(Math.floor(sec / 60)) + ':' + pad2(sec % 60);
+  }
+
+  // ---------- Terrain: Wiese, Wasser, Fels ----------
+  function ihash(x, y, seed) {
+    let h = (Math.imul(x | 0, 0x27d4eb2d) ^ Math.imul(y | 0, 0x165667b1) ^ (seed | 0)) | 0;
+    h = Math.imul(h ^ (h >>> 15), 0x85ebca6b);
+    h ^= h >>> 13;
+    h = Math.imul(h, 0xc2b2ae35);
+    h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  }
+  function valueNoise(x, y, scale, seed) {
+    const fx = x / scale, fy = y / scale;
+    const x0 = Math.floor(fx), y0 = Math.floor(fy);
+    const tx = fx - x0, ty = fy - y0;
+    const sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty);
+    const a = ihash(x0, y0, seed), b = ihash(x0 + 1, y0, seed);
+    const c = ihash(x0, y0 + 1, seed), d = ihash(x0 + 1, y0 + 1, seed);
+    return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy;
+  }
+  function generateTerrain(seedNum) {
+    const terrain = new Uint8Array(CELLS);
+    const heights = new Float32Array(CELLS);
+    for (let y = 0; y < WORLD_H; y++) {
+      for (let x = 0; x < WORLD_W; x++) {
+        const n = 0.62 * valueNoise(x, y, 24, seedNum) + 0.28 * valueNoise(x, y, 10, seedNum + 101) + 0.10 * valueNoise(x, y, 5, seedNum + 211);
+        heights[y * WORLD_W + x] = n;
+      }
+    }
+    const sorted = Float32Array.from(heights).sort();
+    const waterCut = sorted[Math.floor(CELLS * 0.13)];
+    const rockCut = sorted[Math.floor(CELLS * 0.93)];
+    for (let i = 0; i < CELLS; i++) {
+      const h = heights[i];
+      terrain[i] = h < waterCut ? WATER : (h > rockCut ? ROCK : MEADOW);
+    }
+    return terrain;
+  }
+
+  // ---------- Ereignisprotokoll ----------
+  function addEvent(sim, cat, msg) {
+    sim.events.push({ tick: sim.tick, stamp: eventStamp(sim.tick), cat, msg });
+    if (sim.events.length > 90) sim.events.shift();
+    sim.eventRev++;
+  }
+
+  // ---------- Genetik ----------
+  function makeInitialGenome(sim, type) {
+    const S = SPECIES[type], g = {};
+    for (const k of GENE_KEYS) g[k] = clamp(S.defaults[k] + gauss(sim.rng) * S.initSd[k], GENE_LIMITS[k][0], GENE_LIMITS[k][1]);
+    const off = clampHueOffset(type, gauss(sim.rng) * S.initSd.hue);
+    g.hue = normHue(S.baseHue + off);
+    return g;
+  }
+  function makeChildGenome(sim, a, b) {
+    const S = SPECIES[a.type], ga = a.g, gb = b.g, rate = sim.params.mutRate, g = {};
+    for (const k of GENE_KEYS) {
+      let v = (ga[k] + gb[k]) * 0.5;
+      if (sim.rng() < rate) v += gauss(sim.rng) * MUT_STEP[k];
+      g[k] = clamp(v, GENE_LIMITS[k][0], GENE_LIMITS[k][1]);
+    }
+    const ra = wrap180(ga.hue - S.baseHue), rb = wrap180(gb.hue - S.baseHue);
+    let off = (ra + rb) * 0.5;
+    if (sim.rng() < rate) off += gauss(sim.rng) * MUT_STEP.hue;
+    g[ 'hue' ] = normHue(S.baseHue + clampHueOffset(a.type, off));
+    return g;
+  }
+  function hueColors(type, hue) {
+    if (type === 'herb') return {
+      body: 'hsl(' + hue.toFixed(1) + ',58%,53%)', light: 'hsl(' + hue.toFixed(1) + ',70%,74%)', dark: 'hsl(' + hue.toFixed(1) + ',50%,31%)'
+    };
+    return {
+      body: 'hsl(' + hue.toFixed(1) + ',74%,56%)', light: 'hsl(' + hue.toFixed(1) + ',90%,76%)', dark: 'hsl(' + hue.toFixed(1) + ',62%,34%)'
+    };
+  }
+
+  // ---------- Kreaturen ----------
+  function deriveCreature(c) {
+    const S = SPECIES[c.type], g = c.g;
+    c.maxE = S.maxEBase + S.maxESize * g.size;
+    c.upkeep = S.upkeepBase + S.cSpeed * Math.pow(g.speed, 1.7) + S.cVision * Math.pow(g.vision, 1.15) +
+      S.cSize * Math.pow(g.size, 1.5) + S.cMet * Math.pow(g.metabolism, 1.6) + S.cFert * Math.pow(g.fertility, 1.5);
+    c.moveRate = S.moveBase * g.speed * Math.sqrt(g.metabolism);
+    c.hunger = c.maxE * S.hungerFrac;
+    c.breedAt = c.maxE * (S.breedBase - S.breedFert * g.fertility);
+    c.maturity = S.maturity;
+    c.coolBase = S.cooldownBase;
+    c.attackReach = 0.78 + 0.20 * g.size;
+    c.thinkEvery = (c.type === 'herb' ? 5 : 4) + (c.id % 4);
+    c.biteRate = c.type === 'herb' ? S.biteBase * Math.pow(g.metabolism, 1.25) * (0.8 + 0.2 * g.size) : 0;
+    c._rgb = hueColors(c.type, g.hue);
+  }
+  function createCreature(sim, type, x, y, opts) {
+    opts = opts || {};
+    const id = sim.nextId++;
+    const S = SPECIES[type];
+    const c = {
+      id, type, alive: true, x, y,
+      g: opts.genes || makeInitialGenome(sim, type),
+      gen: opts.gen || 0, age: opts.age || 0,
+      lifespan: opts.lifespan || Math.round(lerp(S.lifeMin, S.lifeMax, sim.rng())),
+      energy: 0, cooldown: opts.cooldown || 0, attackCd: 0,
+      thinkTimer: (id % 5) + 1, moveAcc: 0,
+      mode: 'wander', targetId: 0, tx: 0, ty: 0,
+      hx: 0.7071, hy: 0.7071, wanderTicks: 0, fx: 0, fy: 0, facing: 1, alertTicks: 0,
+      blocked: 0, ignoreId: 0, ignoreTicks: 0,
+      offspring: 0, kills: 0, _rgb: null
+    };
+    deriveCreature(c);
+    c.energy = opts.energy !== undefined ? opts.energy : c.maxE * 0.75;
+    sim.byId.set(id, c);
+    sim.creatures.push(c);
+    if (c.gen > sim.maxGen) sim.maxGen = c.gen;
+    return c;
+  }
+  function isReady(c) {
+    return c.alive && c.age >= c.maturity && c.cooldown <= 0 && c.energy >= c.breedAt;
+  }
+  function killCreature(sim, c, cause) {
+    if (!c.alive) return false;
+    c.alive = false; c.deathCause = cause; c.deathTick = sim.tick;
+    if (cause === 'predated') sim.stats.pred++; else if (cause === 'starve') { sim.stats.starve++; sim.stats['starve_' + c.type]++; } else if (cause === 'age') { sim.stats.old++; sim.stats['old_' + c.type]++; } else if (cause === 'meteor') sim.stats.meteor++;
+    const cx = clamp(Math.floor(c.x), 0, WORLD_W - 1), cy = clamp(Math.floor(c.y), 0, WORLD_H - 1);
+    const idx = cy * WORLD_W + cx;
+    if (sim.terrain[idx] === MEADOW) {
+      const add = (cause === 'predated' ? 0.35 : 0.8) * c.g.size;
+      sim.plant[idx] = Math.min(PLANT_MAX, sim.plant[idx] + add);
+    }
+    return true;
+  }
+
+  // ---------- Räumliches Raster ----------
+  function buildGrid(sim) {
+    const list = sim.creatures, n = list.length;
+    if (sim.gridNext.length < n) sim.gridNext = new Int32Array(Math.max(256, n * 2));
+    const head = sim.gridHead, next = sim.gridNext;
+    head.fill(-1);
+    for (let i = 0; i < n; i++) {
+      const c = list[i];
+      if (!c.alive) continue;
+      const bx = clamp(Math.floor(c.x / GRID_CELL), 0, GRID_W - 1);
+      const by = clamp(Math.floor(c.y / GRID_CELL), 0, GRID_H - 1);
+      const b = by * GRID_W + bx;
+      next[i] = head[b];
+      head[b] = i;
+    }
+  }
+  function findNearest(sim, c, type, radius, needReady) {
+    const list = sim.creatures, head = sim.gridHead, next = sim.gridNext;
+    const r2 = radius * radius;
+    const gx0 = clamp(Math.floor((c.x - radius) / GRID_CELL), 0, GRID_W - 1);
+    const gx1 = clamp(Math.floor((c.x + radius) / GRID_CELL), 0, GRID_W - 1);
+    const gy0 = clamp(Math.floor((c.y - radius) / GRID_CELL), 0, GRID_H - 1);
+    const gy1 = clamp(Math.floor((c.y + radius) / GRID_CELL), 0, GRID_H - 1);
+    let best = null, bestD2 = r2;
+    for (let gy = gy0; gy <= gy1; gy++) {
+      for (let gx = gx0; gx <= gx1; gx++) {
+        let i = head[gy * GRID_W + gx];
+        while (i !== -1) {
+          const o = list[i];
+          if (o.alive && o !== c && o.type === type && (!needReady || isReady(o)) && !(o.id === c.ignoreId && c.ignoreTicks > 0)) {
+            const dx = o.x - c.x, dy = o.y - c.y, d2 = dx * dx + dy * dy;
+            if (d2 <= bestD2 && d2 > 0.000001) { bestD2 = d2; best = o; }
+          }
+          i = next[i];
+        }
+      }
+    }
+    return best;
+  }
+  function threatVector(sim, c, radius) {
+    const list = sim.creatures, head = sim.gridHead, next = sim.gridNext;
+    const r2 = radius * radius;
+    const gx0 = clamp(Math.floor((c.x - radius) / GRID_CELL), 0, GRID_W - 1);
+    const gx1 = clamp(Math.floor((c.x + radius) / GRID_CELL), 0, GRID_W - 1);
+    const gy0 = clamp(Math.floor((c.y - radius) / GRID_CELL), 0, GRID_H - 1);
+    const gy1 = clamp(Math.floor((c.y + radius) / GRID_CELL), 0, GRID_H - 1);
+    let fx = 0, fy = 0, found = false;
+    for (let gy = gy0; gy <= gy1; gy++) {
+      for (let gx = gx0; gx <= gx1; gx++) {
+        let i = head[gy * GRID_W + gx];
+        while (i !== -1) {
+          const o = list[i];
+          if (o.alive && o.type === 'carn' && o !== c) {
+            const dx = c.x - o.x, dy = c.y - o.y, d2 = dx * dx + dy * dy;
+            if (d2 <= r2) {
+              found = true;
+              if (d2 < 0.01) {
+                const a = c.id * 2.399963 + sim.tick * 0.37;
+                fx += Math.cos(a) * 12; fy += Math.sin(a) * 12;
+              } else {
+                const w = 1 / (d2 + 0.35);
+                fx += dx * w; fy += dy * w;
+              }
+            }
+          }
+          i = next[i];
+        }
+      }
+    }
+    if (!found) return false;
+    const len = Math.hypot(fx, fy);
+    if (len < 0.0001) {
+      const a = c.id * 1.7 + sim.tick * 0.31;
+      c.fx = Math.cos(a); c.fy = Math.sin(a);
+    } else { c.fx = fx / len; c.fy = fy / len; }
+    return true;
+  }
+
+  // ---------- Verhalten: Prioritäten fliehen > fressen > Partner > umherstreifen ----------
+  function goWander(sim, c) {
+    if (c.mode === 'wander' && c.wanderTicks > 0) return;
+    const a = sim.rng() * TAU;
+    c.hx = Math.cos(a); c.hy = Math.sin(a);
+    c.wanderTicks = 45 + Math.floor(sim.rng() * 120);
+    c.mode = 'wander';
+  }
+  function thinkHerb(sim, c) {
+    const threatR = c.g.vision * (0.62 + 0.38 * sim.daylight);
+    if (threatVector(sim, c, threatR)) {
+      c.mode = 'flee';
+      c.alertTicks = 300;
+      c.thinkTimer = Math.max(2, c.thinkEvery - 2 + (c.id & 1));
+      c.wanderTicks = 0;
+      return;
+    }
+    if (c.mode === 'flee' && c.alertTicks > 0) {
+      c.alertTicks -= c.thinkEvery + 2;
+      c.thinkTimer = Math.max(2, c.thinkEvery - 2 + (c.id & 1));
+      return;
+    }
+    const ccx = clamp(Math.floor(c.x), 0, WORLD_W - 1), ccy = clamp(Math.floor(c.y), 0, WORLD_H - 1);
+    if (c.energy < c.hunger) {
+      const here = ccy * WORLD_W + ccx;
+      if (sim.terrain[here] === MEADOW && sim.plant[here] > 0.08) {
+        c.mode = 'forage'; c.tx = ccx; c.ty = ccy; return;
+      }
+      const rad = c.g.vision;
+      let bx = -1, by = -1, bestScore = 0.015;
+      for (let k = 0; k < 12; k++) {
+        const a = sim.rng() * TAU, rr = rad * Math.sqrt(sim.rng());
+        const sx = Math.floor(c.x + Math.cos(a) * rr), sy = Math.floor(c.y + Math.sin(a) * rr);
+        if (sx < 0 || sy < 0 || sx >= WORLD_W || sy >= WORLD_H) continue;
+        const ti = sy * WORLD_W + sx;
+        if (sim.terrain[ti] !== MEADOW) continue;
+        const p = sim.plant[ti];
+        if (p < 0.08) continue;
+        const dist = Math.hypot(sx + 0.5 - c.x, sy + 0.5 - c.y);
+        const score = p - dist * 0.045;
+        if (score > bestScore) { bestScore = score; bx = sx; by = sy; }
+      }
+      if (bx >= 0) { c.mode = 'forage'; c.tx = bx; c.ty = by; return; }
+      goWander(sim, c); return;
+    }
+    if (isReady(c)) {
+      const m = findNearest(sim, c, 'herb', Math.max(c.g.vision * 2.2, 48), true);
+      if (m) { c.mode = 'mate'; c.targetId = m.id; return; }
+    }
+    goWander(sim, c);
+  }
+  function thinkCarn(sim, c) {
+    if (c.energy < c.hunger) {
+      const huntR = c.g.vision * (0.82 + 0.18 * sim.daylight);
+      const prey = findNearest(sim, c, 'herb', huntR, false);
+      if (prey) { c.mode = 'hunt'; c.targetId = prey.id; return; }
+      goWander(sim, c); return;
+    }
+    if (isReady(c)) {
+      const m = findNearest(sim, c, 'carn', Math.max(c.g.vision * 4.0, 120), true);
+      if (m) { c.mode = 'mate'; c.targetId = m.id; return; }
+    }
+    goWander(sim, c);
+  }
+  function think(sim, c) { if (c.type === 'herb') thinkHerb(sim, c); else thinkCarn(sim, c); }
+
+  function passableAt(sim, x, y) {
+    if (x < 0 || y < 0 || x >= WORLD_W || y >= WORLD_H) return false;
+    return sim.terrain[(y | 0) * WORLD_W + (x | 0)] === MEADOW;
+  }
+  function stepMove(sim, c, dx, dy) {
+    const len = Math.hypot(dx, dy);
+    if (len < 0.00001) return false;
+    dx /= len; dy /= len;
+    c.facing = dx >= 0 ? 1 : -1;
+    const nx = c.x + dx, ny = c.y + dy;
+    if (passableAt(sim, nx, ny)) { c.x = nx; c.y = ny; return true; }
+    if (Math.abs(dx) > 0.01 && passableAt(sim, nx, c.y)) { c.x = nx; return true; }
+    if (Math.abs(dy) > 0.01 && passableAt(sim, c.x, ny)) { c.y = ny; return true; }
+    return false;
+  }
+  function stepAround(sim, c, dx, dy) {
+    if (stepMove(sim, c, dx, dy)) return true;
+    const len = Math.hypot(dx, dy);
+    if (len < 0.00001) return false;
+    const ux = dx / len, uy = dy / len;
+    const side = ((c.id + sim.tick) & 1) ? 1 : -1;
+    if (stepMove(sim, c, -uy * side, ux * side)) return true;
+    if (stepMove(sim, c, uy * side, -ux * side)) return true;
+    return false;
+  }
+  function tryGraze(sim, c) {
+    if (c.type !== 'herb' || c.mode === 'flee' || c.energy >= c.hunger) return;
+    const cx = clamp(Math.floor(c.x), 0, WORLD_W - 1), cy = clamp(Math.floor(c.y), 0, WORLD_H - 1);
+    const idx = cy * WORLD_W + cx;
+    if (sim.terrain[idx] !== MEADOW) return;
+    const p = sim.plant[idx];
+    if (p <= 0.004) return;
+    const take = Math.min(p, c.biteRate);
+    const left = p - take;
+    sim.plant[idx] = left;
+    c.energy = Math.min(c.maxE, c.energy + take * PLANT_ENERGY);
+    if (left < 0.06 && c.mode === 'forage' && c.tx === cx && c.ty === cy) c.thinkTimer = Math.min(c.thinkTimer, 1);
+  }
+  function tryAttack(sim, c, t) {
+    if (c.attackCd > 0 || !t.alive) return false;
+    c.attackCd = Math.max(10, Math.round(26 - 9 * (c.g.metabolism - 0.5)));
+    let chance = 0.45 + 0.55 * (c.g.size - t.g.size);
+    if (t.g.size > c.g.size + 0.35) chance -= 0.25;
+    chance = clamp(chance, 0.06, 0.96);
+    if (sim.rng() < chance) {
+      const gain = 16 + 26 * t.g.size + 0.50 * Math.max(0, t.energy);
+      killCreature(sim, t, 'predated');
+      c.energy = Math.min(c.maxE, c.energy + gain);
+      c.kills++;
+      return true;
+    }
+    c.energy = Math.max(1, c.energy - 0.6);
+    t.thinkTimer = 0;
+    return false;
+  }
+  function birthSpot(sim, a, b) {
+    const mx = (a.x + b.x) * 0.5, my = (a.y + b.y) * 0.5;
+    for (let k = 0; k < 6; k++) {
+      const ang = sim.rng() * TAU, rr = 0.3 + sim.rng() * 0.9;
+      const x = mx + Math.cos(ang) * rr, y = my + Math.sin(ang) * rr;
+      if (passableAt(sim, x, y)) return { x, y };
+    }
+    if (passableAt(sim, a.x, a.y)) return { x: a.x, y: a.y };
+    return { x: b.x, y: b.y };
+  }
+  function tryMate(sim, a, b) {
+    if (!a.alive || !b.alive || a === b) return false;
+    if (!isReady(a) || !isReady(b)) return false;
+    const maxD = 1.35 + 0.15 * (a.g.size + b.g.size);
+    if (Math.hypot(a.x - b.x, a.y - b.y) > maxD) return false;
+    if (sim.creatures.length >= MAX_CREATURES) return false;
+    const twinChance = clamp(((a.g.fertility + b.g.fertility) * 0.5 - 0.66) * 0.30, 0, 0.12);
+    const litter = sim.rng() < twinChance ? 2 : 1;
+    const reproBase = a.type === 'carn' ? 0.25 : 0.26;
+    const costA = a.maxE * (reproBase + 0.06 * (litter - 1));
+    const costB = b.maxE * (reproBase + 0.06 * (litter - 1));
+    if (a.energy < costA + 0.5 || b.energy < costB + 0.5) return false;
+    a.energy -= costA; b.energy -= costB;
+    a.cooldown = Math.round(a.coolBase * (1.35 - 0.65 * a.g.fertility));
+    b.cooldown = Math.round(b.coolBase * (1.35 - 0.65 * b.g.fertility));
+    const childGen = Math.max(a.gen, b.gen) + 1;
+    for (let k = 0; k < litter; k++) {
+      if (sim.creatures.length >= MAX_CREATURES) break;
+      const genes = makeChildGenome(sim, a, b);
+      const spot = birthSpot(sim, a, b);
+      const child = createCreature(sim, a.type, spot.x, spot.y, {
+        genes, gen: childGen, age: 0, cooldown: 0, energy: 0, lifespan: undefined
+      });
+      child.energy = child.maxE * 0.36;
+      child.thinkTimer = 2 + (child.id % 4);
+      a.offspring++; b.offspring++; sim.stats.born++; sim.stats['born_' + a.type]++;
+    }
+    a.mode = 'wander'; a.wanderTicks = 0; a.thinkTimer = Math.max(a.thinkTimer, 2);
+    b.mode = 'wander'; b.wanderTicks = 0; b.thinkTimer = 0;
+    return true;
+  }
+  function moveTick(sim, c) {
+    if (!c.alive) return;
+    switch (c.mode) {
+      case 'flee': {
+        let ok = stepMove(sim, c, c.fx, c.fy);
+        if (!ok) ok = stepMove(sim, c, -c.fy, c.fx) || stepMove(sim, c, c.fy, -c.fx);
+        if (ok) c.energy -= 0.012 * c.g.size;
+        break;
+      }
+      case 'wander': {
+        if (!stepMove(sim, c, c.hx, c.hy)) {
+          const side = ((c.id + sim.tick) & 1) ? 1 : -1;
+          const nx = -c.hy * side, ny = c.hx * side;
+          if (!stepMove(sim, c, nx, ny)) { c.hx = -c.hx; c.hy = -c.hy; c.wanderTicks = 0; }
+          else { c.hx = nx; c.hy = ny; }
+        }
+        c.energy -= 0.004 * c.g.size;
+        break;
+      }
+      case 'forage': {
+        const dx = c.tx + 0.5 - c.x, dy = c.ty + 0.5 - c.y;
+        if (Math.hypot(dx, dy) <= 0.55) { c.moveAcc = 0; c.blocked = 0; break; }
+        if (!stepAround(sim, c, dx, dy)) {
+          c.blocked++;
+          if (c.blocked >= 3) { c.blocked = 0; c.mode = 'wander'; c.wanderTicks = 0; c.thinkTimer = 0; }
+        } else c.blocked = 0;
+        c.energy -= 0.004 * c.g.size;
+        break;
+      }
+      case 'mate': {
+        const t = sim.byId.get(c.targetId);
+        if (!t || !t.alive || !isReady(t)) { c.mode = 'wander'; c.wanderTicks = 0; c.thinkTimer = 0; break; }
+        if (tryMate(sim, c, t)) { c.blocked = 0; break; }
+        if (!stepAround(sim, c, t.x - c.x, t.y - c.y)) {
+          c.blocked++;
+          if (c.blocked >= 4) { c.blocked = 0; c.mode = 'wander'; c.wanderTicks = 0; c.thinkTimer = 0; break; }
+        } else c.blocked = 0;
+        c.energy -= 0.004 * c.g.size;
+        tryMate(sim, c, t);
+        break;
+      }
+      case 'hunt': {
+        const t = sim.byId.get(c.targetId);
+        if (!t || !t.alive) { c.mode = 'wander'; c.wanderTicks = 0; c.thinkTimer = 0; break; }
+        let d = Math.hypot(t.x - c.x, t.y - c.y);
+        if (d <= c.attackReach && tryAttack(sim, c, t)) { c.blocked = 0; break; }
+        if (!stepAround(sim, c, t.x - c.x, t.y - c.y)) {
+          c.blocked++;
+          if (c.blocked >= 3) {
+            c.blocked = 0; c.ignoreId = t.id; c.ignoreTicks = 260;
+            c.mode = 'wander'; c.wanderTicks = 0; c.thinkTimer = 0; break;
+          }
+        } else c.blocked = 0;
+        c.energy -= 0.006 * c.g.size;
+        if (t.alive && Math.hypot(t.x - c.x, t.y - c.y) <= c.attackReach) tryAttack(sim, c, t);
+        break;
+      }
+    }
+  }
+
+  // ---------- Pflanzen ----------
+  function growPlants(sim, ti) {
+    const rate = PLANT_BASE_GROWTH * sim.params.growthMul * (0.20 + 0.80 * ti.daylight) * SEASON_GROWTH[ti.season];
+    const plant = sim.plant, grass = sim.grassIdx, invMax = 1 / PLANT_MAX;
+    for (let k = 0; k < grass.length; k++) {
+      const i = grass[k], p = plant[i];
+      if (p < PLANT_MAX) plant[i] = p + rate * (1 - p * invMax);
+    }
+  }
+
+  // ---------- Statistik ----------
+  function recordSample(sim) {
+    let nH = 0, nC = 0;
+    const sH = { speed: 0, vision: 0, size: 0, metabolism: 0, fertility: 0 };
+    const sC = { speed: 0, vision: 0, size: 0, metabolism: 0, fertility: 0 };
+    const list = sim.creatures;
+    for (let i = 0; i < list.length; i++) {
+      const c = list[i];
+      if (!c.alive) continue;
+      const tgt = c.type === 'herb' ? sH : sC;
+      for (const k of GENE_KEYS) tgt[k] += c.g[k];
+      if (c.type === 'herb') nH++; else nC++;
+    }
+    let gH = null, gC = null;
+    if (nH > 0) { gH = {}; for (const k of GENE_KEYS) gH[k] = sH[k] / nH; }
+    if (nC > 0) { gC = {}; for (const k of GENE_KEYS) gC[k] = sC[k] / nC; }
+    sim.history.push({ tick: sim.tick, herb: nH, carn: nC, genesH: gH, genesC: gC });
+    if (sim.history.length > HISTORY_MAX) sim.history.shift();
+    sim.pop.herb = nH; sim.pop.carn = nC;
+    sim.sampleRev++;
+  }
+  function computeLiveStats(sim) {
+    let nH = 0, nC = 0, sumGenH = 0, sumGenC = 0;
+    const list = sim.creatures;
+    for (let i = 0; i < list.length; i++) {
+      const c = list[i];
+      if (!c.alive) continue;
+      if (c.type === 'herb') { nH++; sumGenH += c.gen; } else { nC++; sumGenC += c.gen; }
+    }
+    const grass = sim.grassIdx, plant = sim.plant;
+    let total = 0;
+    for (let k = 0; k < grass.length; k++) total += plant[grass[k]];
+    const cover = grass.length ? (total / (grass.length * PLANT_MAX)) * 100 : 0;
+    return {
+      herb: nH, carn: nC,
+      avgGenH: nH ? sumGenH / nH : 0, avgGenC: nC ? sumGenC / nC : 0,
+      maxGen: sim.maxGen, plantCover: cover, plantTotal: total,
+      grassCount: grass.length
+    };
+  }
+
+  // ---------- Welt erzeugen ----------
+  function randomGrassCell(sim) {
+    for (let k = 0; k < 200; k++) {
+      const x = Math.floor(sim.rng() * WORLD_W), y = Math.floor(sim.rng() * WORLD_H);
+      if (sim.terrain[y * WORLD_W + x] === MEADOW) return { x, y };
+    }
+    for (let y = 0; y < WORLD_H; y++) for (let x = 0; x < WORLD_W; x++) if (sim.terrain[y * WORLD_W + x] === MEADOW) return { x, y };
+    return { x: 0, y: 0 };
+  }
+  function createSim(seedInput, options) {
+    options = options || {};
+    const seedStr = String(seedInput == null ? '' : seedInput).trim() || 'PIXELLIFE-01';
+    const seedNum = hashString(seedStr);
+    const rng = mulberry32(seedNum ^ 0x9E3779B9);
+    const sim = {
+      seedStr, seedNum, rng, tick: 0,
+      params: {
+        mutRate: options.mutRate !== undefined ? options.mutRate : 0.12,
+        growthMul: options.growthMul !== undefined ? options.growthMul : 1.0
+      },
+      terrain: null, plant: null, grassIdx: null,
+      creatures: [], byId: new Map(), nextId: 1,
+      gridHead: new Int32Array(GRID_W * GRID_H), gridNext: new Int32Array(256),
+      events: [], eventRev: 0, history: [], sampleRev: 0,
+      pop: { herb: 0, carn: 0 }, maxGen: 0, nextGenMilestone: 5,
+      records: { herb: INIT_HERB, carn: INIT_CARN }, stats: { born: 0, pred: 0, starve: 0, old: 0, meteor: 0, born_herb: 0, born_carn: 0, starve_herb: 0, starve_carn: 0, old_herb: 0, old_carn: 0 },
+      terrainRev: 0, daylight: 1, season: 0, timeInfo: null
+    };
+    sim.terrain = generateTerrain(seedNum);
+    sim.plant = new Float32Array(CELLS);
+    const grass = [];
+    for (let i = 0; i < CELLS; i++) if (sim.terrain[i] === MEADOW) { grass.push(i); sim.plant[i] = PLANT_MAX * (0.30 + 0.55 * rng()); }
+    sim.grassIdx = Int32Array.from(grass);
+    sim.timeInfo = timeInfo(0); sim.daylight = sim.timeInfo.daylight; sim.season = sim.timeInfo.season;
+
+    // Startpopulation
+    for (let k = 0; k < INIT_HERB; k++) {
+      const cell = randomGrassCell(sim);
+      const c = createCreature(sim, 'herb', cell.x + 0.5, cell.y + 0.5, { age: 0, energy: 0 });
+      applyInitialState(sim, c);
+    }
+    for (let k = 0; k < INIT_CARN; k++) {
+      const cell = randomGrassCell(sim);
+      const c = createCreature(sim, 'carn', cell.x + 0.5, cell.y + 0.5, { age: 0, energy: 0 });
+      applyInitialState(sim, c);
+    }
+    buildGrid(sim);
+    addEvent(sim, 'world', 'Welt erschaffen · Seed ' + seedStr);
+    addEvent(sim, 'season', 'Frühling beginnt · Tag ' + sim.timeInfo.day);
+    recordSample(sim);
+    return sim;
+  }
+  function applyInitialState(sim, c) {
+    if (c.type === 'herb') {
+      c.age = Math.floor(sim.rng() * c.lifespan * 0.55);
+      c.energy = c.maxE * (0.72 + sim.rng() * 0.24);
+      c.cooldown = Math.floor(sim.rng() * 700);
+    } else {
+      c.age = c.maturity + Math.floor(sim.rng() * 700);
+      if (c.age > c.lifespan * 0.5) c.age = Math.floor(c.lifespan * 0.35);
+      c.energy = c.maxE * (0.78 + sim.rng() * 0.18);
+      c.cooldown = Math.floor(sim.rng() * 1500);
+    }
+    c.thinkTimer = 1 + (c.id % 6);
+  }
+
+  // ---------- Simulationsschritt ----------
+  function stepSim(sim) {
+    const oldSeason = seasonAt(sim.tick);
+    sim.tick++;
+    const ti = timeInfo(sim.tick);
+    sim.timeInfo = ti; sim.daylight = ti.daylight; sim.season = ti.season;
+    if (ti.season !== oldSeason) addEvent(sim, 'season', SEASON_NAMES[ti.season] + ' beginnt · Tag ' + ti.day);
+    growPlants(sim, ti);
+    buildGrid(sim);
+
+    const list = sim.creatures, n0 = list.length;
+    for (let i = 0; i < n0; i++) {
+      const c = list[i];
+      if (!c.alive) continue;
+      c.age++;
+      if (c.cooldown > 0) c.cooldown--;
+      if (c.attackCd > 0) c.attackCd--;
+      if (c.wanderTicks > 0) c.wanderTicks--;
+      if (c.ignoreTicks > 0) c.ignoreTicks--;
+      c.energy -= c.upkeep;
+      if (c.energy <= 0) { killCreature(sim, c, 'starve'); continue; }
+      if (c.age >= c.lifespan) { killCreature(sim, c, 'age'); continue; }
+      if (--c.thinkTimer <= 0) { c.thinkTimer = c.thinkEvery; think(sim, c); }
+      if (c.type === 'herb') tryGraze(sim, c);
+      if (!c.alive) continue;
+      const boost = c.mode === 'flee' ? SPECIES.herb.fleeBoost : 1;
+      c.moveAcc += c.moveRate * boost;
+      let steps = 0;
+      while (c.moveAcc >= 1 && c.alive && steps < 2) {
+        c.moveAcc -= 1; steps++;
+        moveTick(sim, c);
+        if (c.type === 'herb' && c.alive) tryGraze(sim, c);
+      }
+      if (steps === 2) c.moveAcc = Math.min(c.moveAcc, 0.95);
+    }
+
+    // Tote entfernen, Bestände zählen
+    let w = 0, nH = 0, nC = 0;
+    for (let i = 0; i < list.length; i++) {
+      const c = list[i];
+      if (c.alive) { list[w++] = c; if (c.type === 'herb') nH++; else nC++; }
+      else sim.byId.delete(c.id);
+    }
+    list.length = w;
+    const prevH = sim.pop.herb, prevC = sim.pop.carn;
+    sim.pop.herb = nH; sim.pop.carn = nC;
+
+    if (nH === 0 && prevH > 0) addEvent(sim, 'danger', 'Pflanzenfresser sind ausgestorben.');
+    if (nC === 0 && prevC > 0) addEvent(sim, 'danger', 'Raubtiere sind ausgestorben.');
+    if (nH > sim.records.herb * 1.3 && nH >= sim.records.herb + 20) {
+      sim.records.herb = nH; addEvent(sim, 'life', 'Neuer Höchststand: ' + nH + ' Pflanzenfresser');
+    }
+    if (nC > sim.records.carn * 1.3 && nC >= sim.records.carn + 8) {
+      sim.records.carn = nC; addEvent(sim, 'life', 'Neuer Höchststand: ' + nC + ' Raubtiere');
+    }
+    while (sim.maxGen >= sim.nextGenMilestone) {
+      addEvent(sim, 'life', 'Generation ' + sim.nextGenMilestone + ' erreicht');
+      sim.nextGenMilestone += 5;
+    }
+    if (sim.tick % SAMPLE_TICKS === 0) recordSample(sim);
+  }
+  function seasonAt(tick) { return Math.floor(tick / SEASON_TICKS) % 4; }
+
+  // ---------- Werkzeuge ----------
+  function creatureAtCell(sim, cx, cy) {
+    const list = sim.creatures;
+    for (let i = 0; i < list.length; i++) {
+      const c = list[i];
+      if (c.alive && Math.floor(c.x) === cx && Math.floor(c.y) === cy) return c;
+    }
+    return null;
+  }
+  function applyTool(sim, tool, cx, cy, opts) {
+    opts = opts || {};
+    cx = clamp(Math.floor(cx), 0, WORLD_W - 1); cy = clamp(Math.floor(cy), 0, WORLD_H - 1);
+    if (tool === 'feed') {
+      const R = 2.6; let added = 0, cells = 0;
+      for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
+        if (dx * dx + dy * dy > R * R) continue;
+        const x = cx + dx, y = cy + dy;
+        if (x < 0 || y < 0 || x >= WORLD_W || y >= WORLD_H) continue;
+        const idx = y * WORLD_W + x;
+        if (sim.terrain[idx] !== MEADOW) continue;
+        const before = sim.plant[idx], after = Math.min(PLANT_MAX, before + 1.3);
+        if (after > before + 0.001) { sim.plant[idx] = after; added += after - before; cells++; }
+      }
+      return { ok: cells > 0, added, cells };
+    }
+    if (tool === 'rock') {
+      let placed = 0;
+      for (let dy = 0; dy <= 1; dy++) for (let dx = 0; dx <= 1; dx++) {
+        const x = cx + dx, y = cy + dy;
+        if (x >= WORLD_W || y >= WORLD_H) continue;
+        const idx = y * WORLD_W + x;
+        if (sim.terrain[idx] === ROCK) continue;
+        if (creatureAtCell(sim, x, y)) continue;
+        sim.terrain[idx] = ROCK; sim.plant[idx] = 0; placed++;
+      }
+      if (placed > 0) sim.terrainRev++;
+      return { ok: placed > 0, placed };
+    }
+    if (tool === 'herb' || tool === 'carn') {
+      const type = tool === 'herb' ? 'herb' : 'carn';
+      let spot = null;
+      if (sim.terrain[cy * WORLD_W + cx] === MEADOW) spot = { x: cx, y: cy };
+      if (!spot) {
+        for (let r = 1; r <= 9 && !spot; r++) {
+          for (let dy = -r; dy <= r && !spot; dy++) for (let dx = -r; dx <= r && !spot; dx++) {
+            if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+            const x = cx + dx, y = cy + dy;
+            if (x < 0 || y < 0 || x >= WORLD_W || y >= WORLD_H) continue;
+            if (sim.terrain[y * WORLD_W + x] === MEADOW) spot = { x, y };
+          }
+        }
+      }
+      if (!spot) return { ok: false };
+      const c = createCreature(sim, type, spot.x + 0.5, spot.y + 0.5, { age: 0, energy: 0, gen: 0 });
+      c.lifespan = Math.round(lerp(SPECIES[type].lifeMin, SPECIES[type].lifeMax, sim.rng()));
+      c.age = c.maturity + Math.floor(sim.rng() * 800);
+      if (c.age > c.lifespan * 0.75) c.age = Math.floor(c.lifespan * 0.4);
+      c.energy = c.maxE * 0.86; c.cooldown = 0; c.thinkTimer = 2; c.mode = 'wander'; c.wanderTicks = 0;
+      if (!opts.quiet) addEvent(sim, 'tool', SPECIES[type].name + ' ausgesetzt · (' + spot.x + ', ' + spot.y + ')');
+      return { ok: true, creature: c, x: spot.x, y: spot.y };
+    }
+    if (tool === 'meteor') {
+      const R = 10, R2 = R * R; let killed = 0;
+      for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
+        const d2 = dx * dx + dy * dy;
+        if (d2 > R2) continue;
+        const x = cx + dx, y = cy + dy;
+        if (x < 0 || y < 0 || x >= WORLD_W || y >= WORLD_H) continue;
+        const idx = y * WORLD_W + x;
+        sim.plant[idx] = 0;
+        if (d2 < 2.8 * 2.8) sim.terrain[idx] = ROCK;
+        else if (d2 < 4.3 * 4.3 && sim.rng() < 0.35) sim.terrain[idx] = ROCK;
+      }
+      const list = sim.creatures;
+      for (let i = 0; i < list.length; i++) {
+        const c = list[i]; if (!c.alive) continue;
+        const d = Math.hypot(c.x - (cx + 0.5), c.y - (cy + 0.5));
+        if (d > R) continue;
+        if (d < 3.2 || sim.rng() < (1 - d / R) * 0.82) { if (killCreature(sim, c, 'meteor')) killed++; }
+      }
+      sim.terrainRev++;
+      addEvent(sim, 'danger', 'Meteorit schlägt bei (' + cx + ', ' + cy + ') ein · ' + killed + ' Opfer');
+      return { ok: true, killed, x: cx, y: cy };
+    }
+    return { ok: false };
+  }
+
+  // ---------- Export für Node-Tests (im Browser nicht aktiv) ----------
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+      createSim, stepSim, applyTool, timeInfo, computeLiveStats, clockString, simDuration,
+      WORLD_W, WORLD_H, CELLS, CELL_PX, CANVAS_W, CANVAS_H, TICK_RATE, DAY_TICKS, SEASON_TICKS,
+      SEASON_NAMES, SAMPLE_TICKS, HISTORY_MAX, CHART_WINDOW, PLANT_MAX, GENE_LIMITS, GENE_KEYS, SPECIES, MUT_STEP,
+      MAX_CREATURES, MEADOW, WATER, ROCK, GRID_W, GRID_H, findNearest
+    };
+    return;
+  }
+
+  /* =====================================================================
+     PIXEL LIFE — Oberfläche, Canvas-Rendering, Diagramme, Bedienung
+     ===================================================================== */
+  const $ = (id) => document.getElementById(id);
+  const DEFAULT_SEED = 'PIXELLIFE-01';
+  const STEP_MS = 1000 / TICK_RATE;
+  const SEASON_CLASS = ['spring', 'summer', 'autumn', 'winter'];
+  const GENE_VIEW = [
+    { key: 'speed', label: 'Tempo', color: '#ffd166', fmt: (v) => v.toFixed(2) + '×' },
+    { key: 'vision', label: 'Sichtweite', color: '#57e2c2', fmt: (v) => v.toFixed(1) },
+    { key: 'size', label: 'Größe', color: '#ff9a6b', fmt: (v) => v.toFixed(2) },
+    { key: 'metabolism', label: 'Stoffwechsel', color: '#b79cff', fmt: (v) => v.toFixed(2) },
+    { key: 'fertility', label: 'Fruchtbarkeit', color: '#c6f45f', fmt: (v) => Math.round(v * 100) + ' %' }
+  ];
+  const TOOL_INFO = {
+    select: ['AUSWAHL', 'Klicke auf eine Kreatur, um Gene, Energie und Generation zu sehen.'],
+    feed: ['FUTTER', 'Klicken oder ziehen, um Pflanzen zu düngen. Futter wächst nur auf Wiese.'],
+    herb: ['PFLANZENFRESSER', 'Klicke auf eine Wiese, um einen Pflanzenfresser auszusetzen.'],
+    carn: ['RAUBTIER', 'Klicke auf eine Wiese, um ein Raubtier auszusetzen.'],
+    rock: ['FELS', 'Klicken oder ziehen, um Fels zu setzen. Kreaturen werden dabei nicht begraben.'],
+    meteor: ['METEOR', 'Klicke auf die Welt, um einen Meteoriten einzuschlagen. Er zerstört Pflanzen und Kreaturen.'],
+  };
+  const SEASON_PAL = [
+    { grassA: '#3b7838', grassB: '#356f35', speckA: '#4d9344', speckB: '#5fa64c', detail: ['#ffd66b', '#ff9fb4', '#f7f2a6'],
+      plantDark: '#2c6a2b', plantMid: '#54a43d', plantLight: '#9be05a', bloom: '#d8f78a' },
+    { grassA: '#377436', grassB: '#316b33', speckA: '#4f8c3d', speckB: '#6aa042', detail: ['#ffd35a', '#fff2b0'],
+      plantDark: '#2b6629', plantMid: '#4e9d39', plantLight: '#8fd455', bloom: '#ffe27a' },
+    { grassA: '#626238', grassB: '#595b33', speckA: '#85783d', speckB: '#9c8340', detail: ['#e8a33d', '#d4673f', '#e7c96c'],
+      plantDark: '#5a5628', plantMid: '#8f8739', plantLight: '#d2bc58', bloom: '#f1aa4a' },
+    { grassA: '#6d8178', grassB: '#64776f', speckA: '#a6b9b1', speckB: '#c4d4cc', detail: ['#edf7f7'],
+      plantDark: '#5b716d', plantMid: '#89a39c', plantLight: '#d4e6df', bloom: '#ffffff' }
+  ];
+  const WATER_BASE = '#1b4c5c', WATER_DEEP = '#16404f', WATER_LITE = '#2a6a78', WATER_HI = '#4c9aa4';
+  const ROCK_BASE = '#55676e', ROCK_HI = '#81969d', ROCK_MID = '#687e85', ROCK_LO = '#34434a';
+
+  const canvas = $('world');
+  const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  const popChart = $('popChart'), geneChart = $('geneChart');
+
+  const ui = {
+    running: true, speed: 1, tool: 'select', selected: null, geneSpecies: 'herb',
+    hover: null, painting: false, lastPaintKey: '', strokeFood: 0, strokeRock: 0,
+    simAcc: 0, lastFrame: performance.now(), lastUi: 0, lastCharts: 0,
+    logRev: -1, sampleRev: -1, effects: [], waterIdx: [], live: null,
+    cache: null, cacheKey: '', chartDirty: true, pendingChartFrame: 0
+  };
+  let sim = null;
+
+  // ---------- Laufsteuerung ----------
+  function randomSeed() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let out = 'PL-';
+    if (window.crypto && window.crypto.getRandomValues) {
+      const arr = new Uint32Array(5); window.crypto.getRandomValues(arr);
+      for (let i = 0; i < 5; i++) out += chars[arr[i] % chars.length];
+    } else {
+      for (let i = 0; i < 5; i++) out += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return out;
+  }
+  function startRun(seedInput, resetParams) {
+    const seedStr = String(seedInput == null ? '' : seedInput).trim() || DEFAULT_SEED;
+    if (resetParams) {
+      $('mutSlider').value = '12'; $('growthSlider').value = '100';
+      syncSliderOutputs();
+    }
+    sim = createSim(seedStr, { mutRate: Number($('mutSlider').value) / 100, growthMul: Number($('growthSlider').value) / 100 });
+    $('seedInput').value = sim.seedStr;
+    ui.running = true; ui.speed = 1; ui.selected = null; ui.hover = null; ui.painting = false;
+    ui.strokeFood = 0; ui.strokeRock = 0; ui.simAcc = 0; ui.effects = [];
+    ui.logRev = -1; ui.sampleRev = -1; ui.lastUi = 0; ui.lastCharts = 0; ui.cache = null; ui.cacheKey = '';
+    const water = [];
+    for (let i = 0; i < CELLS; i++) if (sim.terrain[i] === WATER) water.push(i);
+    ui.waterIdx = water;
+    setTool('select');
+    syncRunButtons();
+    updateHud(); updateStats(); updateInspector(); renderLog(); drawCharts();
+  }
+  function syncRunButtons() {
+    const bp = $('btnPause');
+    bp.classList.toggle('paused', !ui.running);
+    bp.setAttribute('aria-pressed', String(!ui.running));
+    $('pauseTxt').textContent = ui.running ? 'Pause' : 'Weiter';
+    $('pauseIco').innerHTML = ui.running
+      ? '<path fill="currentColor" d="M1 1h2v6H1V1zm4 0h2v6H7V1z"/>'
+      : '<path fill="currentColor" d="M2 1h1v1h1v1h1v1h1v1H5v1H4v1H3v1H2V1z"/>';
+    document.querySelectorAll('.seg-btn[data-speed]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.speed) === ui.speed)));
+    updateHudRun();
+  }
+  function togglePause() {
+    ui.running = !ui.running;
+    if (!ui.running) ui.simAcc = 0;
+    syncRunButtons();
+  }
+  function setSpeed(sp) {
+    ui.speed = sp;
+    ui.simAcc = Math.min(ui.simAcc, STEP_MS * 0.9);
+    syncRunButtons();
+  }
+  function syncSliderOutputs() {
+    const m = Number($('mutSlider').value), g = Number($('growthSlider').value);
+    $('mutOut').textContent = m + ' %'; $('growthOut').textContent = (g / 100).toFixed(2) + '×';
+  }
+  function applyParams() {
+    if (!sim) return;
+    sim.params.mutRate = Number($('mutSlider').value) / 100;
+    sim.params.growthMul = Number($('growthSlider').value) / 100;
+    syncSliderOutputs();
+  }
+
+  // ---------- Werkzeuge ----------
+  function setTool(tool) {
+    ui.tool = tool;
+    document.querySelectorAll('.tool-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tool === tool)));
+    const info = TOOL_INFO[tool];
+    $('toolLabel').textContent = info[0]; $('toolHint').textContent = info[1];
+    canvas.style.cursor = tool === 'select' ? 'pointer' : 'crosshair';
+  }
+  function eventPos(e) {
+    const r = canvas.getBoundingClientRect();
+    const sx = clamp(e.clientX - r.left, 0, r.width), sy = clamp(e.clientY - r.top, 0, r.height);
+    const wx = (sx / r.width) * WORLD_W, wy = (sy / r.height) * WORLD_H;
+    return { wx, wy, cx: clamp(Math.floor(wx), 0, WORLD_W - 1), cy: clamp(Math.floor(wy), 0, WORLD_H - 1), sx, sy, scale: r.width / WORLD_W };
+  }
+  function pickCreature(p, thresholdPx) {
+    let best = null, bestD = thresholdPx * thresholdPx;
+    const list = sim.creatures;
+    for (let i = 0; i < list.length; i++) {
+      const c = list[i]; if (!c.alive) continue;
+      const dx = (c.x - p.wx) * p.scale, dy = (c.y - p.wy) * p.scale;
+      const d2 = dx * dx + dy * dy;
+      if (d2 <= bestD) { bestD = d2; best = c; }
+    }
+    return best;
+  }
+  function addImpactFx(x, y) { ui.effects.push({ x, y, start: performance.now() }); if (ui.effects.length > 6) ui.effects.shift(); }
+  function handleToolAt(p) {
+    const tool = ui.tool;
+    if (tool === 'feed') {
+      const res = applyTool(sim, 'feed', p.cx, p.cy);
+      if (res.ok) ui.strokeFood += res.added;
+      return res.ok;
+    }
+    if (tool === 'rock') {
+      const res = applyTool(sim, 'rock', p.cx, p.cy);
+      if (res.ok) ui.strokeRock += res.placed;
+      return res.ok;
+    }
+    if (tool === 'herb' || tool === 'carn') {
+      const res = applyTool(sim, tool, p.cx, p.cy);
+      if (res.ok) updateStats();
+      return res.ok;
+    }
+    if (tool === 'meteor') {
+      const res = applyTool(sim, 'meteor', p.cx, p.cy);
+      if (res.ok) { addImpactFx(res.x, res.y); updateStats(); }
+      return res.ok;
+    }
+    return false;
+  }
+  function commitStroke() {
+    if (!ui.painting) return;
+    ui.painting = false;
+    if (ui.tool === 'feed' && ui.strokeFood > 0.001) {
+      addEvent(sim, 'tool', 'Futter verteilt · +' + ui.strokeFood.toFixed(1) + ' Pflanzenmasse');
+    } else if (ui.tool === 'rock' && ui.strokeRock > 0) {
+      addEvent(sim, 'tool', 'Fels gesetzt · ' + ui.strokeRock + ' Felder');
+    }
+    ui.strokeFood = 0; ui.strokeRock = 0; ui.lastPaintKey = '';
+    updateAllNow(true);
+  }
+
+  // ---------- Canvas-Ereignisse ----------
+  canvas.addEventListener('pointerdown', (e) => {
+    if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+    e.preventDefault();
+    try { canvas.focus({ preventScroll: true }); } catch (_) { /* Fokus ist optional */ }
+    const p = eventPos(e);
+    ui.hover = { cx: p.cx, cy: p.cy };
+    if (ui.tool === 'select') {
+      const hit = pickCreature(p, e.pointerType === 'touch' ? 30 : 22);
+      ui.selected = hit || null;
+      updateInspector();
+      return;
+    }
+    if (ui.tool === 'feed' || ui.tool === 'rock') {
+      ui.painting = true; ui.strokeFood = 0; ui.strokeRock = 0; ui.lastPaintKey = p.cx + ',' + p.cy;
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) { /* optional */ }
+    }
+    handleToolAt(p);
+    updateHud(); updateStats();
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    const p = eventPos(e);
+    ui.hover = { cx: p.cx, cy: p.cy };
+    if (ui.painting) {
+      const key = p.cx + ',' + p.cy;
+      if (key !== ui.lastPaintKey) {
+        ui.lastPaintKey = key;
+        handleToolAt(p);
+        updateStats();
+      }
+    }
+  });
+  canvas.addEventListener('pointerup', (e) => { if (ui.painting) { try { canvas.releasePointerCapture(e.pointerId); } catch (_) { /* optional */ } commitStroke(); } });
+  canvas.addEventListener('pointercancel', () => { if (ui.painting) commitStroke(); });
+  canvas.addEventListener('pointerleave', () => { if (!ui.painting) ui.hover = null; });
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  // ---------- Globale Bedienung ----------
+  $('btnPause').addEventListener('click', togglePause);
+  $('btnRestart').addEventListener('click', () => startRun($('seedInput').value, true));
+  $('btnRandomSeed').addEventListener('click', () => { $('seedInput').value = randomSeed(); startRun($('seedInput').value, true); });
+  $('seedInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); startRun($('seedInput').value, true); } });
+  document.querySelectorAll('.seg-btn[data-speed]').forEach((b) => b.addEventListener('click', () => setSpeed(Number(b.dataset.speed))));
+  document.querySelectorAll('.tool-btn').forEach((b) => b.addEventListener('click', () => setTool(b.dataset.tool)));
+  document.querySelectorAll('.mini-seg button[data-gene-species]').forEach((b) => b.addEventListener('click', () => {
+    ui.geneSpecies = b.dataset.geneSpecies;
+    document.querySelectorAll('.mini-seg button[data-gene-species]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.geneSpecies === ui.geneSpecies)));
+    $('geneCard').classList.toggle('herb-mode', ui.geneSpecies === 'herb');
+    $('geneCard').classList.toggle('carn-mode', ui.geneSpecies === 'carn');
+    drawCharts();
+  }));
+  $('mutSlider').addEventListener('input', applyParams);
+  $('growthSlider').addEventListener('input', applyParams);
+  window.addEventListener('keydown', (e) => {
+    if (e.code !== 'Space') return;
+    const tag = (e.target && e.target.tagName ? e.target.tagName : '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || tag === 'button') return;
+    e.preventDefault(); togglePause();
+  });
+  window.addEventListener('resize', scheduleCharts);
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(() => scheduleCharts());
+    ro.observe(popChart); ro.observe(geneChart);
+  }
+  function scheduleCharts() {
+    if (ui.pendingChartFrame) return;
+    ui.pendingChartFrame = requestAnimationFrame(() => { ui.pendingChartFrame = 0; drawCharts(); });
+  }
+
+  // ---------- HUD & Kennzahlen ----------
+  function updateHudRun() {
+    const run = $('hudRun'), chip = $('hudRunChip');
+    run.textContent = ui.running ? ui.speed + '× · LÄUFT' : 'PAUSE · ' + ui.speed + '×';
+    chip.classList.toggle('paused', !ui.running);
+    run.style.color = ui.running ? 'var(--teal)' : 'var(--amber)';
+  }
+  function updateHud() {
+    if (!sim) return;
+    const ti = timeInfo(sim.tick);
+    $('hudTime').textContent = 'Tag ' + ti.day + ' · ' + SEASON_NAMES[ti.season] + ' · ' + clockString(ti);
+    $('hudTimeChip').className = 'hud-chip season-' + SEASON_CLASS[ti.season] + (ti.darkness > 0.5 ? ' night' : '');
+    updateHudRun();
+  }
+  function updateStats() {
+    if (!sim) return;
+    const live = computeLiveStats(sim);
+    ui.live = live;
+    $('statHerb').textContent = String(live.herb);
+    $('statHerbSub').textContent = 'Ø Generation ' + live.avgGenH.toFixed(1);
+    $('statCarn').textContent = String(live.carn);
+    $('statCarnSub').textContent = 'Ø Generation ' + live.avgGenC.toFixed(1);
+    $('statPlant').textContent = Math.round(live.plantCover) + ' %';
+    $('statPlantSub').textContent = 'Wachstum ' + sim.params.growthMul.toFixed(2) + '×';
+    $('statGen').textContent = String(live.maxGen);
+    $('statGenSub').textContent = 'Maximum · Mutation ' + Math.round(sim.params.mutRate * 100) + ' %';
+    $('legHerb').textContent = String(live.herb); $('legCarn').textContent = String(live.carn);
+  }
+
+  // ---------- Inspektor ----------
+  const MODE_LABEL = { flee: ['Flieht', 'hot'], forage: ['Frisst', 'life'], hunt: ['Jagt Beute', 'hot'], mate: ['Sucht Partner', 'amber'], wander: ['Streift umher', ''] };
+  function updateInspector() {
+    const c = ui.selected;
+    if (!c) {
+      $('insEmpty').hidden = false; $('insCard').hidden = true;
+      $('insBadge').textContent = 'Keine Auswahl'; $('insBadge').className = 'badge';
+      return;
+    }
+    $('insEmpty').hidden = true; $('insCard').hidden = false;
+    const herb = c.type === 'herb';
+    const alive = c.alive !== false;
+    $('insName').textContent = SPECIES[c.type].name;
+    $('insId').textContent = '#' + c.id;
+    $('insSwatch').style.background = 'hsl(' + c.g.hue.toFixed(1) + ',62%,54%)';
+    $('insSwatch').classList.toggle('carn', !herb);
+    $('insBadge').textContent = alive ? SPECIES[c.type].name : 'Verstorben';
+    $('insBadge').className = 'badge ' + (alive ? (herb ? 'life' : 'hot') : 'dead');
+    let label, cls;
+    if (!alive) { label = 'Verstorben'; cls = 'dead'; }
+    else { const m = MODE_LABEL[c.mode] || MODE_LABEL.wander; label = m[0]; cls = m[1]; }
+    $('insState').textContent = label; $('insState').className = 'badge ' + cls;
+    const e = alive ? Math.max(0, c.energy) : 0;
+    const pct = clamp(e / c.maxE * 100, 0, 100);
+    $('insEnergyTxt').textContent = Math.round(e) + ' / ' + Math.round(c.maxE);
+    $('insEnergyFill').style.width = pct.toFixed(1) + '%';
+    const bar = $('insEnergyBar'); bar.classList.toggle('low', pct < 25); bar.classList.toggle('mid', pct >= 25 && pct < 55);
+    $('insGen').textContent = String(c.gen);
+    $('insAge').textContent = simDuration(c.age);
+    $('insKids').textContent = String(c.offspring);
+    const meta = document.querySelector('.ins-meta');
+    $('insExtraCell').style.display = herb ? 'none' : '';
+    meta.style.gridTemplateColumns = herb ? 'repeat(3,minmax(0,1fr))' : 'repeat(4,minmax(0,1fr))';
+    $('insKills').textContent = String(c.kills);
+    for (const gi of GENE_VIEW) {
+      const v = c.g[gi.key], lim = GENE_LIMITS[gi.key];
+      $('gval-' + gi.key).textContent = gi.fmt(v);
+      $('gbar-' + gi.key).style.width = (clamp((v - lim[0]) / (lim[1] - lim[0]), 0, 1) * 100).toFixed(1) + '%';
+    }
+    $('gval-hue').textContent = 'H ' + Math.round(c.g.hue) + '°';
+    const hueColor = 'hsl(' + c.g.hue.toFixed(1) + ',65%,58%)';
+    $('gdot-hue').style.background = hueColor;
+    $('gbar-hue').style.left = clamp(c.g.hue / 360 * 100, 0, 100).toFixed(1) + '%';
+  }
+
+  // ---------- Ereignisprotokoll ----------
+  function renderLog() {
+    if (!sim) return;
+    ui.logRev = sim.eventRev;
+    const list = sim.events, ol = $('logList');
+    $('logCount').textContent = list.length + ' EINTRÄGE';
+    ol.textContent = '';
+    if (!list.length) {
+      const li = document.createElement('li'); li.className = 'log-empty'; li.textContent = 'Noch keine Ereignisse.'; ol.appendChild(li); return;
+    }
+    for (let i = list.length - 1; i >= 0; i--) {
+      const ev = list[i];
+      const li = document.createElement('li'); li.className = ev.cat;
+      const t = document.createElement('span'); t.className = 'log-time'; t.textContent = ev.stamp;
+      const d = document.createElement('span'); d.className = 'log-dot';
+      const m = document.createElement('span'); m.className = 'log-msg'; m.textContent = ev.msg;
+      li.appendChild(t); li.appendChild(d); li.appendChild(m); ol.appendChild(li);
+    }
+  }
+
+  // ---------- Diagramme (eigene Canvas-Zeichnung) ----------
+  const MONO = '10px ui-monospace, "SFMono-Regular", Consolas, monospace';
+  function prepChart(cv) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.max(1, cv.clientWidth), h = Math.max(1, cv.clientHeight);
+    const bw = Math.round(w * dpr), bh = Math.round(h * dpr);
+    if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+    const c = cv.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, w, h); c.imageSmoothingEnabled = false;
+    return { c, w, h };
+  }
+  function fmtDur(sec) {
+    if (sec >= 60) { const m = sec / 60; return (Math.abs(m - Math.round(m)) < 0.05 ? Math.round(m).toString() : m.toFixed(1)) + ' min'; }
+    return Math.round(sec) + ' s';
+  }
+  function chartSlice() {
+    const all = sim.history, data = all.slice(-CHART_WINDOW);
+    const lastTick = data.length ? data[data.length - 1].tick : 0;
+    const span = Math.min(CHART_WINDOW - 1, Math.max(1, Math.round(lastTick / SAMPLE_TICKS)));
+    return { data, lastTick, span };
+  }
+  function niceCeil(v) {
+    if (v <= 10) return 10;
+    const pow = Math.pow(10, Math.floor(Math.log10(v)));
+    const n = v / pow;
+    const m = n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10;
+    return Math.ceil(m * pow);
+  }
+  function drawAxes(c, w, h, pad, labelLeft, labelMid, labelRight, yLabels) {
+    const x0 = pad.l, x1 = w - pad.r, y0 = pad.t, y1 = h - pad.b;
+    c.font = MONO; c.textBaseline = 'middle';
+    for (let k = 0; k < 3; k++) {
+      const yy = Math.round(y0 + (k / 2) * (y1 - y0)) + 0.5;
+      c.strokeStyle = k === 2 ? '#2c433e' : '#1b2c28'; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(x0, yy); c.lineTo(x1, yy); c.stroke();
+      c.fillStyle = '#7d9990'; c.textAlign = 'right'; c.fillText(yLabels[k], x0 - 6, yy);
+    }
+    c.fillStyle = '#6f8b83'; c.textBaseline = 'alphabetic';
+    c.textAlign = 'left'; c.fillText(labelLeft, x0, h - 2);
+    c.textAlign = 'center'; c.fillText(labelMid, (x0 + x1) / 2, h - 2);
+    c.textAlign = 'right'; c.fillText(labelRight, x1, h - 2);
+    return { x0, x1, y0, y1 };
+  }
+  function drawPopulationChart() {
+    const { c, w, h } = prepChart(popChart);
+    const pad = { l: 34, r: 8, t: 8, b: 17 };
+    const { data, lastTick, span } = chartSlice();
+    let maxV = 0;
+    for (const d of data) { if (d.herb > maxV) maxV = d.herb; if (d.carn > maxV) maxV = d.carn; }
+    const top = niceCeil(Math.max(10, maxV * 1.08));
+    const secs = span * SAMPLE_TICKS / TICK_RATE;
+    const mid = top / 2;
+    const fmtY = (v) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
+    const A = drawAxes(c, w, h, pad, '−' + fmtDur(secs), '−' + fmtDur(secs / 2), 'jetzt', [fmtY(top), fmtY(mid), '0']);
+    const plotW = A.x1 - A.x0, plotH = A.y1 - A.y0;
+    const xAt = (d) => A.x0 + (1 - (lastTick - d.tick) / (span * SAMPLE_TICKS)) * plotW;
+    const yAt = (v) => A.y1 - (v / top) * plotH;
+    const drawSeries = (key, color) => {
+      if (!data.length) return;
+      c.strokeStyle = color; c.lineWidth = 2; c.lineJoin = 'round'; c.lineCap = 'round';
+      c.beginPath();
+      for (let i = 0; i < data.length; i++) { const x = xAt(data[i]), y = yAt(data[i][key]); if (i === 0) c.moveTo(x, y); else c.lineTo(x, y); }
+      c.stroke();
+      const last = data[data.length - 1];
+      c.fillStyle = color; c.fillRect(Math.round(xAt(last)) - 2, Math.round(yAt(last[key])) - 2, 5, 5);
+      c.fillStyle = '#0a1211'; c.fillRect(Math.round(xAt(last)) - 1, Math.round(yAt(last[key])) - 1, 3, 3);
+    };
+    drawSeries('carn', '#ff6b5c');
+    drawSeries('herb', '#a4e65c');
+  }
+  function drawGeneChart() {
+    const { c, w, h } = prepChart(geneChart);
+    const pad = { l: 34, r: 8, t: 8, b: 17 };
+    const { data, lastTick, span } = chartSlice();
+    const keyName = ui.geneSpecies === 'herb' ? 'genesH' : 'genesC';
+    const secs = span * SAMPLE_TICKS / TICK_RATE;
+    const A = drawAxes(c, w, h, pad, '−' + fmtDur(secs), '−' + fmtDur(secs / 2), 'jetzt', ['100 %', '50 %', '0 %']);
+    const plotW = A.x1 - A.x0, plotH = A.y1 - A.y0;
+    const xAt = (d) => A.x0 + (1 - (lastTick - d.tick) / (span * SAMPLE_TICKS)) * plotW;
+    const yAt = (v) => A.y1 - v * plotH;
+    for (const gi of GENE_VIEW) {
+      const lim = GENE_LIMITS[gi.key];
+      c.strokeStyle = gi.color; c.lineWidth = 1.6; c.lineJoin = 'round'; c.lineCap = 'round';
+      c.beginPath();
+      let open = false, lastPt = null;
+      for (let i = 0; i < data.length; i++) {
+        const g = data[i][keyName];
+        if (!g) { open = false; lastPt = null; continue; }
+        const nx = clamp((g[gi.key] - lim[0]) / (lim[1] - lim[0]), 0, 1);
+        const x = xAt(data[i]), y = yAt(nx);
+        if (!open) { c.moveTo(x, y); open = true; } else c.lineTo(x, y);
+        lastPt = { x, y };
+      }
+      c.stroke();
+      if (lastPt) { c.fillStyle = gi.color; c.fillRect(Math.round(lastPt.x) - 2, Math.round(lastPt.y) - 2, 4, 4); }
+    }
+  }
+  function updateGeneLegend() {
+    const box = $('geneLegend'); box.textContent = '';
+    const hist = sim.history;
+    let g = null;
+    for (let i = hist.length - 1; i >= 0; i--) { const x = ui.geneSpecies === 'herb' ? hist[i].genesH : hist[i].genesC; if (x) { g = x; break; } }
+    for (const gi of GENE_VIEW) {
+      const s = document.createElement('span'); s.className = 'lg';
+      const dot = document.createElement('i'); dot.style.background = gi.color;
+      const lab = document.createElement('span'); lab.textContent = gi.label;
+      const val = document.createElement('b'); val.textContent = g ? gi.fmt(g[gi.key]) : '–';
+      s.appendChild(dot); s.appendChild(lab); s.appendChild(val); box.appendChild(s);
+    }
+  }
+  function drawCharts() {
+    if (!sim) return;
+    drawPopulationChart(); drawGeneChart(); updateGeneLegend();
+  }
+
+  // ---------- Terrain-Cache ----------
+  function buildTerrainCache() {
+    const cv = document.createElement('canvas'); cv.width = CANVAS_W; cv.height = CANVAS_H;
+    const g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+    const pal = SEASON_PAL[sim.season], season = sim.season, seed = sim.seedNum;
+    const terrain = sim.terrain;
+    for (let y = 0; y < WORLD_H; y++) {
+      for (let x = 0; x < WORLD_W; x++) {
+        const idx = y * WORLD_W + x, px = x * CELL_PX, py = y * CELL_PX, t = terrain[idx];
+        if (t === WATER) {
+          g.fillStyle = WATER_BASE; g.fillRect(px, py, 4, 4);
+          const h = ihash(x, y, seed + 7);
+          g.fillStyle = WATER_DEEP;
+          if ((x + y) % 2 === 0) g.fillRect(px + ((h * 3) | 0), py + 3, 2, 1);
+          if (h > 0.55) { g.fillStyle = WATER_LITE; g.fillRect(px + ((h * 2.2) | 0), py + 1, 2, 1); }
+          if (h > 0.86) { g.fillStyle = WATER_HI; g.fillRect(px + 1, py + 1, 1, 1); }
+        } else if (t === ROCK) {
+          g.fillStyle = ROCK_BASE; g.fillRect(px, py, 4, 4);
+          const h = ihash(x, y, seed + 23);
+          g.fillStyle = ROCK_HI; g.fillRect(px + (h > 0.5 ? 0 : 1), py, 3, 2);
+          g.fillStyle = ROCK_MID; g.fillRect(px + 1, py + 1, 2, 1);
+          g.fillStyle = ROCK_LO; g.fillRect(px + (h > 0.5 ? 1 : 0), py + 3, 3, 1);
+          if (h > 0.78) { g.fillStyle = '#1c2629'; g.fillRect(px + 3, py + 2, 1, 1); }
+        } else {
+          const h = ihash(x, y, seed + 41);
+          g.fillStyle = h < 0.5 ? pal.grassA : pal.grassB; g.fillRect(px, py, 4, 4);
+          g.fillStyle = h > 0.5 ? pal.speckA : pal.speckB;
+          g.fillRect(px + ((h * 9) | 0) % 3, py + ((h * 13) | 0) % 3, 1, 1);
+          const h2 = ihash(x, y, seed + 97);
+          if (h2 < 0.17) { g.fillStyle = pal.speckB; g.fillRect(px + 1 + ((h2 * 50) | 0) % 2, py + 2 + ((h2 * 31) | 0) % 2, 1, 1); }
+          if (season === 0 && h2 > 0.875) {
+            g.fillStyle = pal.detail[(h2 * 100 | 0) % pal.detail.length]; g.fillRect(px + 1 + ((h2 * 23 | 0) % 2), py + 1 + ((h2 * 17 | 0) % 2), 1, 1);
+          } else if (season === 2 && h2 > 0.9) {
+            g.fillStyle = pal.detail[(h2 * 100 | 0) % pal.detail.length]; g.fillRect(px + 2, py + 2, 1, 1);
+          } else if (season === 3 && h2 > 0.8) {
+            g.fillStyle = pal.detail[0]; g.fillRect(px + ((h2 * 21 | 0) % 3), py + ((h2 * 29 | 0) % 3), 1, 1);
+          } else if (season === 1 && h2 > 0.955) {
+            g.fillStyle = pal.detail[0]; g.fillRect(px + 2, py + 1, 1, 1);
+          }
+        }
+      }
+    }
+    ui.cache = cv; ui.cacheKey = sim.seedStr + '|' + sim.season + '|' + sim.terrainRev;
+  }
+  function ensureTerrainCache() {
+    const key = sim.seedStr + '|' + sim.season + '|' + sim.terrainRev;
+    if (!ui.cache || ui.cacheKey !== key) buildTerrainCache();
+  }
+
+  // ---------- Welt zeichnen ----------
+  function drawCreature(g, c, sx, sy) {
+    const s = c.g.size, rgb = c._rgb, herb = c.type === 'herb', fx = c.facing >= 0 ? 1 : -1;
+    const w = herb ? clamp(Math.round(4.6 + 2.6 * s), 5, 9) : clamp(Math.round(5.6 + 2.6 * s), 6, 10);
+    const h = herb ? clamp(Math.round(2.4 + 2.3 * s), 4, 7) : clamp(Math.round(2.2 + 2.2 * s), 4, 6);
+    const x0 = Math.round(sx - w / 2), y0 = Math.round(sy - h / 2);
+    g.fillStyle = 'rgba(0,0,0,0.22)'; g.fillRect(x0 + 1, y0 + h + 1, w - 2, 1);
+    g.fillStyle = rgb.dark; g.fillRect(x0 + 1, y0 + h, 1, 2); g.fillRect(x0 + w - 3, y0 + h, 1, 2);
+    g.fillStyle = rgb.light;
+    g.fillRect(x0 + 1, y0 - 1, 1, 1); g.fillRect(x0 + w - 2, y0 - 1, 1, 1);
+    if (!herb) { g.fillStyle = rgb.dark; g.fillRect(x0 + 2, y0 - 1, 1, 1); }
+    if (herb) { g.fillStyle = rgb.body; g.fillRect(fx > 0 ? x0 - 1 : x0 + w, y0 + 2, 1, 1); }
+    else { g.fillStyle = rgb.dark; g.fillRect(fx > 0 ? x0 - 2 : x0 + w + 1, y0 + 1, 2, 1); }
+    g.fillStyle = rgb.body; g.fillRect(x0, y0, w, h);
+    g.fillStyle = rgb.light; g.fillRect(x0 + 1, y0, w - 2, 1);
+    g.fillStyle = rgb.dark; g.fillRect(x0 + 1, y0 + h - 1, w - 2, 1);
+    if (!herb) {
+      const snx = fx > 0 ? x0 + w : x0 - 2, sny = y0 + Math.floor(h / 2) - 1;
+      g.fillStyle = rgb.body; g.fillRect(snx, sny, 2, 2);
+      g.fillStyle = rgb.light; g.fillRect(snx, sny, 2, 1);
+      g.fillStyle = '#fff4dd'; g.fillRect(fx > 0 ? x0 + w + 1 : x0 - 1, y0 + h - 1, 1, 1);
+    }
+    const ex = fx > 0 ? (herb ? x0 + w - 2 : x0 + w - 3) : x0 + 1;
+    const ey = y0 + 1;
+    g.fillStyle = '#0a110f'; g.fillRect(ex, ey, 1, h >= 5 ? 2 : 1);
+    g.fillStyle = herb ? '#f4ffe2' : '#ffd45e'; g.fillRect(ex, ey, 1, 1);
+    return { w, h };
+  }
+  function drawPlants(g, pal) {
+    const grass = sim.grassIdx, plant = sim.plant;
+    for (let k = 0; k < grass.length; k++) {
+      const idx = grass[k], p = plant[idx];
+      if (p <= 0.12) continue;
+      const x = (idx % WORLD_W) * 4, y = ((idx / WORLD_W) | 0) * 4, h = (idx * 73 + (idx >> 3) * 19) & 3;
+      const bx = x + 1 + (h & 1), len = p < 0.75 ? 1 : (p < 1.8 ? 2 : 3);
+      g.fillStyle = pal.plantDark;
+      g.fillRect(bx, y + 4 - len, 1, len);
+      if (p > 1.7) g.fillRect(bx + (h & 1 ? 1 : -1), y + 3, 1, 2);
+    }
+    for (let k = 0; k < grass.length; k++) {
+      const idx = grass[k], p = plant[idx];
+      if (p <= 0.45) continue;
+      const x = (idx % WORLD_W) * 4, y = ((idx / WORLD_W) | 0) * 4, h = (idx * 73 + (idx >> 3) * 19) & 3;
+      const bx = x + 1 + (h & 1), len = p < 1.0 ? 1 : (p < 2.2 ? 2 : 3);
+      g.fillStyle = p > 1.5 ? pal.plantMid : pal.plantDark;
+      g.fillRect(bx, y + 4 - len, 1, len);
+      if (p > 2.5) g.fillRect(bx + (h & 1 ? 1 : -1), y + 2, 1, 1);
+    }
+    for (let k = 0; k < grass.length; k++) {
+      const idx = grass[k], p = plant[idx];
+      if (p <= 1.6) continue;
+      const x = (idx % WORLD_W) * 4, y = ((idx / WORLD_W) | 0) * 4, h = (idx * 73 + (idx >> 3) * 19) & 3;
+      const bx = x + 1 + (h & 1);
+      g.fillStyle = pal.plantLight;
+      g.fillRect(bx, y + 4 - (p < 2.6 ? 2 : 3), 1, 1);
+      if (p > 3.15) { g.fillStyle = pal.bloom; g.fillRect(bx + 1, y + 1, 1, 1); }
+    }
+  }
+  function drawWorld(now) {
+    if (!sim) return;
+    ensureTerrainCache();
+    ctx.drawImage(ui.cache, 0, 0);
+    // Wasser-Schimmer (deterministisch aus Simulationsschritt)
+    const water = ui.waterIdx, nW = water.length;
+    if (nW) {
+      const t = Math.floor(sim.tick / 24);
+      ctx.fillStyle = 'rgba(155,230,235,0.42)';
+      for (let k = 0; k < 22; k++) {
+        const idx = water[(k * 97 + t * 13 + k * k) % nW];
+        if (sim.terrain[idx] !== WATER) continue;
+        const x = (idx % WORLD_W) * 4, y = ((idx / WORLD_W) | 0) * 4;
+        ctx.fillRect(x + ((k + t) & 1) + 1, y + 1 + ((k + (t >> 1)) & 1), 2, 1);
+      }
+    }
+    const pal = SEASON_PAL[sim.season];
+    drawPlants(ctx, pal);
+    const list = sim.creatures, len = list.length;
+    for (let i = 0; i < len; i++) {
+      const c = list[i]; if (!c.alive) continue;
+      drawCreature(ctx, c, Math.round(c.x * CELL_PX), Math.round(c.y * CELL_PX));
+    }
+    // Tag/Nacht und Dämmerung
+    const ti = timeInfo(sim.tick);
+    if (ti.darkness > 0.01) { ctx.fillStyle = 'rgba(8,14,42,' + (ti.darkness * 0.50).toFixed(3) + ')'; ctx.fillRect(0, 0, CANVAS_W, CANVAS_H); }
+    const twilight = 4 * ti.daylight * (1 - ti.daylight);
+    if (twilight > 0.02) { ctx.fillStyle = 'rgba(255,120,55,' + (twilight * 0.10).toFixed(3) + ')'; ctx.fillRect(0, 0, CANVAS_W, CANVAS_H); }
+    // Meteor-Effekte
+    for (let i = ui.effects.length - 1; i >= 0; i--) {
+      const e = ui.effects[i], age = (now - e.start) / 950;
+      if (age >= 1) { ui.effects.splice(i, 1); continue; }
+      const cx = (e.x + 0.5) * 4, cy = (e.y + 0.5) * 4;
+      if (age < 0.32) {
+        const a = 1 - age / 0.32;
+        ctx.fillStyle = 'rgba(255,224,130,' + (a * 0.65).toFixed(3) + ')';
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if (dx * dx + dy * dy <= 6) ctx.fillRect(cx + dx * 4 - 2, cy + dy * 4 - 2, 4, 4);
+      }
+      const r = (1.2 + age * 9.6) * 4, segs = 34;
+      ctx.globalAlpha = 1 - age;
+      for (let k = 0; k < segs; k++) {
+        const a = (k / segs) * TAU + age * 0.5;
+        ctx.fillStyle = k % 3 === 0 ? '#fff3c4' : (k % 3 === 1 ? '#ffc857' : '#ff7a4d');
+        ctx.fillRect(Math.round(cx + Math.cos(a) * r) - 1, Math.round(cy + Math.sin(a) * r) - 1, 3, 3);
+      }
+      ctx.globalAlpha = 1;
+    }
+    // Werkzeug-Vorschau
+    if (ui.hover && ui.tool !== 'select') {
+      const hx = ui.hover.cx * 4, hy = ui.hover.cy * 4;
+      const tip = (px, py, col, alpha) => { ctx.globalAlpha = alpha; ctx.fillStyle = col; ctx.fillRect(Math.round(px) - 1, Math.round(py) - 1, 2, 2); };
+      if (ui.tool === 'feed') {
+        ctx.fillStyle = 'rgba(198,244,95,0.10)';
+        for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
+          if (dx * dx + dy * dy > 6.76) continue;
+          const x = ui.hover.cx + dx, y = ui.hover.cy + dy; if (x < 0 || y < 0 || x >= WORLD_W || y >= WORLD_H) continue;
+          ctx.fillRect(x * 4, y * 4, 4, 4);
+        }
+        for (let k = 0; k < 28; k++) { const a = k / 28 * TAU; tip(hx + 2 + Math.cos(a) * 2.6 * 4, hy + 2 + Math.sin(a) * 2.6 * 4, '#c6f45f', 0.95); }
+      } else if (ui.tool === 'meteor') {
+        for (let k = 0; k < 44; k++) { const a = k / 44 * TAU; tip(hx + 2 + Math.cos(a) * 40, hy + 2 + Math.sin(a) * 40, k % 2 ? '#ffc857' : '#ff7a4d', 0.9); }
+        ctx.globalAlpha = 0.85; ctx.fillStyle = '#ffe7ae';
+        ctx.fillRect(hx - 4, hy + 1, 12, 2); ctx.fillRect(hx + 1, hy - 4, 2, 12);
+        ctx.fillRect(hx, hy, 4, 4); ctx.globalAlpha = 1;
+      } else if (ui.tool === 'rock') {
+        ctx.globalAlpha = 0.2; ctx.fillStyle = '#d7eef5'; ctx.fillRect(hx, hy, 8, 8); ctx.globalAlpha = 0.95; ctx.fillStyle = '#d7eef5';
+        ctx.fillRect(hx - 1, hy - 1, 10, 1); ctx.fillRect(hx - 1, hy + 8, 10, 1); ctx.fillRect(hx - 1, hy, 1, 8); ctx.fillRect(hx + 8, hy, 1, 8); ctx.globalAlpha = 1;
+      } else {
+        const col = ui.tool === 'herb' ? '#a4e65c' : '#ff6b5c';
+        ctx.globalAlpha = 0.22; ctx.fillStyle = col; ctx.fillRect(hx, hy, 4, 4); ctx.globalAlpha = 1;
+        for (let k = 0; k < 12; k++) { const a = k / 12 * TAU; tip(hx + 2 + Math.cos(a) * 9, hy + 2 + Math.sin(a) * 9, col, 0.9); }
+      }
+    }
+    // Auswahlmarkierung
+    const sel = ui.selected;
+    if (sel && sel.alive) {
+      const herb = sel.type === 'herb';
+      const w = herb ? clamp(Math.round(4.6 + 2.6 * sel.g.size), 5, 9) : clamp(Math.round(5.6 + 2.6 * sel.g.size), 6, 10);
+      const h = herb ? clamp(Math.round(2.4 + 2.3 * sel.g.size), 4, 7) : clamp(Math.round(2.2 + 2.2 * sel.g.size), 4, 6);
+      const sx = Math.round(sel.x * CELL_PX), sy = Math.round(sel.y * CELL_PX);
+      const l = sx - w / 2 - 4, r = sx + w / 2 + 4, t = sy - h / 2 - 5, b = sy + h / 2 + 6;
+      const on = Math.floor(now / 380) % 2 === 0;
+      ctx.fillStyle = on ? '#f4ffce' : '#c6f45f';
+      const arm = 4;
+      const cr = (x, y, dx, dy) => { ctx.fillRect(dx < 0 ? x : x - arm + 1, y, arm, 1); ctx.fillRect(x, dy < 0 ? y : y - arm + 1, 1, arm); };
+      cr(Math.round(l), Math.round(t), 1, 1); cr(Math.round(r), Math.round(t), -1, 1); cr(Math.round(l), Math.round(b), 1, -1); cr(Math.round(r), Math.round(b), -1, -1);
+    }
+  }
+
+  // ---------- Sofortige Aktualisierung ----------
+  function updateAllNow(forceLog) {
+    if (!sim) return;
+    updateHud(); updateStats();
+    if (ui.selected !== undefined) updateInspector();
+    if (forceLog || ui.logRev !== sim.eventRev) renderLog();
+    if (ui.sampleRev !== sim.sampleRev) { ui.sampleRev = sim.sampleRev; drawCharts(); }
+  }
+
+  // ---------- Hauptschleife: feste Simulationsschritte, getrennt vom Rendern ----------
+  function frame(now) {
+    const dt = Math.min(100, Math.max(0, now - ui.lastFrame));
+    ui.lastFrame = now;
+    if (ui.running && sim) {
+      ui.simAcc += dt * ui.speed;
+      let steps = 0;
+      while (ui.simAcc >= STEP_MS && steps < 72) { stepSim(sim); ui.simAcc -= STEP_MS; steps++; }
+      if (ui.simAcc > STEP_MS * 72) ui.simAcc = 0;
+    }
+    drawWorld(now);
+    if (now - ui.lastUi > 110) {
+      ui.lastUi = now;
+      updateHud(); updateStats();
+      if (ui.selected !== undefined) updateInspector();
+      if (ui.sampleRev !== sim.sampleRev) { ui.sampleRev = sim.sampleRev; drawCharts(); }
+      if (ui.logRev !== sim.eventRev) renderLog();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- Start ----------
+  syncSliderOutputs();
+  startRun($('seedInput').value || DEFAULT_SEED, false);
+  requestAnimationFrame((t) => { ui.lastFrame = t; frame(t); });
+
+})();
+
+</script>
+</body>
+</html>
