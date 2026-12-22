@@ -450,7 +450,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   const DAYS_PER_SEASON = 2;
   const SEASON_TICKS = DAY_TICKS * DAYS_PER_SEASON;
   const SEASON_NAMES = ['Frühling', 'Sommer', 'Herbst', 'Winter'];
-  const SEASON_GROWTH = [1.25, 1.05, 0.78, 0.42];
+  const SEASON_GROWTH = [1.25, 1.08, 0.85, 0.55];
   const DAY_START_PHASE = 0.30;      // Start 07:12
   const SAMPLE_TICKS = 300;          // alle 5 s bei 1×
   const HISTORY_MAX = 360;
@@ -462,7 +462,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
 
   const PLANT_MAX = 4.0;
   const PLANT_ENERGY = 9.0;
-  const PLANT_BASE_GROWTH = 0.00048;
+  const PLANT_BASE_GROWTH = 0.00062;
   const INIT_HERB = 80, INIT_CARN = 4;
   const MAX_CREATURES = 4000;
 
@@ -477,22 +477,22 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       key: 'herb', name: 'Pflanzenfresser', baseHue: 98, hueSpan: 42,
       defaults: { speed: 1.0, vision: 8, size: 1.0, metabolism: 1.0, fertility: 0.62, hue: 98 },
       initSd: { speed: 0.08, vision: 1.4, size: 0.08, metabolism: 0.07, fertility: 0.07, hue: 8 },
-      maturity: 4000, lifeMin: 9000, lifeMax: 14000,
+      maturity: 4000, lifeMin: 10500, lifeMax: 15000,
       moveBase: 1 / 5.8, fleeBoost: 1.14,
       maxEBase: 42, maxESize: 58,
       upkeepBase: 0.010, cSpeed: 0.008, cVision: 0.0008, cSize: 0.010, cMet: 0.007, cFert: 0.010,
-      hungerFrac: 0.90, breedBase: 0.76, breedFert: 0.12, cooldownBase: 2600,
+      hungerFrac: 0.90, breedBase: 0.76, breedFert: 0.12, cooldownBase: 2000,
       biteBase: 0.040
     },
     carn: {
       key: 'carn', name: 'Raubtier', baseHue: 4, hueSpan: 42,
       defaults: { speed: 1.0, vision: 11, size: 1.0, metabolism: 1.0, fertility: 0.58, hue: 4 },
       initSd: { speed: 0.07, vision: 1.8, size: 0.07, metabolism: 0.07, fertility: 0.07, hue: 8 },
-      maturity: 5400, lifeMin: 15000, lifeMax: 21000,
+      maturity: 4300, lifeMin: 15000, lifeMax: 21000,
       moveBase: 1 / 4.8, fleeBoost: 1.0,
       maxEBase: 52, maxESize: 68,
-      upkeepBase: 0.010, cSpeed: 0.008, cVision: 0.0008, cSize: 0.010, cMet: 0.006, cFert: 0.010,
-      hungerFrac: 0.44, breedBase: 0.68, breedFert: 0.10, cooldownBase: 5600,
+      upkeepBase: 0.010, cSpeed: 0.008, cVision: 0.0008, cSize: 0.010, cMet: 0.005, cFert: 0.010,
+      hungerFrac: 0.44, breedBase: 0.56, breedFert: 0.10, cooldownBase: 4200,
       biteBase: 0
     }
   };
@@ -902,8 +902,11 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     const costB = b.maxE * (reproBase + 0.06 * (litter - 1));
     if (a.energy < costA + 0.5 || b.energy < costB + 0.5) return false;
     a.energy -= costA; b.energy -= costB;
-    a.cooldown = Math.round(a.coolBase * (1.35 - 0.65 * a.g.fertility));
-    b.cooldown = Math.round(b.coolBase * (1.35 - 0.65 * b.g.fertility));
+    // Bei dichtem Bestand pausieren Geburten länger. Das bremst Übervermehrung und lässt Bestände nicht zusammenbrechen.
+    const crowd = a.type === 'herb' ? Math.max(0, (sim.pop.herb - 260) / 110) : Math.max(0, (sim.pop.carn - 3) / 9);
+    const crowdMul = 1 + (a.type === 'herb' ? 5.0 : 2.0) * crowd;
+    a.cooldown = Math.round(a.coolBase * (1.35 - 0.65 * a.g.fertility) * crowdMul);
+    b.cooldown = Math.round(b.coolBase * (1.35 - 0.65 * b.g.fertility) * crowdMul);
     const childGen = Math.max(a.gen, b.gen) + 1;
     for (let k = 0; k < litter; k++) {
       if (sim.creatures.length >= MAX_CREATURES) break;
