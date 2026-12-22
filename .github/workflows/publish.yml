@@ -1,0 +1,28 @@
+name: Publish PixelLife
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch, verify and commit index.html
+        env:
+          SOURCE_URL: https://dpaste.org/OPQiT/raw
+          EXPECTED_SHA256: 13a5cd87183d11645de3face754211207997d26af6aa0b097f7959dfd24d4f75
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --retry-delay 2 "$SOURCE_URL" -o index.html
+          echo "$EXPECTED_SHA256  index.html" | sha256sum -c -
+          git config user.name "PixelLife Publisher"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/publish.yml
+          git add index.html
+          git commit -m "Add PIXEL LIFE: deterministic pixel ecosystem in one index.html"
+          git push origin HEAD:main
