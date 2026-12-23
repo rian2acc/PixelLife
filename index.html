@@ -635,8 +635,9 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   'use strict';
 
   // ---------- Konstanten ----------
-  const WORLD_W = 120, WORLD_H = 72, CELLS = WORLD_W * WORLD_H;
+  const WORLD_W = 120, WORLD_H = 72, CELLS = WORLD_W * WORLD_H;   // Referenzgröße für Zoom/Kamera (1 = ganze Referenzwelt)
   const CELL_PX = 4, CANVAS_W = WORLD_W * CELL_PX, CANVAS_H = WORLD_H * CELL_PX;
+  const CHUNK = 16;   // Zellgröße eines generierten Chunks (Minecraft-Stil)
   const TICK_RATE = 60;
   const DAY_TICKS = 5400;            // 90 s bei 1×
   const DAYS_PER_SEASON = 2;
@@ -743,7 +744,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     return pad2(Math.floor(sec / 60)) + ':' + pad2(sec % 60);
   }
 
-  // ---------- Terrain: Wiese, Wasser, Fels ----------
+  // ---------- Terrain: Wiese, Wasser, Fels (prozedural, unendlich, chunk-basiert) ----------
   function ihash(x, y, seed) {
     let h = (Math.imul(x | 0, 0x27d4eb2d) ^ Math.imul(y | 0, 0x165667b1) ^ (seed | 0)) | 0;
     h = Math.imul(h ^ (h >>> 15), 0x85ebca6b);
@@ -761,23 +762,59 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     const c = ihash(x0, y0 + 1, seed), d = ihash(x0 + 1, y0 + 1, seed);
     return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy;
   }
-  function generateTerrain(seedNum) {
-    const terrain = new Uint8Array(CELLS);
-    const heights = new Float32Array(CELLS);
-    for (let y = 0; y < WORLD_H; y++) {
-      for (let x = 0; x < WORLD_W; x++) {
-        const n = 0.62 * valueNoise(x, y, 24, seedNum) + 0.28 * valueNoise(x, y, 10, seedNum + 101) + 0.10 * valueNoise(x, y, 5, seedNum + 211);
-        heights[y * WORLD_W + x] = n;
+  function terrainNoise(x, y, seedNum) {
+    return 0.62 * valueNoise(x, y, 24, seedNum) + 0.28 * valueNoise(x, y, 10, seedNum + 101) + 0.10 * valueNoise(x, y, 5, seedNum + 211);
+  }
+  // Chunk-Verwaltung: jeder Chunk ist CHUNK x CHUNK Zellen, deterministisch aus Seed + Chunk-Koordinaten.
+  function chunkKey(cx, cy) { return cx + ',' + cy; }
+  function generateChunk(cx, cy, seedNum) {
+    const terrain = new Uint8Array(CHUNK * CHUNK);
+    const plant = new Float32Array(CHUNK * CHUNK);
+    const grass = [];
+    const rng = mulberry32((seedNum ^ Math.imul(cx | 0, 0x9E3779B9) ^ Math.imul(cy | 0, 0x7F4A7C13)) >>> 0);
+    for (let ly = 0; ly < CHUNK; ly++) {
+      for (let lx = 0; lx < CHUNK; lx++) {
+        const wx = cx * CHUNK + lx, wy = cy * CHUNK + ly;
+        const n = terrainNoise(wx, wy, seedNum);
+        const i = ly * CHUNK + lx;
+        if (n < 0.36) terrain[i] = WATER;
+        else if (n > 0.71) terrain[i] = ROCK;
+        else { terrain[i] = MEADOW; grass.push(i); plant[i] = PLANT_MAX * (0.30 + 0.55 * rng()); }
       }
     }
-    const sorted = Float32Array.from(heights).sort();
-    const waterCut = sorted[Math.floor(CELLS * 0.13)];
-    const rockCut = sorted[Math.floor(CELLS * 0.93)];
-    for (let i = 0; i < CELLS; i++) {
-      const h = heights[i];
-      terrain[i] = h < waterCut ? WATER : (h > rockCut ? ROCK : MEADOW);
-    }
-    return terrain;
+    const waterCells = [];
+    for (let i = 0; i < CHUNK * CHUNK; i++) if (terrain[i] === WATER) waterCells.push({ lx: i % CHUNK, ly: (i / CHUNK) | 0 });
+    const ch = { cx, cy, terrain, plant, grass: Int32Array.from(grass), waterCells, rev: 0 };
+    return ch;
+  }
+  function ensureChunk(sim, cx, cy) {
+    const k = chunkKey(cx, cy);
+    let ch = sim.chunks.get(k);
+    if (!ch) { ch = generateChunk(cx, cy, sim.seedNum); sim.chunks.set(k, ch); }
+    return ch;
+  }
+  function chunkAndIndex(sim, wx, wy) {
+    const cx = Math.floor(wx / CHUNK), cy = Math.floor(wy / CHUNK);
+    const ch = ensureChunk(sim, cx, cy);
+    const lx = ((wx % CHUNK) + CHUNK) % CHUNK;
+    const ly = ((wy % CHUNK) + CHUNK) % CHUNK;
+    return { ch, i: ly * CHUNK + lx };
+  }
+  function terrainAt(sim, wx, wy) {
+    const { ch, i } = chunkAndIndex(sim, Math.floor(wx), Math.floor(wy));
+    return ch.terrain[i];
+  }
+  function plantAt(sim, wx, wy) {
+    const { ch, i } = chunkAndIndex(sim, Math.floor(wx), Math.floor(wy));
+    return ch.plant[i];
+  }
+  function setPlant(sim, wx, wy, v) {
+    const { ch, i } = chunkAndIndex(sim, Math.floor(wx), Math.floor(wy));
+    ch.plant[i] = v;
+  }
+  function setTerrain(sim, wx, wy, v) {
+    const { ch, i } = chunkAndIndex(sim, Math.floor(wx), Math.floor(wy));
+    if (ch.terrain[i] !== v) { ch.terrain[i] = v; ch.rev++; }
   }
 
   // ---------- Ereignisprotokoll ----------
@@ -863,11 +900,10 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     if (!c.alive) return false;
     c.alive = false; c.deathCause = cause; c.deathTick = sim.tick;
     if (cause === 'predated') sim.stats.pred++; else if (cause === 'starve') { sim.stats.starve++; sim.stats['starve_' + c.type]++; } else if (cause === 'age') { sim.stats.old++; sim.stats['old_' + c.type]++; } else if (cause === 'meteor') sim.stats.meteor++;
-    const cx = clamp(Math.floor(c.x), 0, WORLD_W - 1), cy = clamp(Math.floor(c.y), 0, WORLD_H - 1);
-    const idx = cy * WORLD_W + cx;
-    if (sim.terrain[idx] === MEADOW) {
+    const cx = Math.floor(c.x), cy = Math.floor(c.y);
+    if (terrainAt(sim, cx, cy) === MEADOW) {
       const add = (cause === 'predated' ? 0.35 : 0.8) * c.g.size;
-      sim.plant[idx] = Math.min(PLANT_MAX, sim.plant[idx] + add);
+      setPlant(sim, cx, cy, Math.min(PLANT_MAX, plantAt(sim, cx, cy) + add));
     }
     return true;
   }
@@ -876,68 +912,73 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   function buildGrid(sim) {
     const list = sim.creatures, n = list.length;
     if (sim.gridNext.length < n) sim.gridNext = new Int32Array(Math.max(256, n * 2));
-    const head = sim.gridHead, next = sim.gridNext;
-    head.fill(-1);
+    const next = sim.gridNext;
+    const buckets = new Map();
+    sim.gridBuckets = buckets;
     for (let i = 0; i < n; i++) {
       const c = list[i];
       if (!c.alive) continue;
-      const bx = clamp(Math.floor(c.x / GRID_CELL), 0, GRID_W - 1);
-      const by = clamp(Math.floor(c.y / GRID_CELL), 0, GRID_H - 1);
-      const b = by * GRID_W + bx;
-      next[i] = head[b];
-      head[b] = i;
+      const bx = Math.floor(c.x / GRID_CELL);
+      const by = Math.floor(c.y / GRID_CELL);
+      const key = bx + ',' + by;
+      let arr = buckets.get(key);
+      if (!arr) { arr = []; buckets.set(key, arr); }
+      arr.push(i);
+      next[i] = -1;
     }
   }
   function findNearest(sim, c, type, radius, needReady) {
-    const list = sim.creatures, head = sim.gridHead, next = sim.gridNext;
+    const list = sim.creatures, buckets = sim.gridBuckets;
     const r2 = radius * radius;
-    const gx0 = clamp(Math.floor((c.x - radius) / GRID_CELL), 0, GRID_W - 1);
-    const gx1 = clamp(Math.floor((c.x + radius) / GRID_CELL), 0, GRID_W - 1);
-    const gy0 = clamp(Math.floor((c.y - radius) / GRID_CELL), 0, GRID_H - 1);
-    const gy1 = clamp(Math.floor((c.y + radius) / GRID_CELL), 0, GRID_H - 1);
+    const gx0 = Math.floor((c.x - radius) / GRID_CELL);
+    const gx1 = Math.floor((c.x + radius) / GRID_CELL);
+    const gy0 = Math.floor((c.y - radius) / GRID_CELL);
+    const gy1 = Math.floor((c.y + radius) / GRID_CELL);
     let best = null, bestD2 = r2;
     for (let gy = gy0; gy <= gy1; gy++) {
       for (let gx = gx0; gx <= gx1; gx++) {
-        let i = head[gy * GRID_W + gx];
-        while (i !== -1) {
+        const arr = buckets.get(gx + ',' + gy);
+        if (!arr) continue;
+        for (let k = 0; k < arr.length; k++) {
+          const i = arr[k];
           const o = list[i];
-          if (o.alive && o !== c && o.type === type && (!needReady || isReady(o)) && !(o.id === c.ignoreId && c.ignoreTicks > 0)) {
-            const dx = o.x - c.x, dy = o.y - c.y, d2 = dx * dx + dy * dy;
-            if (d2 <= bestD2 && d2 > 0.000001) { bestD2 = d2; best = o; }
-          }
-          i = next[i];
+          if (!o || !o.alive || o === c || o.type !== type) continue;
+          if (needReady && !isReady(o)) continue;
+          if (o.id === c.ignoreId && c.ignoreTicks > 0) continue;
+          const dx = o.x - c.x, dy = o.y - c.y, d2 = dx * dx + dy * dy;
+          if (d2 <= bestD2 && d2 > 0.000001) { bestD2 = d2; best = o; }
         }
       }
     }
     return best;
   }
   function threatVector(sim, c, radius) {
-    const list = sim.creatures, head = sim.gridHead, next = sim.gridNext;
+    const list = sim.creatures, buckets = sim.gridBuckets;
     const r2 = radius * radius;
-    const gx0 = clamp(Math.floor((c.x - radius) / GRID_CELL), 0, GRID_W - 1);
-    const gx1 = clamp(Math.floor((c.x + radius) / GRID_CELL), 0, GRID_W - 1);
-    const gy0 = clamp(Math.floor((c.y - radius) / GRID_CELL), 0, GRID_H - 1);
-    const gy1 = clamp(Math.floor((c.y + radius) / GRID_CELL), 0, GRID_H - 1);
+    const gx0 = Math.floor((c.x - radius) / GRID_CELL);
+    const gx1 = Math.floor((c.x + radius) / GRID_CELL);
+    const gy0 = Math.floor((c.y - radius) / GRID_CELL);
+    const gy1 = Math.floor((c.y + radius) / GRID_CELL);
     let fx = 0, fy = 0, found = false;
     for (let gy = gy0; gy <= gy1; gy++) {
       for (let gx = gx0; gx <= gx1; gx++) {
-        let i = head[gy * GRID_W + gx];
-        while (i !== -1) {
+        const arr = buckets.get(gx + ',' + gy);
+        if (!arr) continue;
+        for (let k = 0; k < arr.length; k++) {
+          const i = arr[k];
           const o = list[i];
-          if (o.alive && o.type === 'carn' && o !== c) {
-            const dx = c.x - o.x, dy = c.y - o.y, d2 = dx * dx + dy * dy;
-            if (d2 <= r2) {
-              found = true;
-              if (d2 < 0.01) {
-                const a = c.id * 2.399963 + sim.tick * 0.37;
-                fx += Math.cos(a) * 12; fy += Math.sin(a) * 12;
-              } else {
-                const w = 1 / (d2 + 0.35);
-                fx += dx * w; fy += dy * w;
-              }
+          if (!o || !o.alive || o.type !== 'carn' || o === c) continue;
+          const dx = c.x - o.x, dy = c.y - o.y, d2 = dx * dx + dy * dy;
+          if (d2 <= r2) {
+            found = true;
+            if (d2 < 0.01) {
+              const a = c.id * 2.399963 + sim.tick * 0.37;
+              fx += Math.cos(a) * 12; fy += Math.sin(a) * 12;
+            } else {
+              const w = 1 / (d2 + 0.35);
+              fx += dx * w; fy += dy * w;
             }
           }
-          i = next[i];
         }
       }
     }
@@ -972,10 +1013,9 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       c.thinkTimer = Math.max(2, c.thinkEvery - 2 + (c.id & 1));
       return;
     }
-    const ccx = clamp(Math.floor(c.x), 0, WORLD_W - 1), ccy = clamp(Math.floor(c.y), 0, WORLD_H - 1);
+    const ccx = Math.floor(c.x), ccy = Math.floor(c.y);
     if (c.energy < c.hunger) {
-      const here = ccy * WORLD_W + ccx;
-      if (sim.terrain[here] === MEADOW && sim.plant[here] > 0.08) {
+      if (terrainAt(sim, ccx, ccy) === MEADOW && plantAt(sim, ccx, ccy) > 0.08) {
         c.mode = 'forage'; c.tx = ccx; c.ty = ccy; return;
       }
       const rad = c.g.vision;
@@ -983,10 +1023,8 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       for (let k = 0; k < 12; k++) {
         const a = sim.rng() * TAU, rr = rad * Math.sqrt(sim.rng());
         const sx = Math.floor(c.x + Math.cos(a) * rr), sy = Math.floor(c.y + Math.sin(a) * rr);
-        if (sx < 0 || sy < 0 || sx >= WORLD_W || sy >= WORLD_H) continue;
-        const ti = sy * WORLD_W + sx;
-        if (sim.terrain[ti] !== MEADOW) continue;
-        const p = sim.plant[ti];
+        if (terrainAt(sim, sx, sy) !== MEADOW) continue;
+        const p = plantAt(sim, sx, sy);
         if (p < 0.08) continue;
         const dist = Math.hypot(sx + 0.5 - c.x, sy + 0.5 - c.y);
         const score = p - dist * 0.045;
@@ -1017,8 +1055,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   function think(sim, c) { if (c.type === 'herb') thinkHerb(sim, c); else thinkCarn(sim, c); }
 
   function passableAt(sim, x, y) {
-    if (x < 0 || y < 0 || x >= WORLD_W || y >= WORLD_H) return false;
-    return sim.terrain[(y | 0) * WORLD_W + (x | 0)] === MEADOW;
+    return terrainAt(sim, x | 0, y | 0) === MEADOW;
   }
   function stepMove(sim, c, dx, dy) {
     const len = Math.hypot(dx, dy);
@@ -1043,14 +1080,13 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   }
   function tryGraze(sim, c) {
     if (c.type !== 'herb' || c.mode === 'flee' || c.energy >= c.hunger) return;
-    const cx = clamp(Math.floor(c.x), 0, WORLD_W - 1), cy = clamp(Math.floor(c.y), 0, WORLD_H - 1);
-    const idx = cy * WORLD_W + cx;
-    if (sim.terrain[idx] !== MEADOW) return;
-    const p = sim.plant[idx];
+    const cx = Math.floor(c.x), cy = Math.floor(c.y);
+    if (terrainAt(sim, cx, cy) !== MEADOW) return;
+    const p = plantAt(sim, cx, cy);
     if (p <= 0.004) return;
     const take = Math.min(p, c.biteRate);
     const left = p - take;
-    sim.plant[idx] = left;
+    setPlant(sim, cx, cy, left);
     c.energy = Math.min(c.maxE, c.energy + take * PLANT_ENERGY);
     if (left < 0.06 && c.mode === 'forage' && c.tx === cx && c.ty === cy) c.thinkTimer = Math.min(c.thinkTimer, 1);
   }
@@ -1178,10 +1214,13 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   // ---------- Pflanzen ----------
   function growPlants(sim, ti) {
     const rate = PLANT_BASE_GROWTH * sim.params.growthMul * (0.20 + 0.80 * ti.daylight) * SEASON_GROWTH[ti.season];
-    const plant = sim.plant, grass = sim.grassIdx, invMax = 1 / PLANT_MAX;
-    for (let k = 0; k < grass.length; k++) {
-      const i = grass[k], p = plant[i];
-      if (p < PLANT_MAX) plant[i] = p + rate * (1 - p * invMax);
+    const invMax = 1 / PLANT_MAX;
+    for (const ch of sim.chunks.values()) {
+      const plant = ch.plant;
+      for (let k = 0; k < ch.grass.length; k++) {
+        const i = ch.grass[k], p = plant[i];
+        if (p < PLANT_MAX) plant[i] = p + rate * (1 - p * invMax);
+      }
     }
   }
 
@@ -1214,25 +1253,33 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       if (!c.alive) continue;
       if (c.type === 'herb') { nH++; sumGenH += c.gen; } else { nC++; sumGenC += c.gen; }
     }
-    const grass = sim.grassIdx, plant = sim.plant;
-    let total = 0;
-    for (let k = 0; k < grass.length; k++) total += plant[grass[k]];
-    const cover = grass.length ? (total / (grass.length * PLANT_MAX)) * 100 : 0;
+    let total = 0, grassCount = 0;
+    for (const ch of sim.chunks.values()) {
+      for (let k = 0; k < ch.grass.length; k++) { total += ch.plant[ch.grass[k]]; grassCount++; }
+    }
+    const cover = grassCount ? (total / (grassCount * PLANT_MAX)) * 100 : 0;
     return {
       herb: nH, carn: nC,
       avgGenH: nH ? sumGenH / nH : 0, avgGenC: nC ? sumGenC / nC : 0,
       maxGen: sim.maxGen, plantCover: cover, plantTotal: total,
-      grassCount: grass.length
+      grassCount: grassCount
     };
   }
 
   // ---------- Welt erzeugen ----------
-  function randomGrassCell(sim) {
-    for (let k = 0; k < 200; k++) {
-      const x = Math.floor(sim.rng() * WORLD_W), y = Math.floor(sim.rng() * WORLD_H);
-      if (sim.terrain[y * WORLD_W + x] === MEADOW) return { x, y };
+  function randomGrassCell(sim, cx, cy) {
+    cx = cx || 0; cy = cy || 0;
+    for (let k = 0; k < 300; k++) {
+      const x = cx + Math.floor(sim.rng() * 41) - 20;
+      const y = cy + Math.floor(sim.rng() * 41) - 20;
+      if (terrainAt(sim, x, y) === MEADOW) return { x, y };
     }
-    for (let y = 0; y < WORLD_H; y++) for (let x = 0; x < WORLD_W; x++) if (sim.terrain[y * WORLD_W + x] === MEADOW) return { x, y };
+    for (let r = 0; r <= 30; r++) {
+      for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+        if (terrainAt(sim, cx + dx, cy + dy) === MEADOW) return { x: cx + dx, y: cy + dy };
+      }
+    }
     return { x: 0, y: 0 };
   }
   function createSim(seedInput, options) {
@@ -1246,19 +1293,18 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
         mutRate: options.mutRate !== undefined ? options.mutRate : 0.12,
         growthMul: options.growthMul !== undefined ? options.growthMul : 1.0
       },
-      terrain: null, plant: null, grassIdx: null,
+      chunks: null, gridBuckets: null,
       creatures: [], byId: new Map(), nextId: 1,
-      gridHead: new Int32Array(GRID_W * GRID_H), gridNext: new Int32Array(256),
+      gridHead: new Int32Array(1), gridNext: new Int32Array(256),
       events: [], eventRev: 0, history: [], sampleRev: 0,
       pop: { herb: 0, carn: 0 }, maxGen: 0, nextGenMilestone: 5,
       records: { herb: INIT_HERB, carn: INIT_CARN }, stats: { born: 0, pred: 0, starve: 0, old: 0, meteor: 0, born_herb: 0, born_carn: 0, starve_herb: 0, starve_carn: 0, old_herb: 0, old_carn: 0 },
       terrainRev: 0, daylight: 1, season: 0, timeInfo: null
     };
-    sim.terrain = generateTerrain(seedNum);
-    sim.plant = new Float32Array(CELLS);
-    const grass = [];
-    for (let i = 0; i < CELLS; i++) if (sim.terrain[i] === MEADOW) { grass.push(i); sim.plant[i] = PLANT_MAX * (0.30 + 0.55 * rng()); }
-    sim.grassIdx = Int32Array.from(grass);
+    sim.chunks = new Map();
+    sim.gridBuckets = new Map();
+    // Startregion um den Ursprung erzeugen, damit Kamera und Startpopulation einen sinnvollen Ausschnitt sehen.
+    for (let cy = -2; cy <= 2; cy++) for (let cx = -2; cx <= 2; cx++) ensureChunk(sim, cx, cy);
     sim.timeInfo = timeInfo(0); sim.daylight = sim.timeInfo.daylight; sim.season = sim.timeInfo.season;
 
     // Startpopulation
@@ -1366,17 +1412,15 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   }
   function applyTool(sim, tool, cx, cy, opts) {
     opts = opts || {};
-    cx = clamp(Math.floor(cx), 0, WORLD_W - 1); cy = clamp(Math.floor(cy), 0, WORLD_H - 1);
+    cx = Math.floor(cx); cy = Math.floor(cy);
     if (tool === 'feed') {
       const R = 2.6; let added = 0, cells = 0;
       for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
         if (dx * dx + dy * dy > R * R) continue;
         const x = cx + dx, y = cy + dy;
-        if (x < 0 || y < 0 || x >= WORLD_W || y >= WORLD_H) continue;
-        const idx = y * WORLD_W + x;
-        if (sim.terrain[idx] !== MEADOW) continue;
-        const before = sim.plant[idx], after = Math.min(PLANT_MAX, before + 1.3);
-        if (after > before + 0.001) { sim.plant[idx] = after; added += after - before; cells++; }
+        if (terrainAt(sim, x, y) !== MEADOW) continue;
+        const before = plantAt(sim, x, y), after = Math.min(PLANT_MAX, before + 1.3);
+        if (after > before + 0.001) { setPlant(sim, x, y, after); added += after - before; cells++; }
       }
       return { ok: cells > 0, added, cells };
     }
@@ -1384,11 +1428,9 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       let placed = 0;
       for (let dy = 0; dy <= 1; dy++) for (let dx = 0; dx <= 1; dx++) {
         const x = cx + dx, y = cy + dy;
-        if (x >= WORLD_W || y >= WORLD_H) continue;
-        const idx = y * WORLD_W + x;
-        if (sim.terrain[idx] === ROCK) continue;
+        if (terrainAt(sim, x, y) === ROCK) continue;
         if (creatureAtCell(sim, x, y)) continue;
-        sim.terrain[idx] = ROCK; sim.plant[idx] = 0; placed++;
+        setTerrain(sim, x, y, ROCK); setPlant(sim, x, y, 0); placed++;
       }
       if (placed > 0) sim.terrainRev++;
       return { ok: placed > 0, placed };
@@ -1396,14 +1438,13 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     if (tool === 'herb' || tool === 'carn') {
       const type = tool === 'herb' ? 'herb' : 'carn';
       let spot = null;
-      if (sim.terrain[cy * WORLD_W + cx] === MEADOW) spot = { x: cx, y: cy };
+      if (terrainAt(sim, cx, cy) === MEADOW) spot = { x: cx, y: cy };
       if (!spot) {
         for (let r = 1; r <= 9 && !spot; r++) {
           for (let dy = -r; dy <= r && !spot; dy++) for (let dx = -r; dx <= r && !spot; dx++) {
             if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
             const x = cx + dx, y = cy + dy;
-            if (x < 0 || y < 0 || x >= WORLD_W || y >= WORLD_H) continue;
-            if (sim.terrain[y * WORLD_W + x] === MEADOW) spot = { x, y };
+            if (terrainAt(sim, x, y) === MEADOW) spot = { x, y };
           }
         }
       }
@@ -1422,11 +1463,9 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
         const d2 = dx * dx + dy * dy;
         if (d2 > R2) continue;
         const x = cx + dx, y = cy + dy;
-        if (x < 0 || y < 0 || x >= WORLD_W || y >= WORLD_H) continue;
-        const idx = y * WORLD_W + x;
-        sim.plant[idx] = 0;
-        if (d2 < 2.8 * 2.8) sim.terrain[idx] = ROCK;
-        else if (d2 < 4.3 * 4.3 && sim.rng() < 0.35) sim.terrain[idx] = ROCK;
+        setPlant(sim, x, y, 0);
+        if (d2 < 2.8 * 2.8) setTerrain(sim, x, y, ROCK);
+        else if (d2 < 4.3 * 4.3 && sim.rng() < 0.35) setTerrain(sim, x, y, ROCK);
       }
       const list = sim.creatures;
       for (let i = 0; i < list.length; i++) {
@@ -1448,7 +1487,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       createSim, stepSim, applyTool, timeInfo, computeLiveStats, clockString, simDuration,
       WORLD_W, WORLD_H, CELLS, CELL_PX, CANVAS_W, CANVAS_H, TICK_RATE, DAY_TICKS, SEASON_TICKS,
       SEASON_NAMES, SAMPLE_TICKS, HISTORY_MAX, CHART_WINDOW, PLANT_MAX, GENE_LIMITS, GENE_KEYS, SPECIES, MUT_STEP,
-      MAX_CREATURES, MEADOW, WATER, ROCK, GRID_W, GRID_H, findNearest
+      MAX_CREATURES, MEADOW, WATER, ROCK, GRID_W, GRID_H, CHUNK, findNearest, terrainAt, plantAt
     };
     return;
   }
@@ -1491,10 +1530,6 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   const canvas = $('world');
   const ctx = canvas.getContext('2d');
   ctx.imageSmoothingEnabled = false;
-  const worldBuf = document.createElement('canvas');
-  worldBuf.width = CANVAS_W; worldBuf.height = CANVAS_H;
-  const bctx = worldBuf.getContext('2d');
-  bctx.imageSmoothingEnabled = false;
   const inspectorPanel = $('inspectorPanel'), insHome = $('insHome');
   const worldZone = document.querySelector('.world-zone');
   // Kamera der Karte: zoom = 1 passt die ganze Welt ein; cam.x / cam.y ist die linke obere Ecke der Welt in CSS-Pixeln.
@@ -1537,9 +1572,6 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     canvas.classList.remove('dragging'); lastTap = null;
     ui.strokeFood = 0; ui.strokeRock = 0; ui.simAcc = 0; ui.effects = [];
     ui.logRev = -1; ui.sampleRev = -1; ui.lastUi = 0; ui.lastCharts = 0; ui.cache = null; ui.cacheKey = '';
-    const water = [];
-    for (let i = 0; i < CELLS; i++) if (sim.terrain[i] === WATER) water.push(i);
-    ui.waterIdx = water;
     setTool('select');
     cam.zoom = 1; camApplyBase(false);
     syncFollowUI();
@@ -1851,17 +1883,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     return { x: Math.max(w * 0.25, Math.max(1, w - cam.insetR) / 2), y: h * 0.5 };
   }
   function camClampPan() {
-    const w = cam.vw, h = cam.vh;
-    const cw = CANVAS_W * cam.scale, ch = CANVAS_H * cam.scale;
-    if (cam.follow) {
-      // Beim Verfolgen darf die Karte überstehen, damit die Kreatur nicht hinter Fach oder HUD liegt.
-      const f = camFocus();
-      cam.x = clamp(cam.x, Math.min(w - cw, f.x - cw), Math.max(0, f.x));
-      cam.y = clamp(cam.y, Math.min(h - ch, f.y - ch), Math.max(0, f.y));
-      return;
-    }
-    cam.x = cw <= w ? (w - cw) / 2 : clamp(cam.x, w - cw, 0);
-    cam.y = ch <= h ? (h - ch) / 2 : clamp(cam.y, h - ch, 0);
+    // Unendliche Welt: keine harten Ränder; freies Verschieben.
   }
   function camSyncZoomUI() {
     $('zoomVal').textContent = Math.round(cam.zoom * 100) + ' %';
@@ -1871,16 +1893,16 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   function camApplyBase(keepCenter) {
     cam.vw = Math.max(1, worldZone.clientWidth); cam.vh = Math.max(1, worldZone.clientHeight);
     const old = cam.scale || 0;
-    const cx = old > 0 ? ((cam.vw / 2) - cam.x) / old : CANVAS_W / 2;
-    const cy = old > 0 ? ((cam.vh / 2) - cam.y) / old : CANVAS_H / 2;
+    let centerCellX = 0, centerCellY = 0;
+    if (keepCenter && old > 0) {
+      centerCellX = (cam.vw / 2 - cam.x) / (CELL_PX * old);
+      centerCellY = (cam.vh / 2 - cam.y) / (CELL_PX * old);
+    }
     cam.base = Math.min(cam.vw / CANVAS_W, cam.vh / CANVAS_H);
     cam.scale = cam.base * cam.zoom;
-    if (keepCenter && old > 0) {
-      cam.x = cam.vw / 2 - cx * cam.scale; cam.y = cam.vh / 2 - cy * cam.scale;
-    } else {
-      cam.x = (cam.vw - CANVAS_W * cam.scale) / 2; cam.y = (cam.vh - CANVAS_H * cam.scale) / 2;
-    }
-    camClampPan(); camSyncZoomUI();
+    cam.x = cam.vw / 2 - centerCellX * CELL_PX * cam.scale;
+    cam.y = cam.vh / 2 - centerCellY * CELL_PX * cam.scale;
+    camSyncZoomUI();
     syncFollowUI();
   }
   function camZoomAt(z, sx, sy) {
@@ -1910,8 +1932,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   }
   function camFitAll() {
     if (cam.follow) { cam.follow = false; cam.tween = null; syncFollowUI(); }
-    if (cam.zoom <= ZOOM_MIN + 0.001) { cam.tween = null; cam.zoom = 1; camApplyBase(false); return; }
-    cam.tween = { t0: performance.now(), dur: 220, z0: cam.zoom, z1: 1, mode: 'fit', x0: cam.x, y0: cam.y };
+    camTweenZoom(1);
   }
   function camPanBy(dx, dy) {
     if (cam.follow) { cam.follow = false; syncFollowUI(); }
@@ -2257,56 +2278,43 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     drawPopulationChart(); drawGeneChart(); updateGeneLegend();
   }
 
-  // ---------- Terrain-Cache ----------
-  function buildTerrainCache() {
-    const cv = document.createElement('canvas'); cv.width = CANVAS_W; cv.height = CANVAS_H;
-    const g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
-    const pal = SEASON_PAL[sim.season], season = sim.season, seed = sim.seedNum;
-    const terrain = sim.terrain;
-    for (let y = 0; y < WORLD_H; y++) {
-      for (let x = 0; x < WORLD_W; x++) {
-        const idx = y * WORLD_W + x, px = x * CELL_PX, py = y * CELL_PX, t = terrain[idx];
-        if (t === WATER) {
-          g.fillStyle = WATER_BASE; g.fillRect(px, py, 4, 4);
-          const h = ihash(x, y, seed + 7);
-          g.fillStyle = WATER_DEEP;
-          if ((x + y) % 2 === 0) g.fillRect(px + ((h * 3) | 0), py + 3, 2, 1);
-          if (h > 0.55) { g.fillStyle = WATER_LITE; g.fillRect(px + ((h * 2.2) | 0), py + 1, 2, 1); }
-          if (h > 0.86) { g.fillStyle = WATER_HI; g.fillRect(px + 1, py + 1, 1, 1); }
-        } else if (t === ROCK) {
-          g.fillStyle = ROCK_BASE; g.fillRect(px, py, 4, 4);
-          const h = ihash(x, y, seed + 23);
-          g.fillStyle = ROCK_HI; g.fillRect(px + (h > 0.5 ? 0 : 1), py, 3, 2);
-          g.fillStyle = ROCK_MID; g.fillRect(px + 1, py + 1, 2, 1);
-          g.fillStyle = ROCK_LO; g.fillRect(px + (h > 0.5 ? 1 : 0), py + 3, 3, 1);
-          if (h > 0.78) { g.fillStyle = '#1c2629'; g.fillRect(px + 3, py + 2, 1, 1); }
-        } else {
-          const h = ihash(x, y, seed + 41);
-          g.fillStyle = h < 0.5 ? pal.grassA : pal.grassB; g.fillRect(px, py, 4, 4);
-          g.fillStyle = h > 0.5 ? pal.speckA : pal.speckB;
-          g.fillRect(px + ((h * 9) | 0) % 3, py + ((h * 13) | 0) % 3, 1, 1);
-          const h2 = ihash(x, y, seed + 97);
-          if (h2 < 0.17) { g.fillStyle = pal.speckB; g.fillRect(px + 1 + ((h2 * 50) | 0) % 2, py + 2 + ((h2 * 31) | 0) % 2, 1, 1); }
-          if (season === 0 && h2 > 0.875) {
-            g.fillStyle = pal.detail[(h2 * 100 | 0) % pal.detail.length]; g.fillRect(px + 1 + ((h2 * 23 | 0) % 2), py + 1 + ((h2 * 17 | 0) % 2), 1, 1);
-          } else if (season === 2 && h2 > 0.9) {
-            g.fillStyle = pal.detail[(h2 * 100 | 0) % pal.detail.length]; g.fillRect(px + 2, py + 2, 1, 1);
-          } else if (season === 3 && h2 > 0.8) {
-            g.fillStyle = pal.detail[0]; g.fillRect(px + ((h2 * 21 | 0) % 3), py + ((h2 * 29 | 0) % 3), 1, 1);
-          } else if (season === 1 && h2 > 0.955) {
-            g.fillStyle = pal.detail[0]; g.fillRect(px + 2, py + 1, 1, 1);
-          }
-        }
+  // ---------- Welt zeichnen ----------
+  function drawCellTerrain(g, cx, cy, pal, season, seed) {
+    const t = terrainAt(sim, cx, cy);
+    const px = cx * CELL_PX, py = cy * CELL_PX;
+    if (t === WATER) {
+      g.fillStyle = WATER_BASE; g.fillRect(px, py, 4, 4);
+      const h = ihash(cx, cy, seed + 7);
+      g.fillStyle = WATER_DEEP;
+      if ((cx + cy) % 2 === 0) g.fillRect(px + ((h * 3) | 0), py + 3, 2, 1);
+      if (h > 0.55) { g.fillStyle = WATER_LITE; g.fillRect(px + ((h * 2.2) | 0), py + 1, 2, 1); }
+      if (h > 0.86) { g.fillStyle = WATER_HI; g.fillRect(px + 1, py + 1, 1, 1); }
+    } else if (t === ROCK) {
+      g.fillStyle = ROCK_BASE; g.fillRect(px, py, 4, 4);
+      const h = ihash(cx, cy, seed + 23);
+      g.fillStyle = ROCK_HI; g.fillRect(px + (h > 0.5 ? 0 : 1), py, 3, 2);
+      g.fillStyle = ROCK_MID; g.fillRect(px + 1, py + 1, 2, 1);
+      g.fillStyle = ROCK_LO; g.fillRect(px + (h > 0.5 ? 1 : 0), py + 3, 3, 1);
+      if (h > 0.78) { g.fillStyle = '#1c2629'; g.fillRect(px + 3, py + 2, 1, 1); }
+    } else {
+      const h = ihash(cx, cy, seed + 41);
+      g.fillStyle = h < 0.5 ? pal.grassA : pal.grassB; g.fillRect(px, py, 4, 4);
+      g.fillStyle = h > 0.5 ? pal.speckA : pal.speckB;
+      g.fillRect(px + ((h * 9) | 0) % 3, py + ((h * 13) | 0) % 3, 1, 1);
+      const h2 = ihash(cx, cy, seed + 97);
+      if (h2 < 0.17) { g.fillStyle = pal.speckB; g.fillRect(px + 1 + ((h2 * 50) | 0) % 2, py + 2 + ((h2 * 31) | 0) % 2, 1, 1); }
+      if (season === 0 && h2 > 0.875) {
+        g.fillStyle = pal.detail[(h2 * 100 | 0) % pal.detail.length]; g.fillRect(px + 1 + ((h2 * 23 | 0) % 2), py + 1 + ((h2 * 17 | 0) % 2), 1, 1);
+      } else if (season === 2 && h2 > 0.9) {
+        g.fillStyle = pal.detail[(h2 * 100 | 0) % pal.detail.length]; g.fillRect(px + 2, py + 2, 1, 1);
+      } else if (season === 3 && h2 > 0.8) {
+        g.fillStyle = pal.detail[0]; g.fillRect(px + ((h2 * 21 | 0) % 3), py + ((h2 * 29 | 0) % 3), 1, 1);
+      } else if (season === 1 && h2 > 0.955) {
+        g.fillStyle = pal.detail[0]; g.fillRect(px + 2, py + 1, 1, 1);
       }
     }
-    ui.cache = cv; ui.cacheKey = sim.seedStr + '|' + sim.season + '|' + sim.terrainRev;
-  }
-  function ensureTerrainCache() {
-    const key = sim.seedStr + '|' + sim.season + '|' + sim.terrainRev;
-    if (!ui.cache || ui.cacheKey !== key) buildTerrainCache();
   }
 
-  // ---------- Welt zeichnen ----------
   function drawCreature(g, c, sx, sy) {
     const s = c.g.size, rgb = c._rgb, herb = c.type === 'herb', fx = c.facing >= 0 ? 1 : -1;
     const w = herb ? clamp(Math.round(4.6 + 2.6 * s), 5, 9) : clamp(Math.round(5.6 + 2.6 * s), 6, 10);
@@ -2334,105 +2342,155 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     g.fillStyle = herb ? '#f4ffe2' : '#ffd45e'; g.fillRect(ex, ey, 1, 1);
     return { w, h };
   }
-  function drawPlants(g, pal) {
-    const grass = sim.grassIdx, plant = sim.plant;
-    for (let k = 0; k < grass.length; k++) {
-      const idx = grass[k], p = plant[idx];
-      if (p <= 0.12) continue;
-      const x = (idx % WORLD_W) * 4, y = ((idx / WORLD_W) | 0) * 4, h = (idx * 73 + (idx >> 3) * 19) & 3;
-      const bx = x + 1 + (h & 1), len = p < 0.75 ? 1 : (p < 1.8 ? 2 : 3);
-      g.fillStyle = pal.plantDark;
-      g.fillRect(bx, y + 4 - len, 1, len);
-      if (p > 1.7) g.fillRect(bx + (h & 1 ? 1 : -1), y + 3, 1, 2);
-    }
-    for (let k = 0; k < grass.length; k++) {
-      const idx = grass[k], p = plant[idx];
-      if (p <= 0.45) continue;
-      const x = (idx % WORLD_W) * 4, y = ((idx / WORLD_W) | 0) * 4, h = (idx * 73 + (idx >> 3) * 19) & 3;
-      const bx = x + 1 + (h & 1), len = p < 1.0 ? 1 : (p < 2.2 ? 2 : 3);
-      g.fillStyle = p > 1.5 ? pal.plantMid : pal.plantDark;
-      g.fillRect(bx, y + 4 - len, 1, len);
-      if (p > 2.5) g.fillRect(bx + (h & 1 ? 1 : -1), y + 2, 1, 1);
-    }
-    for (let k = 0; k < grass.length; k++) {
-      const idx = grass[k], p = plant[idx];
-      if (p <= 1.6) continue;
-      const x = (idx % WORLD_W) * 4, y = ((idx / WORLD_W) | 0) * 4, h = (idx * 73 + (idx >> 3) * 19) & 3;
-      const bx = x + 1 + (h & 1);
-      g.fillStyle = pal.plantLight;
-      g.fillRect(bx, y + 4 - (p < 2.6 ? 2 : 3), 1, 1);
-      if (p > 3.15) { g.fillStyle = pal.bloom; g.fillRect(bx + 1, y + 1, 1, 1); }
-    }
+  function ensureBgPattern() {
+    if (bgPattern) return bgPattern;
+    const t = document.createElement('canvas'); t.width = 16; t.height = 16;
+    const g = t.getContext('2d');
+    g.fillStyle = '#060c0b'; g.fillRect(0, 0, 16, 16);
+    g.fillStyle = '#081210'; g.fillRect(0, 0, 8, 8); g.fillRect(8, 8, 8, 8);
+    g.fillStyle = '#0c1816'; g.fillRect(3, 3, 2, 2); g.fillRect(11, 11, 2, 2); g.fillRect(11, 3, 2, 2); g.fillRect(3, 11, 2, 2);
+    bgPattern = ctx.createPattern(t, 'repeat');
+    return bgPattern;
   }
-  function drawWorldTo(g, now) {
-    ensureTerrainCache();
-    g.drawImage(ui.cache, 0, 0);
-    // Wasser-Schimmer (deterministisch aus Simulationsschritt)
-    const water = ui.waterIdx, nW = water.length;
-    if (nW) {
-      const t = Math.floor(sim.tick / 24);
-      g.fillStyle = 'rgba(155,230,235,0.42)';
-      for (let k = 0; k < 22; k++) {
-        const idx = water[(k * 97 + t * 13 + k * k) % nW];
-        if (sim.terrain[idx] !== WATER) continue;
-        const x = (idx % WORLD_W) * 4, y = ((idx / WORLD_W) | 0) * 4;
-        g.fillRect(x + ((k + t) & 1) + 1, y + 1 + ((k + (t >> 1)) & 1), 2, 1);
+  function drawWorld(now) {
+    if (!sim) return;
+    const cw = cam.vw, ch = cam.vh;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const bw = Math.max(1, Math.round(cw * dpr)), bh = Math.max(1, Math.round(ch * dpr));
+    if (canvas.width !== bw || canvas.height !== bh) { canvas.width = bw; canvas.height = bh; }
+    const c = ctx;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.imageSmoothingEnabled = false;
+    // Hintergrund
+    c.fillStyle = ensureBgPattern() || '#060c0b';
+    c.fillRect(0, 0, cw, ch);
+    // Sichtbarer Zellbereich
+    const invScale = 1 / cam.scale;
+    const x0 = Math.floor((-cam.x) * invScale / CELL_PX) - 1;
+    const x1 = Math.ceil((cw - cam.x) * invScale / CELL_PX) + 1;
+    const y0 = Math.floor((-cam.y) * invScale / CELL_PX) - 1;
+    const y1 = Math.ceil((ch - cam.y) * invScale / CELL_PX) + 1;
+    const pal = SEASON_PAL[sim.season];
+    const season = sim.season, seed = sim.seedNum;
+    // Welt-Transform
+    c.save();
+    c.setTransform(dpr * cam.scale, 0, 0, dpr * cam.scale, dpr * cam.x, dpr * cam.y);
+    // Terrain zeichnen
+    for (let cy = y0; cy <= y1; cy++) {
+      for (let cx = x0; cx <= x1; cx++) {
+        drawCellTerrain(c, cx, cy, pal, season, seed);
       }
     }
-    const pal = SEASON_PAL[sim.season];
-    drawPlants(g, pal);
+    // Pflanzen (nur sichtbare Wiesen)
+    for (let cy = y0; cy <= y1; cy++) {
+      for (let cx = x0; cx <= x1; cx++) {
+        if (terrainAt(sim, cx, cy) !== MEADOW) continue;
+        const p = plantAt(sim, cx, cy);
+        if (p <= 0.12) continue;
+        const x = cx * CELL_PX, y = cy * CELL_PX;
+        const h = (cx * 73 + cy * 19) & 3;
+        const bx = x + 1 + (h & 1);
+        const len = p < 0.75 ? 1 : (p < 1.8 ? 2 : 3);
+        c.fillStyle = pal.plantDark;
+        c.fillRect(bx, y + 4 - len, 1, len);
+        if (p > 1.7) c.fillRect(bx + (h & 1 ? 1 : -1), y + 3, 1, 2);
+      }
+    }
+    for (let cy = y0; cy <= y1; cy++) {
+      for (let cx = x0; cx <= x1; cx++) {
+        if (terrainAt(sim, cx, cy) !== MEADOW) continue;
+        const p = plantAt(sim, cx, cy);
+        if (p <= 0.45) continue;
+        const x = cx * CELL_PX, y = cy * CELL_PX;
+        const h = (cx * 73 + cy * 19) & 3;
+        const bx = x + 1 + (h & 1);
+        const len = p < 1.0 ? 1 : (p < 2.2 ? 2 : 3);
+        c.fillStyle = p > 1.5 ? pal.plantMid : pal.plantDark;
+        c.fillRect(bx, y + 4 - len, 1, len);
+        if (p > 2.5) c.fillRect(bx + (h & 1 ? 1 : -1), y + 2, 1, 1);
+      }
+    }
+    for (let cy = y0; cy <= y1; cy++) {
+      for (let cx = x0; cx <= x1; cx++) {
+        if (terrainAt(sim, cx, cy) !== MEADOW) continue;
+        const p = plantAt(sim, cx, cy);
+        if (p <= 1.6) continue;
+        const x = cx * CELL_PX, y = cy * CELL_PX;
+        const h = (cx * 73 + cy * 19) & 3;
+        const bx = x + 1 + (h & 1);
+        c.fillStyle = pal.plantLight;
+        c.fillRect(bx, y + 4 - (p < 2.6 ? 2 : 3), 1, 1);
+        if (p > 3.15) { c.fillStyle = pal.bloom; c.fillRect(bx + 1, y + 1, 1, 1); }
+      }
+    }
+    // Kreaturen
     const list = sim.creatures, len = list.length;
     for (let i = 0; i < len; i++) {
-      const c = list[i]; if (!c.alive) continue;
-      drawCreature(g, c, Math.round(c.x * CELL_PX), Math.round(c.y * CELL_PX));
+      const cc = list[i]; if (!cc.alive) continue;
+      const sx = cc.x * CELL_PX, sy = cc.y * CELL_PX;
+      // grobe Sichtbarkeitsprüfung
+      if (sx < x0 * CELL_PX - 8 || sx > (x1 + 1) * CELL_PX + 8 || sy < y0 * CELL_PX - 8 || sy > (y1 + 1) * CELL_PX + 8) continue;
+      drawCreature(c, cc, Math.round(sx), Math.round(sy));
     }
-    // Tag/Nacht und Dämmerung
+    // Wasser-Schimmer
+    const waterCells = [];
+    for (let cy = y0; cy <= y1; cy++) for (let cx = x0; cx <= x1; cx++) if (terrainAt(sim, cx, cy) === WATER) waterCells.push({ cx, cy });
+    if (waterCells.length) {
+      const t = Math.floor(sim.tick / 24);
+      c.fillStyle = 'rgba(155,230,235,0.42)';
+      for (let k = 0; k < 22; k++) {
+        const wc = waterCells[(k * 97 + t * 13 + k * k) % waterCells.length];
+        const x = wc.cx * CELL_PX, y = wc.cy * CELL_PX;
+        c.fillRect(x + ((k + t) & 1) + 1, y + 1 + ((k + (t >> 1)) & 1), 2, 1);
+      }
+    }
+    // Tag/Nacht und Dämmerung (über Welt)
     const ti = timeInfo(sim.tick);
-    if (ti.darkness > 0.01) { g.fillStyle = 'rgba(8,14,42,' + (ti.darkness * 0.50).toFixed(3) + ')'; g.fillRect(0, 0, CANVAS_W, CANVAS_H); }
+    if (ti.darkness > 0.01) { c.fillStyle = 'rgba(8,14,42,' + (ti.darkness * 0.50).toFixed(3) + ')'; c.fillRect(x0 * CELL_PX - 2, y0 * CELL_PX - 2, (x1 - x0 + 4) * CELL_PX, (y1 - y0 + 4) * CELL_PX); }
     const twilight = 4 * ti.daylight * (1 - ti.daylight);
-    if (twilight > 0.02) { g.fillStyle = 'rgba(255,120,55,' + (twilight * 0.10).toFixed(3) + ')'; g.fillRect(0, 0, CANVAS_W, CANVAS_H); }
+    if (twilight > 0.02) { c.fillStyle = 'rgba(255,120,55,' + (twilight * 0.10).toFixed(3) + ')'; c.fillRect(x0 * CELL_PX - 2, y0 * CELL_PX - 2, (x1 - x0 + 4) * CELL_PX, (y1 - y0 + 4) * CELL_PX); }
     // Meteor-Effekte
     for (let i = ui.effects.length - 1; i >= 0; i--) {
       const e = ui.effects[i], age = (now - e.start) / 950;
       if (age >= 1) { ui.effects.splice(i, 1); continue; }
-      const cx = (e.x + 0.5) * 4, cy = (e.y + 0.5) * 4;
+      const cx = (e.x + 0.5) * CELL_PX, cy = (e.y + 0.5) * CELL_PX;
       if (age < 0.32) {
         const a = 1 - age / 0.32;
-        g.fillStyle = 'rgba(255,224,130,' + (a * 0.65).toFixed(3) + ')';
-        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if (dx * dx + dy * dy <= 6) g.fillRect(cx + dx * 4 - 2, cy + dy * 4 - 2, 4, 4);
+        c.fillStyle = 'rgba(255,224,130,' + (a * 0.65).toFixed(3) + ')';
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if (dx * dx + dy * dy <= 6) c.fillRect(cx + dx * 4 - 2, cy + dy * 4 - 2, 4, 4);
       }
       const r = (1.2 + age * 9.6) * 4, segs = 34;
-      g.globalAlpha = 1 - age;
+      c.globalAlpha = 1 - age;
       for (let k = 0; k < segs; k++) {
         const a = (k / segs) * TAU + age * 0.5;
-        g.fillStyle = k % 3 === 0 ? '#fff3c4' : (k % 3 === 1 ? '#ffc857' : '#ff7a4d');
-        g.fillRect(Math.round(cx + Math.cos(a) * r) - 1, Math.round(cy + Math.sin(a) * r) - 1, 3, 3);
+        c.fillStyle = k % 3 === 0 ? '#fff3c4' : (k % 3 === 1 ? '#ffc857' : '#ff7a4d');
+        c.fillRect(Math.round(cx + Math.cos(a) * r) - 1, Math.round(cy + Math.sin(a) * r) - 1, 3, 3);
       }
-      g.globalAlpha = 1;
+      c.globalAlpha = 1;
     }
     // Werkzeug-Vorschau
     if (ui.hover && ui.tool !== 'select') {
       const hx = ui.hover.cx * 4, hy = ui.hover.cy * 4;
-      const tip = (px, py, col, alpha) => { g.globalAlpha = alpha; g.fillStyle = col; g.fillRect(Math.round(px) - 1, Math.round(py) - 1, 2, 2); };
+      const tip = (px, py, col, alpha) => { c.globalAlpha = alpha; c.fillStyle = col; c.fillRect(Math.round(px) - 1, Math.round(py) - 1, 2, 2); };
       if (ui.tool === 'feed') {
-        g.fillStyle = 'rgba(198,244,95,0.10)';
+        c.fillStyle = 'rgba(198,244,95,0.10)';
         for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
           if (dx * dx + dy * dy > 6.76) continue;
-          const x = ui.hover.cx + dx, y = ui.hover.cy + dy; if (x < 0 || y < 0 || x >= WORLD_W || y >= WORLD_H) continue;
-          g.fillRect(x * 4, y * 4, 4, 4);
+          const x = ui.hover.cx + dx, y = ui.hover.cy + dy;
+          c.fillRect(x * 4, y * 4, 4, 4);
         }
         for (let k = 0; k < 28; k++) { const a = k / 28 * TAU; tip(hx + 2 + Math.cos(a) * 2.6 * 4, hy + 2 + Math.sin(a) * 2.6 * 4, '#c6f45f', 0.95); }
       } else if (ui.tool === 'meteor') {
         for (let k = 0; k < 44; k++) { const a = k / 44 * TAU; tip(hx + 2 + Math.cos(a) * 40, hy + 2 + Math.sin(a) * 40, k % 2 ? '#ffc857' : '#ff7a4d', 0.9); }
-        g.globalAlpha = 0.85; g.fillStyle = '#ffe7ae';
-        g.fillRect(hx - 4, hy + 1, 12, 2); g.fillRect(hx + 1, hy - 4, 2, 12);
-        g.fillRect(hx, hy, 4, 4); g.globalAlpha = 1;
+        c.globalAlpha = 0.85; c.fillStyle = '#ffe7ae';
+        c.fillRect(hx - 4, hy + 1, 12, 2); c.fillRect(hx + 1, hy - 4, 2, 12);
+        c.fillRect(hx, hy, 4, 4); c.globalAlpha = 1;
       } else if (ui.tool === 'rock') {
-        g.globalAlpha = 0.2; g.fillStyle = '#d7eef5'; g.fillRect(hx, hy, 8, 8); g.globalAlpha = 0.95; g.fillStyle = '#d7eef5';
-        g.fillRect(hx - 1, hy - 1, 10, 1); g.fillRect(hx - 1, hy + 8, 10, 1); g.fillRect(hx - 1, hy, 1, 8); g.fillRect(hx + 8, hy, 1, 8); g.globalAlpha = 1;
+        c.globalAlpha = 0.2; c.fillStyle = '#d7eef5'; c.fillRect(hx, hy, 8, 8); c.globalAlpha = 0.95; c.fillStyle = '#d7eef5';
+        c.fillRect(hx - 1, hy - 1, 10, 1); c.fillRect(hx - 1, hy + 8, 10, 1); c.fillRect(hx - 1, hy, 1, 8); c.fillRect(hx + 8, hy, 1, 8); c.globalAlpha = 1;
       } else {
         const col = ui.tool === 'herb' ? '#a4e65c' : '#ff6b5c';
-        g.globalAlpha = 0.22; g.fillStyle = col; g.fillRect(hx, hy, 4, 4); g.globalAlpha = 1;
+        c.globalAlpha = 0.22; c.fillStyle = col; c.fillRect(hx, hy, 4, 4); c.globalAlpha = 1;
         for (let k = 0; k < 12; k++) { const a = k / 12 * TAU; tip(hx + 2 + Math.cos(a) * 9, hy + 2 + Math.sin(a) * 9, col, 0.9); }
       }
     }
@@ -2445,50 +2503,13 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       const sx = Math.round(sel.x * CELL_PX), sy = Math.round(sel.y * CELL_PX);
       const l = sx - w / 2 - 4, r = sx + w / 2 + 4, t = sy - h / 2 - 5, b = sy + h / 2 + 6;
       const on = Math.floor(now / 380) % 2 === 0;
-      g.fillStyle = on ? '#f4ffce' : '#c6f45f';
+      c.fillStyle = on ? '#f4ffce' : '#c6f45f';
       const arm = 4;
-      const cr = (x, y, dx, dy) => { g.fillRect(dx < 0 ? x : x - arm + 1, y, arm, 1); g.fillRect(x, dy < 0 ? y : y - arm + 1, 1, arm); };
+      const cr = (x, y, dx, dy) => { c.fillRect(dx < 0 ? x : x - arm + 1, y, arm, 1); c.fillRect(x, dy < 0 ? y : y - arm + 1, 1, arm); };
       cr(Math.round(l), Math.round(t), 1, 1); cr(Math.round(r), Math.round(t), -1, 1); cr(Math.round(l), Math.round(b), 1, -1); cr(Math.round(r), Math.round(b), -1, -1);
     }
-  }
-  function ensureBgPattern() {
-    if (bgPattern) return bgPattern;
-    const t = document.createElement('canvas'); t.width = 16; t.height = 16;
-    const g = t.getContext('2d');
-    g.fillStyle = '#060c0b'; g.fillRect(0, 0, 16, 16);
-    g.fillStyle = '#081210'; g.fillRect(0, 0, 8, 8); g.fillRect(8, 8, 8, 8);
-    g.fillStyle = '#0c1816'; g.fillRect(3, 3, 2, 2); g.fillRect(11, 11, 2, 2); g.fillRect(11, 3, 2, 2); g.fillRect(3, 11, 2, 2);
-    bgPattern = ctx.createPattern(t, 'repeat');
-    return bgPattern;
-  }
-  function drawMap() {
-    const cw = cam.vw, ch = cam.vh;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const bw = Math.max(1, Math.round(cw * dpr)), bh = Math.max(1, Math.round(ch * dpr));
-    if (canvas.width !== bw || canvas.height !== bh) { canvas.width = bw; canvas.height = bh; }
-    const c = ctx;
-    c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    c.imageSmoothingEnabled = false;
-    c.fillStyle = ensureBgPattern() || '#060c0b';
-    c.fillRect(0, 0, cw, ch);
-    const s = cam.scale, dx = cam.x, dy = cam.y, dw = CANVAS_W * s, dh = CANVAS_H * s;
-    // Schatten unter der Karte
-    c.fillStyle = 'rgba(0,0,0,0.45)';
-    c.fillRect(dx + 6, dy + 6, dw, dh);
-    // Nur der sichtbare Ausschnitt der Welt wird vergrößert gezeichnet.
-    const x0 = Math.max(0, Math.floor(-dx / s)), y0 = Math.max(0, Math.floor(-dy / s));
-    const x1 = Math.min(CANVAS_W, Math.ceil((cw - dx) / s)), y1 = Math.min(CANVAS_H, Math.ceil((ch - dy) / s));
-    if (x1 > x0 && y1 > y0) {
-      c.drawImage(worldBuf, x0, y0, x1 - x0, y1 - y0, dx + x0 * s, dy + y0 * s, (x1 - x0) * s, (y1 - y0) * s);
-    }
-    // Rahmen
-    c.strokeStyle = '#314743'; c.lineWidth = 2;
-    c.strokeRect(dx - 1, dy - 1, dw + 2, dh + 2);
-  }
-  function drawWorld(now) {
-    if (!sim) return;
-    drawWorldTo(bctx, now);
-    drawMap();
+    c.restore();
+    // Rahmen um sichtbaren Weltbereich nicht nötig (unendlich)
   }
 
   // ---------- Sofortige Aktualisierung ----------
