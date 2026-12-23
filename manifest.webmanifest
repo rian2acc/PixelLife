@@ -1,0 +1,16 @@
+{
+  "name": "PIXEL LIFE — Ökosystem-Simulation",
+  "short_name": "PIXEL LIFE",
+  "description": "Pixelige Ökosystem-Simulation mit Pflanzenfressern, Raubtieren, Genen und Jahreszeiten.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070c0b",
+  "theme_color": "#070c0b",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}
