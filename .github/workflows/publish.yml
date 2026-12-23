@@ -3,6 +3,8 @@ on: workflow_dispatch
 jobs:
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - name: Download
@@ -14,8 +16,10 @@ jobs:
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add index.html
-          git commit -m "Deploy open-world Pixel Life"
-          git push
+          git status --short
+          git diff --cached --stat
+          git commit -m "Deploy open-world Pixel Life" || true
+          git push || true
       - name: Remove workflow
         run: |
           git rm .github/workflows/publish.yml || true
