@@ -119,6 +119,17 @@ h1,h2,h3,p{margin:0}
 .hud-chip .dot{width:7px;height:7px;display:inline-block;background:var(--amber);box-shadow:0 0 0 1px rgba(0,0,0,.4);flex:0 0 auto}
 .hud-chip.night .dot{background:#8fa2ff}
 .hud-chip.season-spring .dot{background:#9eee63}.hud-chip.season-summer .dot{background:#ffd35a}.hud-chip.season-autumn .dot{background:#ff9852}.hud-chip.season-winter .dot{background:#b9e6ff}
+.hud-chip.biome-meadow .dot{background:#7fcf5a}
+.hud-chip.biome-forest .dot{background:#3f8f4a}
+.hud-chip.biome-desert .dot{background:#e2c46f}
+.hud-chip.biome-swamp .dot{background:#4e7a58}
+.hud-chip.biome-tundra .dot{background:#d7ece8}
+.hud-chip.weather-clear .dot{background:#ffc857}
+.hud-chip.weather-rain .dot{background:#6fb7ff}
+.hud-chip.weather-storm .dot{background:#b79cff}
+.hud-chip.weather-drought .dot{background:#ff8a4d}
+.hud-chip.weather-snow .dot{background:#e8f6ff}
+.log-list li.weather .log-dot{background:#6fb7ff} .log-list li.weather .log-msg{color:#cfe6ff}
 #hudRun{color:var(--teal)}
 #hudRunChip.paused #hudRun{color:var(--amber)}
 .map-zoom{display:flex;align-items:center;gap:4px;padding:3px;flex:0 0 auto;pointer-events:auto;background:rgba(6,11,10,.86);border:2px solid rgba(49,71,67,.9);box-shadow:2px 2px 0 rgba(0,0,0,.45);backdrop-filter:blur(3px)}
@@ -194,6 +205,14 @@ h1,h2,h3,p{margin:0}
 
 /* ---------- stats detail ---------- */
 .stat-detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.overlay-bar{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;padding:8px;border:2px solid var(--line);background:rgba(6,11,10,.55)}
+.overlay-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.overlay-title{font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.overlay-head .sub{font-family:var(--mono);font-size:10px;color:var(--teal)}
+.overlay-gene-row{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.overlay-gene-row select{flex:1 1 auto;background:#0a1211;border:2px solid var(--line2);color:var(--ink);font-family:var(--mono);font-size:10px;padding:4px 6px}
+.hud-chip.overlay-chip .dot{background:var(--lime)}
+.hud-chip.overlay-chip{color:var(--lime)}
 .stat-row{background:#0a1211;border:2px solid var(--line);padding:6px 8px;display:flex;flex-direction:column;gap:3px;min-width:0}
 .stat-row span{font-family:var(--mono);font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:5px;white-space:nowrap}
 .stat-row span i{width:6px;height:6px;display:inline-block;flex:0 0 auto}
@@ -233,6 +252,18 @@ h1,h2,h3,p{margin:0}
 .bar>i{display:block;height:100%;width:50%;background:var(--lime);transition:width .12s linear}
 .bar.low>i{background:var(--carn)} .bar.mid>i{background:var(--amber)}
 .ins-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ins-family{display:flex;flex-direction:column;gap:6px;margin-top:9px;padding-top:9px;border-top:2px dashed var(--line)}
+.ins-family .ins-row b{font-size:11px;text-align:right;line-height:1.35}
+.fam-row{display:flex;gap:8px;align-items:flex-start}
+.fam-row>span{flex:0 0 58px;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:6px}
+.fam-chips{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.fam-chip{appearance:none;border:2px solid var(--line2);background:#0a1211;color:var(--ink);font-family:var(--mono);font-size:10px;font-weight:700;padding:3px 6px;min-height:26px;cursor:pointer}
+.fam-chip.herb{border-color:rgba(111,226,106,.5);color:var(--herb)}
+.fam-chip.carn{border-color:rgba(255,92,70,.5);color:var(--carn)}
+.fam-chip:hover{background:#1a2a26;color:var(--ink)}
+.fam-none{font-family:var(--mono);font-size:10px;color:var(--dim);padding:5px 0}
+.fam-mut{border:2px solid rgba(255,200,87,.35);color:var(--amber);font-family:var(--mono);font-size:9.5px;font-weight:700;padding:4px 6px}
+.fam-more{font-family:var(--mono);font-size:9.5px;color:var(--dim);padding:5px 0}
 .meta-cell{background:#0a1211;border:2px solid var(--line);padding:6px 6px 5px;text-align:center;min-width:0}
 .meta-cell span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--dim);text-transform:uppercase;white-space:nowrap}
 .meta-cell b{display:block;font-family:var(--mono);font-size:13px;color:var(--ink);font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -401,6 +432,8 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   .follow-chip{top:44px}
   .drawer{left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;height:auto;max-height:68%;border-left:0;border-top:2px solid var(--line2);box-shadow:0 -5px 0 rgba(0,0,0,.4),0 -14px 28px rgba(0,0,0,.5);animation-name:drawerUp}
 }
+.set-note.save-ok{color:var(--teal)} .set-note.save-err{color:var(--danger)}
+#shareStatus{word-break:break-all}
 @keyframes drawerUp{from{transform:translateY(22px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important;animation:none !important}}
 </style>
@@ -446,6 +479,10 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
           <svg class="ico px" viewBox="0 0 12 12" aria-hidden="true"><path fill="#ff6b5c" d="M2 5h7v4H2zM8 6h2v2H8zM3 3h2v2H3z"/><path fill="#ffe08a" d="M7 6h2v1H7z"/><path fill="#1a0d0b" d="M8 6h1v2H8z"/><path fill="#fff5e8" d="M9 8h1v2H9z"/><path fill="#7d2a22" d="M3 9h2v1H3zM7 9h2v1H7z"/></svg>Raubtier</button>
         <button class="tool-btn" type="button" data-tool="rock" aria-pressed="false">
           <svg class="ico px" viewBox="0 0 12 12" aria-hidden="true"><path fill="#7b939e" d="M3 2h6v8H3zM2 4h8v4H2z"/><path fill="#b9ced6" d="M4 3h3v2H4z"/><path fill="#42545c" d="M3 8h6v2H3z"/></svg>Fels</button>
+        <button class="tool-btn" type="button" data-tool="water" aria-pressed="false">
+          <svg class="ico px" viewBox="0 0 12 12" aria-hidden="true"><path fill="#4c9aa4" d="M3 3h6v6H3zM4 2h4v1H4z"/><path fill="#9ee6ee" d="M5 4h3v1H5zM4 6h2v1H4z"/><path fill="#1b4c5c" d="M3 9h6v1H3z"/></svg>Wasser</button>
+        <button class="tool-btn" type="button" data-tool="meadow" aria-pressed="false">
+          <svg class="ico px" viewBox="0 0 12 12" aria-hidden="true"><path fill="#5a9b45" d="M2 9h8v1H2z"/><path fill="#9be05a" d="M3 5h1v4H3zM6 3h1v6H6zM8 5h1v4H8z"/><path fill="#c6f45f" d="M5 2h2v2H5z"/></svg>Wiese</button>
         <button class="tool-btn" type="button" data-tool="meteor" aria-pressed="false">
           <svg class="ico px" viewBox="0 0 12 12" aria-hidden="true"><path fill="#ffc857" d="M7 1h2v2h2v2H9v2H7V5H5V3h2V1z"/><path fill="#ff6b5c" d="M2 2h3v2H2zM1 5h2v2H1zM4 7h2v2H4zM1 9h2v2H1zM9 8h2v2H9z"/></svg>Meteor</button>
       </div>
@@ -459,6 +496,9 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
             <div class="map-hud-left">
               <div class="hud-chip season-spring" id="hudTimeChip"><i class="dot"></i><span id="hudTime">Tag 1 · Frühling · 07:12</span></div>
               <div class="hud-chip" id="hudRunChip"><span id="hudRun">1× · LÄUFT</span></div>
+              <div class="hud-chip biome-meadow" id="hudBiomeChip"><i class="dot"></i><span id="hudBiome">Wiese</span></div>
+              <div class="hud-chip weather-clear" id="hudWeatherChip"><i class="dot"></i><span id="hudWeather">Klar</span></div>
+              <div class="hud-chip overlay-chip" id="overlayLegendChip" hidden><i class="dot"></i><span id="overlayLegend">Overlay</span></div>
             </div>
             <div class="map-zoom" role="group" aria-label="Kartenzoom">
               <button class="zoom-btn" id="zoomOut" type="button" title="Verkleinern (−)" aria-label="Verkleinern">−</button>
@@ -511,6 +551,12 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
                   <div class="meta-cell"><span>Nachkommen</span><b id="insKids">0</b></div>
                   <div class="meta-cell" id="insExtraCell"><span>Beute</span><b id="insKills">0</b></div>
                 </div>
+                <div class="ins-family" id="insFamily" aria-label="Abstammung">
+                  <div class="ins-row"><span>ABSTAMMUNG</span><b id="insLine">–</b></div>
+                  <div class="fam-row"><span>Eltern</span><div class="fam-chips" id="insParents"></div></div>
+                  <div class="fam-row"><span>Kinder</span><div class="fam-chips" id="insChildren"></div></div>
+                  <div class="fam-row" id="insMutsRow" hidden><span>Mutation</span><div class="fam-chips" id="insMutations"></div></div>
+                </div>
                 <div class="genes" id="geneRows" aria-label="Gene">
                   <div class="gene" style="--gc:#ffd166"><span class="gname"><i style="background:#ffd166"></i>Tempo</span><span class="gbar"><i id="gbar-speed"></i></span><span class="gval" id="gval-speed">1.00×</span></div>
                   <div class="gene" style="--gc:#57e2c2"><span class="gname"><i style="background:#57e2c2"></i>Sichtweite</span><span class="gbar"><i id="gbar-vision"></i></span><span class="gval" id="gval-vision">8.0</span></div>
@@ -529,6 +575,25 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       <aside class="drawer drawer-stats" id="drawerStats" hidden aria-label="Statistik">
         <div class="drawer-head"><h2>Statistik</h2><button class="drawer-close" type="button" data-drawer-close title="Schließen (Esc)" aria-label="Statistik schließen">✕</button></div>
         <div class="drawer-scroll">
+          <div class="overlay-bar" aria-label="Karten-Overlay">
+            <div class="overlay-head"><span class="overlay-title">Karten-Overlay</span><span class="sub" id="overlayInfo">Aus</span></div>
+            <div class="mini-seg" id="overlaySeg" role="group" aria-label="Overlay wählen">
+              <button type="button" data-overlay="none" aria-pressed="true">Aus</button>
+              <button type="button" data-overlay="population" aria-pressed="false">Bevölkerung</button>
+              <button type="button" data-overlay="plants" aria-pressed="false">Pflanzen</button>
+              <button type="button" data-overlay="genes" aria-pressed="false">Merkmale</button>
+            </div>
+            <div class="overlay-gene-row" id="overlayGeneRow" hidden>
+              <label for="overlayGene">Merkmal</label>
+              <select id="overlayGene" aria-label="Merkmal für Hotspot-Overlay">
+                <option value="speed">Tempo</option>
+                <option value="vision">Sichtweite</option>
+                <option value="size">Größe</option>
+                <option value="metabolism">Stoffwechsel</option>
+                <option value="fertility">Fruchtbarkeit</option>
+              </select>
+            </div>
+          </div>
           <div class="stat-detail" aria-label="Kennzahlen im Detail">
             <div class="stat-row herb"><span><i></i>Pflanzenfresser</span><b id="statHerbSub">Ø Generation 0.0</b></div>
             <div class="stat-row carn"><span><i></i>Raubtiere</span><b id="statCarnSub">Ø Generation 0.0</b></div>
@@ -579,6 +644,32 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
             <p class="set-note">Gleicher Seed + gleiche Eingaben = gleicher Lauf. <b>Enter</b> im Seed-Feld startet neu.</p>
           </section>
           <section class="set-block">
+            <h3>Spielstand</h3>
+            <div class="seed-row">
+              <button class="btn primary" id="btnSaveWorld" type="button" title="Aktuellen Weltzustand sofort im Browser speichern">Speichern</button>
+              <button class="btn" id="btnLoadWorld" type="button" title="Gespeicherten Weltzustand dieses Seeds laden">Laden</button>
+            </div>
+            <p class="set-note" id="saveStatus">Weltänderungen werden automatisch im Browser gespeichert.</p>
+          </section>
+          <section class="set-block">
+            <h3>Teilen</h3>
+            <div class="seed-row">
+              <button class="btn" id="btnCopySeedLink" type="button" title="Link mit diesem Seed kopieren">Seed-Link</button>
+              <button class="btn" id="btnCopyWorldLink" type="button" title="Link mit kompaktem Weltzustand kopieren">Welt-Link</button>
+            </div>
+            <p class="set-note" id="shareStatus">Seed-Links öffnen dieselbe Startwelt. Welt-Links enthalten zusätzlich Änderungen, Wetter, Kreaturen und Kamera.</p>
+          </section>
+          <section class="set-block">
+            <h3>Pinsel</h3>
+            <div class="sliders">
+              <div class="slider-row">
+                <div class="slider-top"><label for="brushSlider"><i></i>Pinselgröße</label><output id="brushOut" for="brushSlider">2</output></div>
+                <input id="brushSlider" type="range" min="1" max="5" step="1" value="2" aria-label="Pinselgröße in Feldern">
+              </div>
+            </div>
+            <p class="set-note">Gilt für Futter, Fels, Wasser und Wiese. Kreaturen bleiben einzeln.</p>
+          </section>
+          <section class="set-block">
             <h3>Simulation</h3>
             <div class="sliders">
               <div class="slider-row mut">
@@ -594,7 +685,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
           </section>
           <section class="set-block">
             <h3>Über die Welt</h3>
-            <p class="set-meta" id="worldMeta">120 × 72 Felder · 1 Schritt = 1/60 s · feste Schritte mit 60 Hz</p>
+            <p class="set-meta" id="worldMeta">Unendliche Welt · 16×16 Felder pro Chunk · 1 Schritt = 1/60 s</p>
             <p class="set-note">Offline-fähig · keine Bibliotheken. <b>Mausrad</b> oder zwei Finger zoomen, Ziehen mit der Maus oder einem Finger verschiebt die Karte (Werkzeug <b>Auswahl</b>), <b>0</b> passt sie ein. Eine gewählte Kreatur wird automatisch verfolgt.</p>
           </section>
         </div>
@@ -627,7 +718,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   </div>
 </div>
 
-<script>
+<script id="gameScript">
 /* =====================================================================
    PIXEL LIFE — Simulationskern (deterministisch, ohne DOM)
    ===================================================================== */
@@ -638,6 +729,8 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   const WORLD_W = 120, WORLD_H = 72, CELLS = WORLD_W * WORLD_H;   // Referenzgröße für Zoom/Kamera (1 = ganze Referenzwelt)
   const CELL_PX = 4, CANVAS_W = WORLD_W * CELL_PX, CANVAS_H = WORLD_H * CELL_PX;
   const CHUNK = 16;   // Zellgröße eines generierten Chunks (Minecraft-Stil)
+  const CHUNK_BUDGET = 160;      // maximal gleichzeitig geladene Chunks im Speicher
+  const CHUNK_MARGIN = 3;        // zusätzliche Chunk-Reihen um den sichtbaren Bereich
   const TICK_RATE = 60;
   const DAY_TICKS = 5400;            // 90 s bei 1×
   const DAYS_PER_SEASON = 2;
@@ -649,6 +742,16 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   const HISTORY_MAX = 360;
   const CHART_WINDOW = 120;          // letzte 10 Minuten bei 1×
   const MEADOW = 0, WATER = 1, ROCK = 2;
+  const BIOME_MEADOW = 0, BIOME_FOREST = 1, BIOME_DESERT = 2, BIOME_SWAMP = 3, BIOME_TUNDRA = 4;
+  const BIOME_NAMES = ['Wiese', 'Wald', 'Wüste', 'Sumpf', 'Tundra'];
+  const BIOME_GROWTH = [1.0, 1.28, 0.34, 1.14, 0.46];
+  const BIOME_PLANT_START = [1.0, 1.08, 0.36, 1.02, 0.52];
+  const BIOME_CAPACITY = [1.0, 1.25, 0.45, 1.1, 0.55];
+  const WEATHER_CLEAR = 0, WEATHER_RAIN = 1, WEATHER_STORM = 2, WEATHER_DROUGHT = 3, WEATHER_SNOW = 4;
+  const WEATHER_NAMES = ['Klar', 'Regen', 'Sturm', 'Dürre', 'Schnee'];
+  const WEATHER_TEXT = ['Klarer Himmel', 'Regen zieht auf', 'Sturm zieht auf', 'Dürre hält an', 'Schneefall setzt ein'];
+  const WEATHER_GROWTH = [1.0, 1.38, 1.55, 0.38, 0.55];
+  const WEATHER_VISION = [1.0, 0.86, 0.72, 1.0, 0.80];
   const GRID_CELL = 10;
   const GRID_W = Math.ceil(WORLD_W / GRID_CELL), GRID_H = Math.ceil(WORLD_H / GRID_CELL);
   const TAU = Math.PI * 2;
@@ -703,12 +806,15 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   }
   function mulberry32(seed) {
     let a = seed >>> 0;
-    return function () {
+    const rng = function () {
       a = (a + 0x6D2B79F5) | 0;
       let t = Math.imul(a ^ (a >>> 15), 1 | a);
       t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
+    rng.getState = function () { return a >>> 0; };
+    rng.setState = function (s) { a = s >>> 0; };
+    return rng;
   }
   function gauss(rng) { return (rng() + rng() + rng() - 1.5) * 2; }
   function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
@@ -735,6 +841,13 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     const minute = Math.floor((hFloat - hour) * 60 + 1e-6);
     const season = Math.floor(tick / SEASON_TICKS) % 4;
     return { phase, daylight, darkness: 1 - daylight, day, hour, minute, season };
+  }
+  function rollWeather(sim, season) {
+    const r = sim.rng();
+    if (season === 3) return r < 0.62 ? WEATHER_SNOW : (r < 0.86 ? WEATHER_CLEAR : WEATHER_STORM);
+    if (season === 1) return r < 0.42 ? WEATHER_CLEAR : (r < 0.60 ? WEATHER_RAIN : (r < 0.72 ? WEATHER_STORM : WEATHER_DROUGHT));
+    if (season === 0) return r < 0.40 ? WEATHER_CLEAR : (r < 0.80 ? WEATHER_RAIN : (r < 0.95 ? WEATHER_STORM : WEATHER_DROUGHT));
+    return r < 0.35 ? WEATHER_CLEAR : (r < 0.70 ? WEATHER_RAIN : (r < 0.90 ? WEATHER_STORM : WEATHER_DROUGHT));
   }
   function pad2(n) { return n < 10 ? '0' + n : '' + n; }
   function clockString(ti) { return pad2(ti.hour) + ':' + pad2(ti.minute); }
@@ -765,33 +878,101 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   function terrainNoise(x, y, seedNum) {
     return 0.62 * valueNoise(x, y, 24, seedNum) + 0.28 * valueNoise(x, y, 10, seedNum + 101) + 0.10 * valueNoise(x, y, 5, seedNum + 211);
   }
+  function climateAt(x, y, seedNum) {
+    return {
+      temp: valueNoise(x, y, 108, seedNum + 503) + (valueNoise(x, y, 37, seedNum + 613) - 0.5) * 0.18,
+      moist: valueNoise(x, y, 86, seedNum + 907) + (valueNoise(x, y, 29, seedNum + 1013) - 0.5) * 0.16
+    };
+  }
+  function biomeFromClimate(temp, moist, terrain) {
+    if (terrain === ROCK) return temp < 0.38 ? BIOME_TUNDRA : (temp > 0.66 && moist < 0.42 ? BIOME_DESERT : BIOME_MEADOW);
+    if (temp < 0.32) return BIOME_TUNDRA;
+    if (temp > 0.66 && moist < 0.42) return BIOME_DESERT;
+    if (moist > 0.62 && temp > 0.40) return BIOME_SWAMP;
+    if (moist > 0.52) return BIOME_FOREST;
+    return BIOME_MEADOW;
+  }
+  function biomeAtRaw(x, y, seedNum, terrain) {
+    const cl = climateAt(x, y, seedNum);
+    return biomeFromClimate(cl.temp, cl.moist, terrain);
+  }
+  function biomeAt(sim, wx, wy) {
+    const { ch, i } = chunkAndIndex(sim, Math.floor(wx), Math.floor(wy));
+    return ch.biome[i];
+  }
   // Chunk-Verwaltung: jeder Chunk ist CHUNK x CHUNK Zellen, deterministisch aus Seed + Chunk-Koordinaten.
   function chunkKey(cx, cy) { return cx + ',' + cy; }
   function generateChunk(cx, cy, seedNum) {
     const terrain = new Uint8Array(CHUNK * CHUNK);
+    const biome = new Uint8Array(CHUNK * CHUNK);
     const plant = new Float32Array(CHUNK * CHUNK);
     const grass = [];
-    const rng = mulberry32((seedNum ^ Math.imul(cx | 0, 0x9E3779B9) ^ Math.imul(cy | 0, 0x7F4A7C13)) >>> 0);
+    const rngRng = mulberry32((seedNum ^ Math.imul(cx | 0, 0x9E3779B9) ^ Math.imul(cy | 0, 0x7F4A7C13)) >>> 0);
+    const rng = rngRng;
     for (let ly = 0; ly < CHUNK; ly++) {
       for (let lx = 0; lx < CHUNK; lx++) {
         const wx = cx * CHUNK + lx, wy = cy * CHUNK + ly;
         const n = terrainNoise(wx, wy, seedNum);
         const i = ly * CHUNK + lx;
-        if (n < 0.36) terrain[i] = WATER;
-        else if (n > 0.71) terrain[i] = ROCK;
-        else { terrain[i] = MEADOW; grass.push(i); plant[i] = PLANT_MAX * (0.30 + 0.55 * rng()); }
+        let t;
+        if (n < 0.36) t = WATER;
+        else if (n > 0.71) t = ROCK;
+        else t = MEADOW;
+        terrain[i] = t;
+        const b = biomeAtRaw(wx, wy, seedNum, t);
+        biome[i] = b;
+        if (t === MEADOW) {
+          grass.push(i);
+          plant[i] = Math.min(PLANT_MAX, PLANT_MAX * (0.30 + 0.55 * rng()) * BIOME_PLANT_START[b]);
+        }
       }
     }
     const waterCells = [];
     for (let i = 0; i < CHUNK * CHUNK; i++) if (terrain[i] === WATER) waterCells.push({ lx: i % CHUNK, ly: (i / CHUNK) | 0 });
-    const ch = { cx, cy, terrain, plant, grass: Int32Array.from(grass), waterCells, rev: 0 };
+    const ch = { cx, cy, terrain, biome, plant, grass: Int32Array.from(grass), waterCells, rev: 0 };
     return ch;
   }
   function ensureChunk(sim, cx, cy) {
     const k = chunkKey(cx, cy);
     let ch = sim.chunks.get(k);
-    if (!ch) { ch = generateChunk(cx, cy, sim.seedNum); sim.chunks.set(k, ch); }
+    if (!ch) {
+      const stored = sim.storedChunks && sim.storedChunks.get(k);
+      if (stored) { ch = decodeChunk(stored, sim.seedNum); sim.storedChunks.delete(k); }
+      else ch = generateChunk(cx, cy, sim.seedNum);
+      sim.chunks.set(k, ch);
+    }
     return ch;
+  }
+  function streamChunks(sim, x0, x1, y0, y1) {
+    const cx0 = Math.floor(x0 / CHUNK), cx1 = Math.floor(x1 / CHUNK);
+    const cy0 = Math.floor(y0 / CHUNK), cy1 = Math.floor(y1 / CHUNK);
+    const pCx0 = cx0, pCx1 = cx1, pCy0 = cy0, pCy1 = cy1; // sichtbarer Bereich wird nie entladen
+    const kCx0 = cx0 - CHUNK_MARGIN, kCx1 = cx1 + CHUNK_MARGIN;
+    const kCy0 = cy0 - CHUNK_MARGIN, kCy1 = cy1 + CHUNK_MARGIN;
+    for (let cy = kCy0; cy <= kCy1; cy++) for (let cx = kCx0; cx <= kCx1; cx++) ensureChunk(sim, cx, cy);
+    const unload = (ch) => {
+      const key = chunkKey(ch.cx, ch.cy);
+      if (!sim.storedChunks) sim.storedChunks = new Map();
+      sim.storedChunks.set(key, encodeChunk(ch));
+      sim.chunks.delete(key);
+    };
+    const centerCx = Math.floor(((x0 + x1) * 0.5) / CHUNK), centerCy = Math.floor(((y0 + y1) * 0.5) / CHUNK);
+    const far = [];
+    for (const ch of Array.from(sim.chunks.values())) {
+      if (ch.cx >= pCx0 && ch.cx <= pCx1 && ch.cy >= pCy0 && ch.cy <= pCy1) continue;
+      if (ch.cx < kCx0 || ch.cx > kCx1 || ch.cy < kCy0 || ch.cy > kCy1) {
+        unload(ch); continue;
+      }
+      far.push(ch);
+    }
+    if (sim.chunks.size > CHUNK_BUDGET) {
+      far.sort((a, b) => (Math.abs(b.cx - centerCx) + Math.abs(b.cy - centerCy)) - (Math.abs(a.cx - centerCx) + Math.abs(a.cy - centerCy)));
+      for (const ch of far) {
+        if (sim.chunks.size <= CHUNK_BUDGET) break;
+        if (ch.cx >= pCx0 && ch.cx <= pCx1 && ch.cy >= pCy0 && ch.cy <= pCy1) continue;
+        unload(ch);
+      }
+    }
   }
   function chunkAndIndex(sim, wx, wy) {
     const cx = Math.floor(wx / CHUNK), cy = Math.floor(wy / CHUNK);
@@ -817,6 +998,175 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     if (ch.terrain[i] !== v) { ch.terrain[i] = v; ch.rev++; }
   }
 
+  // ---------- Spieleränderungen für kompakte Welt-Links ----------
+  function rebuildChunkDerived(ch) {
+    const grass = [], waterCells = [];
+    for (let i = 0; i < CHUNK * CHUNK; i++) {
+      if (ch.terrain[i] === MEADOW) grass.push(i);
+      else if (ch.terrain[i] === WATER) waterCells.push({ lx: i % CHUNK, ly: (i / CHUNK) | 0 });
+    }
+    ch.grass = Int32Array.from(grass); ch.waterCells = waterCells;
+  }
+  function recordEdit(sim, wx, wy, kind, value) {
+    if (!sim.edits) sim.edits = new Map();
+    sim.editsRev = (sim.editsRev || 0) + 1;
+    const x = Math.floor(wx), y = Math.floor(wy);
+    const key = chunkKey(Math.floor(x / CHUNK), Math.floor(y / CHUNK));
+    const lx = ((x % CHUNK) + CHUNK) % CHUNK, ly = ((y % CHUNK) + CHUNK) % CHUNK;
+    let rec = sim.edits.get(key);
+    if (!rec) { rec = { t: {}, p: {} }; sim.edits.set(key, rec); }
+    if (kind === 't') rec.t[ly * CHUNK + lx] = value;
+    else rec.p[ly * CHUNK + lx] = value;
+  }
+  function editsToArray(edits) {
+    const out = [];
+    if (!edits) return out;
+    for (const [key, rec] of edits) {
+      const ta = [], pa = [];
+      for (const k in rec.t) ta.push(Number(k), rec.t[k]);
+      for (const k in rec.p) pa.push(Number(k), Math.max(0, Math.min(400, Math.round(rec.p[k] * 100))));
+      if (ta.length || pa.length) out.push([key, ta, pa]);
+    }
+    return out;
+  }
+  function editsFromArray(arr) {
+    const edits = new Map();
+    for (const row of (arr || [])) {
+      if (!row || !row[0]) continue;
+      const rec = { t: {}, p: {} }, ta = row[1] || [], pa = row[2] || [];
+      for (let i = 0; i + 1 < ta.length; i += 2) rec.t[ta[i]] = ta[i + 1];
+      for (let i = 0; i + 1 < pa.length; i += 2) rec.p[pa[i]] = pa[i + 1] / 100;
+      edits.set(String(row[0]), rec);
+    }
+    return edits;
+  }
+  function applyEditsArray(sim, arr) {
+    for (const row of (arr || [])) {
+      if (!row || !row[0]) continue;
+      const parts = String(row[0]).split(','), cx = Number(parts[0]), cy = Number(parts[1]);
+      if (!isFinite(cx) || !isFinite(cy)) continue;
+      const ch = ensureChunk(sim, cx, cy), ta = row[1] || [], pa = row[2] || [];
+      for (let i = 0; i + 1 < ta.length; i += 2) if (ta[i] >= 0 && ta[i] < CHUNK * CHUNK) ch.terrain[ta[i]] = ta[i + 1];
+      for (let i = 0; i + 1 < pa.length; i += 2) if (pa[i] >= 0 && pa[i] < CHUNK * CHUNK) ch.plant[pa[i]] = clamp(pa[i + 1] / 100, 0, PLANT_MAX);
+      rebuildChunkDerived(ch);
+      ch.rev++;
+    }
+  }
+
+  // ---------- Serialisierung: kompletter Weltzustand kompakt als JSON ----------
+  function bytesToB64(u8) {
+    let s = '';
+    const step = 0x8000;
+    for (let i = 0; i < u8.length; i += step) s += String.fromCharCode.apply(null, u8.subarray(i, Math.min(u8.length, i + step)));
+    return btoa(s);
+  }
+  function b64ToBytes(b64) {
+    const s = atob(b64), out = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+    return out;
+  }
+  function encodeChunk(ch) {
+    const plantBytes = new Uint8Array(CHUNK * CHUNK * 4);
+    const dv = new DataView(plantBytes.buffer);
+    for (let i = 0; i < CHUNK * CHUNK; i++) dv.setFloat32(i * 4, ch.plant[i], true);
+    return { cx: ch.cx, cy: ch.cy, terrain: bytesToB64(ch.terrain), biome: ch.biome ? bytesToB64(ch.biome) : '', plant: bytesToB64(plantBytes), rev: ch.rev || 0 };
+  }
+  function decodeChunk(d, seedNum) {
+    const terrain = b64ToBytes(d.terrain);
+    const plantBytes = b64ToBytes(d.plant);
+    const dv = new DataView(plantBytes.buffer, plantBytes.byteOffset, plantBytes.byteLength);
+    const plant = new Float32Array(CHUNK * CHUNK);
+    const legacyPlant = plantBytes.length === CHUNK * CHUNK * 2;
+    let biome;
+    if (d.biome) biome = b64ToBytes(d.biome);
+    else {
+      biome = new Uint8Array(CHUNK * CHUNK);
+      for (let i = 0; i < CHUNK * CHUNK; i++) {
+        const lx = i % CHUNK, ly = (i / CHUNK) | 0;
+        biome[i] = biomeAtRaw(d.cx * CHUNK + lx, d.cy * CHUNK + ly, seedNum || 0, terrain[i]);
+      }
+    }
+    const grass = [], waterCells = [];
+    for (let i = 0; i < CHUNK * CHUNK; i++) {
+      plant[i] = legacyPlant ? dv.getUint16(i * 2, true) / 65535 * PLANT_MAX : dv.getFloat32(i * 4, true);
+      const ly = (i / CHUNK) | 0, lx = i % CHUNK;
+      if (terrain[i] === MEADOW) grass.push(i);
+      else if (terrain[i] === WATER) waterCells.push({ lx, ly });
+    }
+    return { cx: d.cx, cy: d.cy, terrain: terrain.slice(0, CHUNK * CHUNK), biome, plant, grass: Int32Array.from(grass), waterCells, rev: d.rev || 0 };
+  }
+  function serializeSim(sim) {
+    const chunks = [];
+    for (const ch of sim.chunks.values()) chunks.push(encodeChunk(ch));
+    const creatures = [];
+    for (const c of sim.creatures) {
+      if (!c.alive) continue;
+      creatures.push({
+        id: c.id, type: c.type, x: c.x, y: c.y, g: c.g, gen: c.gen, age: c.age, lifespan: c.lifespan,
+        energy: c.energy, cooldown: c.cooldown, attackCd: c.attackCd, thinkTimer: c.thinkTimer, moveAcc: c.moveAcc,
+        mode: c.mode, targetId: c.targetId, tx: c.tx, ty: c.ty, hx: c.hx, hy: c.hy, wanderTicks: c.wanderTicks,
+        fx: c.fx, fy: c.fy, facing: c.facing, alertTicks: c.alertTicks, blocked: c.blocked, ignoreId: c.ignoreId,
+        ignoreTicks: c.ignoreTicks, offspring: c.offspring, kills: c.kills, path: c._path || null
+      });
+    }
+    return {
+      v: 1, seedStr: sim.seedStr, seedNum: sim.seedNum, tick: sim.tick, rngState: sim.rng.getState(),
+      params: { mutRate: sim.params.mutRate, growthMul: sim.params.growthMul },
+      nextId: sim.nextId, maxGen: sim.maxGen, nextGenMilestone: sim.nextGenMilestone,
+      records: sim.records, stats: sim.stats, pop: sim.pop,
+      history: sim.history, events: sim.events, eventRev: sim.eventRev, sampleRev: sim.sampleRev,
+      weather: sim.weather, weatherUntil: sim.weatherUntil, weatherIntensity: sim.weatherIntensity,
+      terrainRev: sim.terrainRev, chunks, creatures,
+      genealogy: genealogyToArray(sim.genealogy),
+      edits: editsToArray(sim.edits),
+      storedChunks: sim.storedChunks ? Array.from(sim.storedChunks.values()) : []
+    };
+  }
+  function restoreCreature(sim, d) {
+    const c = {
+      id: d.id, type: d.type, alive: true, x: d.x, y: d.y, g: d.g, gen: d.gen, age: d.age, lifespan: d.lifespan,
+      energy: d.energy, cooldown: d.cooldown, attackCd: d.attackCd, thinkTimer: d.thinkTimer, moveAcc: d.moveAcc,
+      mode: d.mode, targetId: d.targetId, tx: d.tx, ty: d.ty, hx: d.hx, hy: d.hy, wanderTicks: d.wanderTicks,
+      fx: d.fx, fy: d.fy, facing: d.facing, alertTicks: d.alertTicks, blocked: d.blocked, ignoreId: d.ignoreId,
+      ignoreTicks: d.ignoreTicks, offspring: d.offspring, kills: d.kills, _rgb: null, _path: d.path || null
+    };
+    deriveCreature(c);
+    sim.byId.set(c.id, c);
+    sim.creatures.push(c);
+    adjustChunkCount(sim, c, 1);
+    return c;
+  }
+  function deserializeSim(data) {
+    if (!data || data.v !== 1 || !data.seedStr) throw new Error('Ungültiger Spielstand');
+    const sim = createSim(data.seedStr, data.params || {});
+    sim.chunks = new Map(); sim.creatures = []; sim.byId = new Map(); sim.gridBuckets = new Map(); sim.chunkCounts = new Map();
+    sim.storedChunks = new Map();
+    for (const cd of (data.storedChunks || [])) { if (cd && cd.cx !== undefined) sim.storedChunks.set(chunkKey(cd.cx, cd.cy), cd); }
+    sim.tick = data.tick || 0;
+    for (const cd of (data.chunks || [])) { const ch = decodeChunk(cd, sim.seedNum); sim.chunks.set(chunkKey(ch.cx, ch.cy), ch); }
+    if (!sim.chunks.size) for (let cy = -2; cy <= 2; cy++) for (let cx = -2; cx <= 2; cx++) ensureChunk(sim, cx, cy);
+    for (const cd of (data.creatures || [])) restoreCreature(sim, cd);
+    sim.genealogy = genealogyFromArray(data.genealogy || []);
+    for (const c of sim.creatures) if (!sim.genealogy.has(c.id)) sim.genealogy.set(c.id, { id: c.id, type: c.type, gen: c.gen, p: null, b: Math.max(0, sim.tick - c.age), d: null, ch: [], m: [], dc: null });
+    sim.nextId = data.nextId || 1;
+    sim.maxGen = data.maxGen || 0; sim.nextGenMilestone = data.nextGenMilestone || 5;
+    if (data.records) sim.records = data.records;
+    if (data.stats) sim.stats = data.stats;
+    if (data.pop) sim.pop = data.pop;
+    sim.weather = data.weather !== undefined ? data.weather : WEATHER_CLEAR;
+    sim.weatherUntil = data.weatherUntil !== undefined ? data.weatherUntil : sim.tick + 1800;
+    sim.weatherIntensity = data.weatherIntensity !== undefined ? data.weatherIntensity : 0.7;
+    sim.edits = editsFromArray(data.edits || []);
+    sim.history = data.history || [];
+    sim.events = data.events || [];
+    sim.eventRev = data.eventRev || 0; sim.sampleRev = data.sampleRev || 0;
+    sim.terrainRev = data.terrainRev || 0;
+    sim.timeInfo = timeInfo(sim.tick); sim.daylight = sim.timeInfo.daylight; sim.season = sim.timeInfo.season;
+    sim.rng.setState(data.rngState !== undefined ? data.rngState : sim.rng.getState());
+    buildGrid(sim);
+    return sim;
+  }
+
   // ---------- Ereignisprotokoll ----------
   function addEvent(sim, cat, msg) {
     sim.events.push({ tick: sim.tick, stamp: eventStamp(sim.tick), cat, msg });
@@ -824,7 +1174,56 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     sim.eventRev++;
   }
 
-  // ---------- Genetik ----------
+  // ---------- Genetik & Abstammung ----------
+  const GENEALOGY_MAX = 3000;
+  function pruneGenealogy(sim) {
+    const g = sim.genealogy; if (!g) return;
+    if (g.size <= GENEALOGY_MAX) return;
+    for (const [id, node] of g) {
+      if (g.size <= GENEALOGY_MAX) break;
+      const live = sim.byId.get(id) && sim.byId.get(id).alive;
+      if (live) continue;
+      let hasChild = false;
+      for (const cid of node.ch) if (g.has(cid)) { hasChild = true; break; }
+      if (!hasChild) g.delete(id);
+    }
+  }
+  function registerGenealogy(sim, c, parents, muts) {
+    if (!sim.genealogy) sim.genealogy = new Map();
+    const node = {
+      id: c.id, type: c.type, gen: c.gen,
+      p: (parents && parents[0]) ? [parents[0], parents[1] || parents[0]] : null,
+      b: sim.tick, d: null, ch: [], m: muts ? muts.slice(0, 6) : [], dc: null
+    };
+    sim.genealogy.set(c.id, node);
+    if (node.p) for (const pid of node.p) { const pn = sim.genealogy.get(pid); if (pn) pn.ch.push(c.id); }
+    sim.genealogyRev = (sim.genealogyRev || 0) + 1;
+    pruneGenealogy(sim);
+    return node;
+  }
+  function genealogyToArray(map) {
+    const out = [];
+    if (!map) return out;
+    for (const n of map.values()) out.push([n.id, n.type === 'carn' ? 1 : 0, n.gen, n.p ? n.p[0] : 0, n.p ? n.p[1] : 0, n.b, n.d === null || n.d === undefined ? -1 : n.d, n.ch, n.m, n.dc || '']);
+    return out;
+  }
+  function genealogyFromArray(arr) {
+    const map = new Map();
+    for (const r of (arr || [])) {
+      if (!Array.isArray(r) || !r[0]) continue;
+      map.set(r[0], { id: r[0], type: r[1] ? 'carn' : 'herb', gen: r[2] || 0, p: r[3] ? [r[3], r[4] || r[3]] : null, b: r[5] || 0, d: (r[6] === -1 || r[6] === undefined) ? null : r[6], ch: Array.isArray(r[7]) ? r[7] : [], m: Array.isArray(r[8]) ? r[8] : [], dc: r[9] || null });
+    }
+    return map;
+  }
+  function getLineage(sim, id) {
+    const g = sim.genealogy; if (!g) return null;
+    const node = g.get(id); if (!node) return null;
+    const parents = (node.p || []).map((pid) => g.get(pid) || null);
+    const children = node.ch.map((cid) => g.get(cid)).filter(Boolean);
+    const grandparents = [];
+    for (const pn of parents) if (pn && pn.p) for (const gp of pn.p) { const gn = g.get(gp); if (gn) grandparents.push(gn); }
+    return { node, parents, children, grandparents };
+  }
   function makeInitialGenome(sim, type) {
     const S = SPECIES[type], g = {};
     for (const k of GENE_KEYS) g[k] = clamp(S.defaults[k] + gauss(sim.rng) * S.initSd[k], GENE_LIMITS[k][0], GENE_LIMITS[k][1]);
@@ -833,17 +1232,21 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     return g;
   }
   function makeChildGenome(sim, a, b) {
-    const S = SPECIES[a.type], ga = a.g, gb = b.g, rate = sim.params.mutRate, g = {};
+    const S = SPECIES[a.type], ga = a.g, gb = b.g, rate = sim.params.mutRate, g = {}, muts = [];
     for (const k of GENE_KEYS) {
-      let v = (ga[k] + gb[k]) * 0.5;
-      if (sim.rng() < rate) v += gauss(sim.rng) * MUT_STEP[k];
+      const base = (ga[k] + gb[k]) * 0.5;
+      let v = base;
+      if (sim.rng() < rate) v = clamp(base + gauss(sim.rng) * MUT_STEP[k], GENE_LIMITS[k][0], GENE_LIMITS[k][1]);
+      if (Math.abs(v - base) > 0.0005) muts.push([k, Math.round(base * 1000) / 1000, Math.round(v * 1000) / 1000]);
       g[k] = clamp(v, GENE_LIMITS[k][0], GENE_LIMITS[k][1]);
     }
     const ra = wrap180(ga.hue - S.baseHue), rb = wrap180(gb.hue - S.baseHue);
-    let off = (ra + rb) * 0.5;
+    const baseOff = (ra + rb) * 0.5, baseHue = normHue(S.baseHue + clampHueOffset(a.type, baseOff));
+    let off = baseOff;
     if (sim.rng() < rate) off += gauss(sim.rng) * MUT_STEP.hue;
-    g[ 'hue' ] = normHue(S.baseHue + clampHueOffset(a.type, off));
-    return g;
+    g.hue = normHue(S.baseHue + clampHueOffset(a.type, off));
+    if (Math.abs(wrap180(g.hue - baseHue)) > 0.05) muts.push(['hue', Math.round(baseHue), Math.round(g.hue)]);
+    return { genes: g, muts };
   }
   function hueColors(type, hue) {
     if (type === 'herb') return {
@@ -884,21 +1287,71 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       mode: 'wander', targetId: 0, tx: 0, ty: 0,
       hx: 0.7071, hy: 0.7071, wanderTicks: 0, fx: 0, fy: 0, facing: 1, alertTicks: 0,
       blocked: 0, ignoreId: 0, ignoreTicks: 0,
-      offspring: 0, kills: 0, _rgb: null
+      offspring: 0, kills: 0, _rgb: null, _path: null
     };
     deriveCreature(c);
     c.energy = opts.energy !== undefined ? opts.energy : c.maxE * 0.75;
     sim.byId.set(id, c);
     sim.creatures.push(c);
+    adjustChunkCount(sim, c, 1);
     if (c.gen > sim.maxGen) sim.maxGen = c.gen;
+    registerGenealogy(sim, c, opts.parents, opts.muts);
     return c;
+  }
+  // ---------- Tragfähigkeit pro Chunk ----------
+  function creatureChunkKey(c) { return chunkKey(Math.floor(c.x / CHUNK), Math.floor(c.y / CHUNK)); }
+  function adjustChunkCount(sim, c, delta) {
+    if (!sim.chunkCounts) sim.chunkCounts = new Map();
+    const key = c._ck || creatureChunkKey(c);
+    let rec = sim.chunkCounts.get(key);
+    if (!rec) { rec = { herb: 0, carn: 0 }; sim.chunkCounts.set(key, rec); }
+    if (delta > 0) { if (c.type === 'herb') rec.herb++; else rec.carn++; }
+    else { if (c.type === 'herb') rec.herb = Math.max(0, rec.herb - 1); else rec.carn = Math.max(0, rec.carn - 1); }
+    if (rec.herb === 0 && rec.carn === 0) sim.chunkCounts.delete(key);
+    if (delta > 0) c._ck = key;
+  }
+  function syncCreatureChunk(sim, c) {
+    const key = creatureChunkKey(c);
+    if (c._ck === key) return;
+    adjustChunkCount(sim, c, -1);
+    c._ck = key;
+    adjustChunkCount(sim, c, 1);
+  }
+  function chunkCapacity(sim, ch) {
+    let area = 0, prod = 0, plantSum = 0;
+    for (let k = 0; k < ch.grass.length; k++) {
+      const i = ch.grass[k]; area++;
+      prod += ch.biome ? BIOME_CAPACITY[ch.biome[i]] : 1;
+      plantSum += ch.plant[i];
+    }
+    if (!area) return { herbCap: 0, carnCap: 0, herbCount: 0, carnCount: 0, area: 0, plantFrac: 0, productivity: 0 };
+    const productivity = prod / area;
+    const plantFrac = clamp(plantSum / (area * PLANT_MAX), 0, 1);
+    const herbCap = Math.max(1, Math.floor(0.5 + (area / 256) * productivity * (4 + 11 * plantFrac)));
+    const cnt = (sim.chunkCounts && sim.chunkCounts.get(chunkKey(ch.cx, ch.cy))) || { herb: 0, carn: 0 };
+    const carnCap = Math.max(0, Math.floor(cnt.herb / 3));
+    return { herbCap, carnCap, herbCount: cnt.herb, carnCount: cnt.carn, area, plantFrac, productivity };
+  }
+  function getChunkCapacity(sim, cx, cy) {
+    const ch = sim.chunks.get(chunkKey(cx, cy));
+    return ch ? chunkCapacity(sim, ch) : null;
+  }
+  function canSpawnAt(sim, type, x, y) {
+    if (sim.creatures.length >= MAX_CREATURES) return false;
+    const cx = Math.floor(x / CHUNK), cy = Math.floor(y / CHUNK);
+    const ch = sim.chunks.get(chunkKey(cx, cy));
+    if (!ch) return false;
+    const cap = chunkCapacity(sim, ch);
+    return type === 'herb' ? cap.herbCount < cap.herbCap : cap.carnCount < cap.carnCap;
   }
   function isReady(c) {
     return c.alive && c.age >= c.maturity && c.cooldown <= 0 && c.energy >= c.breedAt;
   }
   function killCreature(sim, c, cause) {
     if (!c.alive) return false;
+    adjustChunkCount(sim, c, -1);
     c.alive = false; c.deathCause = cause; c.deathTick = sim.tick;
+    if (sim.genealogy) { const gn = sim.genealogy.get(c.id); if (gn) { gn.d = sim.tick; gn.dc = cause; sim.genealogyRev = (sim.genealogyRev || 0) + 1; } }
     if (cause === 'predated') sim.stats.pred++; else if (cause === 'starve') { sim.stats.starve++; sim.stats['starve_' + c.type]++; } else if (cause === 'age') { sim.stats.old++; sim.stats['old_' + c.type]++; } else if (cause === 'meteor') sim.stats.meteor++;
     const cx = Math.floor(c.x), cy = Math.floor(c.y);
     if (terrainAt(sim, cx, cy) === MEADOW) {
@@ -992,15 +1445,53 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   }
 
   // ---------- Verhalten: Prioritäten fliehen > fressen > Partner > umherstreifen ----------
+  function groupHeading(sim, c) {
+    const buckets = sim.gridBuckets, list = sim.creatures;
+    if (!buckets) return null;
+    const gx0 = Math.floor(c.x / GRID_CELL), gy0 = Math.floor(c.y / GRID_CELL);
+    let ax = 0, ay = 0, sx = 0, sy = 0, count = 0;
+    for (let gy = gy0 - 1; gy <= gy0 + 1; gy++) {
+      for (let gx = gx0 - 1; gx <= gx0 + 1; gx++) {
+        const arr = buckets.get(gx + ',' + gy);
+        if (!arr) continue;
+        for (let k = 0; k < arr.length; k++) {
+          const o = list[arr[k]];
+          if (!o || !o.alive || o === c || o.type !== c.type) continue;
+          const dx = o.x - c.x, dy = o.y - c.y, d2 = dx * dx + dy * dy;
+          if (d2 > 30 || d2 < 0.0001) continue;
+          const d = Math.sqrt(d2);
+          if (d < 1.35) { sx -= dx / d; sy -= dy / d; }
+          ax += o.hx; ay += o.hy; count++;
+        }
+      }
+    }
+    return count ? { ax, ay, sx, sy, count } : null;
+  }
   function goWander(sim, c) {
     if (c.mode === 'wander' && c.wanderTicks > 0) return;
     const a = sim.rng() * TAU;
-    c.hx = Math.cos(a); c.hy = Math.sin(a);
+    let hx = Math.cos(a), hy = Math.sin(a);
+    const grp = groupHeading(sim, c);
+    if (grp && grp.count >= 2) {
+      const len = Math.hypot(grp.ax, grp.ay);
+      if (len > 0.001) {
+        const w = c.type === 'herb' ? 0.68 : 0.5;
+        hx = hx * (1 - w) + (grp.ax / len) * w;
+        hy = hy * (1 - w) + (grp.ay / len) * w;
+      }
+    }
+    if (grp && (Math.abs(grp.sx) > 0.001 || Math.abs(grp.sy) > 0.001)) {
+      const sl = Math.hypot(grp.sx, grp.sy);
+      hx += (grp.sx / sl) * 0.45; hy += (grp.sy / sl) * 0.45;
+    }
+    const hl = Math.hypot(hx, hy) || 1;
+    c.hx = hx / hl; c.hy = hy / hl;
     c.wanderTicks = 45 + Math.floor(sim.rng() * 120);
     c.mode = 'wander';
   }
   function thinkHerb(sim, c) {
-    const threatR = c.g.vision * (0.62 + 0.38 * sim.daylight);
+    const wVis = WEATHER_VISION[sim.weather] !== undefined ? WEATHER_VISION[sim.weather] : 1;
+    const threatR = c.g.vision * (0.62 + 0.38 * sim.daylight) * wVis;
     if (threatVector(sim, c, threatR)) {
       c.mode = 'flee';
       c.alertTicks = 300;
@@ -1041,7 +1532,8 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   }
   function thinkCarn(sim, c) {
     if (c.energy < c.hunger) {
-      const huntR = c.g.vision * (0.82 + 0.18 * sim.daylight);
+      const wVis = WEATHER_VISION[sim.weather] !== undefined ? WEATHER_VISION[sim.weather] : 1;
+      const huntR = c.g.vision * (0.82 + 0.18 * sim.daylight) * wVis;
       const prey = findNearest(sim, c, 'herb', huntR, false);
       if (prey) { c.mode = 'hunt'; c.targetId = prey.id; return; }
       goWander(sim, c); return;
@@ -1054,8 +1546,73 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   }
   function think(sim, c) { if (c.type === 'herb') thinkHerb(sim, c); else thinkCarn(sim, c); }
 
+  function passableCell(sim, wx, wy) {
+    const cx = Math.floor(wx / CHUNK), cy = Math.floor(wy / CHUNK);
+    const ch = sim.chunks.get(chunkKey(cx, cy));
+    if (!ch) return false; // keine neuen Chunks durch Kreaturenbewegung laden
+    const lx = ((wx % CHUNK) + CHUNK) % CHUNK, ly = ((wy % CHUNK) + CHUNK) % CHUNK;
+    return ch.terrain[ly * CHUNK + lx] === MEADOW;
+  }
   function passableAt(sim, x, y) {
-    return terrainAt(sim, x | 0, y | 0) === MEADOW;
+    return passableCell(sim, Math.floor(x), Math.floor(y));
+  }
+  // Lokale A*-Suche (bis 600 Zellen) liefert einen Pfad um Wasser/Fels herum.
+  function findLocalPath(sim, c, gx, gy) {
+    const sx = Math.floor(c.x), sy = Math.floor(c.y);
+    if (sx === gx && sy === gy) return null;
+    if (Math.abs(gx - sx) > 20 || Math.abs(gy - sy) > 20) return null;
+    const startK = sx + ',' + sy;
+    const dirs = [];
+    const preferX = gx >= sx ? 1 : -1, preferY = gy >= sy ? 1 : -1;
+    dirs.push([preferX, 0], [0, preferY], [preferX, preferY], [preferX, -preferY], [-preferX, 0], [0, -preferY], [-preferX, preferY], [-preferX, -preferY]);
+    const heur = (x, y) => { const dx = Math.abs(x - gx), dy = Math.abs(y - gy); return Math.max(dx, dy) + 0.4142 * Math.min(dx, dy); };
+    const gScore = new Map(); gScore.set(startK, 0);
+    const cameFrom = new Map();
+    const closed = new Set();
+    const open = [{ x: sx, y: sy, f: heur(sx, sy) }];
+    let nodes = 0, found = false;
+    while (open.length && nodes < 600) {
+      let bi = 0;
+      for (let i = 1; i < open.length; i++) if (open[i].f < open[bi].f) bi = i;
+      const cur = open.splice(bi, 1)[0];
+      const ck = cur.x + ',' + cur.y;
+      if (closed.has(ck)) continue;
+      closed.add(ck); nodes++;
+      if (cur.x === gx && cur.y === gy) { found = true; break; }
+      const cg = gScore.get(ck);
+      for (let d = 0; d < dirs.length; d++) {
+        const nx = cur.x + dirs[d][0], ny = cur.y + dirs[d][1];
+        if (Math.abs(nx - sx) > 21 || Math.abs(ny - sy) > 21) continue;
+        if (!passableCell(sim, nx, ny)) continue;
+        if (dirs[d][0] !== 0 && dirs[d][1] !== 0) {
+          if (!passableCell(sim, cur.x + dirs[d][0], cur.y) || !passableCell(sim, cur.x, cur.y + dirs[d][1])) continue;
+        }
+        const nk = nx + ',' + ny;
+        if (closed.has(nk)) continue;
+        const stepCost = dirs[d][0] !== 0 && dirs[d][1] !== 0 ? 1.4142 : 1;
+        const tentative = cg + stepCost;
+        const old = gScore.get(nk);
+        if (old !== undefined && tentative >= old) continue;
+        gScore.set(nk, tentative); cameFrom.set(nk, ck);
+        open.push({ x: nx, y: ny, f: tentative + heur(nx, ny) });
+      }
+    }
+    if (!found) return null;
+    const path = [];
+    let curK = gx + ',' + gy;
+    for (let guard = 0; guard < 500; guard++) {
+      const par = cameFrom.get(curK);
+      if (par === undefined) return null;
+      const p = curK.split(',');
+      path.push({ x: Number(p[0]), y: Number(p[1]) });
+      if (par === startK) { path.reverse(); return path; }
+      curK = par;
+    }
+    return null;
+  }
+  function findPathStep(sim, c, gx, gy) {
+    const path = findLocalPath(sim, c, gx, gy);
+    return path && path.length ? path[0] : null;
   }
   function stepMove(sim, c, dx, dy) {
     const len = Math.hypot(dx, dy);
@@ -1069,14 +1626,47 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     return false;
   }
   function stepAround(sim, c, dx, dy) {
-    if (stepMove(sim, c, dx, dy)) return true;
     const len = Math.hypot(dx, dy);
     if (len < 0.00001) return false;
     const ux = dx / len, uy = dy / len;
+    if (stepMove(sim, c, ux, uy)) return true;
     const side = ((c.id + sim.tick) & 1) ? 1 : -1;
-    if (stepMove(sim, c, -uy * side, ux * side)) return true;
-    if (stepMove(sim, c, uy * side, -ux * side)) return true;
+    // Ausweichwinkel: ±32°, ±63°, ±97° — gleitet weich an Wasser und Fels entlang.
+    const angles = [0.56 * side, -0.56 * side, 1.1 * side, -1.1 * side, 1.7 * side, -1.7 * side];
+    for (let k = 0; k < angles.length; k++) {
+      const ca = Math.cos(angles[k]), sa = Math.sin(angles[k]);
+      if (stepMove(sim, c, ux * ca - uy * sa, ux * sa + uy * ca)) return true;
+    }
     return false;
+  }
+  function stepSeek(sim, c, tx, ty) {
+    const gx = Math.floor(tx), gy = Math.floor(ty), now = sim.tick;
+    let p = c._path;
+    if (p && (p.tx !== gx || p.ty !== gy || p.until < now)) { p = null; c._path = null; }
+    if (p) {
+      let st = p.steps[p.idx];
+      while (st && Math.hypot(st.x + 0.5 - c.x, st.y + 0.5 - c.y) < 0.78) {
+        p.idx++; st = p.steps[p.idx];
+        if (p.idx % 3 === 0) p.until = now + 160; // Pfad bleibt auf dem Weg frisch
+      }
+      if (!st) { c._path = null; p = null; }
+      else {
+        const step = stepMove(sim, c, st.x + 0.5 - c.x, st.y + 0.5 - c.y);
+        if (step) return true;
+        c._path = null; p = null;
+      }
+    }
+    const dx = tx - c.x, dy = ty - c.y;
+    if (stepMove(sim, c, dx, dy)) return true;
+    const path = findLocalPath(sim, c, gx, gy);
+    if (path && path.length) {
+      p = { tx: gx, ty: gy, steps: path, idx: 0, until: now + 160 };
+      c._path = p;
+      const st = path[0];
+      if (stepMove(sim, c, st.x + 0.5 - c.x, st.y + 0.5 - c.y)) return true;
+      c._path = null;
+    }
+    return stepAround(sim, c, dx, dy);
   }
   function tryGraze(sim, c) {
     if (c.type !== 'herb' || c.mode === 'flee' || c.energy >= c.hunger) return;
@@ -1123,6 +1713,11 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     const maxD = 1.35 + 0.15 * (a.g.size + b.g.size);
     if (Math.hypot(a.x - b.x, a.y - b.y) > maxD) return false;
     if (sim.creatures.length >= MAX_CREATURES) return false;
+    if (!canSpawnAt(sim, a.type, a.x, a.y)) {
+      a.cooldown = Math.max(a.cooldown, Math.round(a.coolBase * 0.5));
+      b.cooldown = Math.max(b.cooldown, Math.round(b.coolBase * 0.5));
+      return false;
+    }
     const twinChance = clamp(((a.g.fertility + b.g.fertility) * 0.5 - 0.66) * 0.30, 0, 0.12);
     const litter = sim.rng() < twinChance ? 2 : 1;
     const reproBase = a.type === 'carn' ? 0.25 : 0.26;
@@ -1137,11 +1732,12 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     b.cooldown = Math.round(b.coolBase * (1.35 - 0.65 * b.g.fertility) * crowdMul);
     const childGen = Math.max(a.gen, b.gen) + 1;
     for (let k = 0; k < litter; k++) {
-      if (sim.creatures.length >= MAX_CREATURES) break;
-      const genes = makeChildGenome(sim, a, b);
+      if (sim.creatures.length >= MAX_CREATURES || !canSpawnAt(sim, a.type, a.x, a.y)) break;
+      const genome = makeChildGenome(sim, a, b);
       const spot = birthSpot(sim, a, b);
       const child = createCreature(sim, a.type, spot.x, spot.y, {
-        genes, gen: childGen, age: 0, cooldown: 0, energy: 0, lifespan: undefined
+        genes: genome.genes, gen: childGen, age: 0, cooldown: 0, energy: 0, lifespan: undefined,
+        parents: [a.id, b.id], muts: genome.muts
       });
       child.energy = child.maxE * 0.36;
       child.thinkTimer = 2 + (child.id % 4);
@@ -1155,38 +1751,32 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     if (!c.alive) return;
     switch (c.mode) {
       case 'flee': {
-        let ok = stepMove(sim, c, c.fx, c.fy);
-        if (!ok) ok = stepMove(sim, c, -c.fy, c.fx) || stepMove(sim, c, c.fy, -c.fx);
+        const ok = stepAround(sim, c, c.fx, c.fy);
         if (ok) c.energy -= 0.012 * c.g.size;
         break;
       }
       case 'wander': {
-        if (!stepMove(sim, c, c.hx, c.hy)) {
-          const side = ((c.id + sim.tick) & 1) ? 1 : -1;
-          const nx = -c.hy * side, ny = c.hx * side;
-          if (!stepMove(sim, c, nx, ny)) { c.hx = -c.hx; c.hy = -c.hy; c.wanderTicks = 0; }
-          else { c.hx = nx; c.hy = ny; }
-        }
+        if (!stepAround(sim, c, c.hx, c.hy)) { c.hx = -c.hx; c.hy = -c.hy; c.wanderTicks = 0; }
         c.energy -= 0.004 * c.g.size;
         break;
       }
       case 'forage': {
         const dx = c.tx + 0.5 - c.x, dy = c.ty + 0.5 - c.y;
-        if (Math.hypot(dx, dy) <= 0.55) { c.moveAcc = 0; c.blocked = 0; break; }
-        if (!stepAround(sim, c, dx, dy)) {
+        if (Math.hypot(dx, dy) <= 0.55) { c.moveAcc = 0; c.blocked = 0; c._path = null; break; }
+        if (!stepSeek(sim, c, c.tx + 0.5, c.ty + 0.5)) {
           c.blocked++;
-          if (c.blocked >= 3) { c.blocked = 0; c.mode = 'wander'; c.wanderTicks = 0; c.thinkTimer = 0; }
+          if (c.blocked >= 3) { c.blocked = 0; c.mode = 'wander'; c.wanderTicks = 0; c.thinkTimer = 0; c._path = null; }
         } else c.blocked = 0;
         c.energy -= 0.004 * c.g.size;
         break;
       }
       case 'mate': {
         const t = sim.byId.get(c.targetId);
-        if (!t || !t.alive || !isReady(t)) { c.mode = 'wander'; c.wanderTicks = 0; c.thinkTimer = 0; break; }
-        if (tryMate(sim, c, t)) { c.blocked = 0; break; }
-        if (!stepAround(sim, c, t.x - c.x, t.y - c.y)) {
+        if (!t || !t.alive || !isReady(t)) { c.mode = 'wander'; c.wanderTicks = 0; c.thinkTimer = 0; c._path = null; break; }
+        if (tryMate(sim, c, t)) { c.blocked = 0; c._path = null; break; }
+        if (!stepSeek(sim, c, t.x, t.y)) {
           c.blocked++;
-          if (c.blocked >= 4) { c.blocked = 0; c.mode = 'wander'; c.wanderTicks = 0; c.thinkTimer = 0; break; }
+          if (c.blocked >= 4) { c.blocked = 0; c.mode = 'wander'; c.wanderTicks = 0; c.thinkTimer = 0; c._path = null; break; }
         } else c.blocked = 0;
         c.energy -= 0.004 * c.g.size;
         tryMate(sim, c, t);
@@ -1194,14 +1784,14 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       }
       case 'hunt': {
         const t = sim.byId.get(c.targetId);
-        if (!t || !t.alive) { c.mode = 'wander'; c.wanderTicks = 0; c.thinkTimer = 0; break; }
+        if (!t || !t.alive) { c.mode = 'wander'; c.wanderTicks = 0; c.thinkTimer = 0; c._path = null; break; }
         let d = Math.hypot(t.x - c.x, t.y - c.y);
-        if (d <= c.attackReach && tryAttack(sim, c, t)) { c.blocked = 0; break; }
-        if (!stepAround(sim, c, t.x - c.x, t.y - c.y)) {
+        if (d <= c.attackReach && tryAttack(sim, c, t)) { c.blocked = 0; c._path = null; break; }
+        if (!stepSeek(sim, c, t.x, t.y)) {
           c.blocked++;
           if (c.blocked >= 3) {
             c.blocked = 0; c.ignoreId = t.id; c.ignoreTicks = 260;
-            c.mode = 'wander'; c.wanderTicks = 0; c.thinkTimer = 0; break;
+            c.mode = 'wander'; c.wanderTicks = 0; c.thinkTimer = 0; c._path = null; break;
           }
         } else c.blocked = 0;
         c.energy -= 0.006 * c.g.size;
@@ -1213,13 +1803,17 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
 
   // ---------- Pflanzen ----------
   function growPlants(sim, ti) {
-    const rate = PLANT_BASE_GROWTH * sim.params.growthMul * (0.20 + 0.80 * ti.daylight) * SEASON_GROWTH[ti.season];
+    const wmul = WEATHER_GROWTH[sim.weather] !== undefined ? WEATHER_GROWTH[sim.weather] : 1;
+    const rate = PLANT_BASE_GROWTH * sim.params.growthMul * wmul * (0.20 + 0.80 * ti.daylight) * SEASON_GROWTH[ti.season];
     const invMax = 1 / PLANT_MAX;
     for (const ch of sim.chunks.values()) {
-      const plant = ch.plant;
+      const plant = ch.plant, biome = ch.biome;
       for (let k = 0; k < ch.grass.length; k++) {
         const i = ch.grass[k], p = plant[i];
-        if (p < PLANT_MAX) plant[i] = p + rate * (1 - p * invMax);
+        if (p < PLANT_MAX) {
+          const mul = biome ? BIOME_GROWTH[biome[i]] : 1;
+          plant[i] = p + rate * mul * (1 - p * invMax);
+        }
       }
     }
   }
@@ -1293,34 +1887,51 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
         mutRate: options.mutRate !== undefined ? options.mutRate : 0.12,
         growthMul: options.growthMul !== undefined ? options.growthMul : 1.0
       },
-      chunks: null, gridBuckets: null,
-      creatures: [], byId: new Map(), nextId: 1,
+      chunks: null, storedChunks: new Map(), gridBuckets: null, chunkCounts: new Map(), edits: new Map(),
+      creatures: [], byId: new Map(), genealogy: new Map(), genealogyRev: 0, editsRev: 0, nextId: 1,
       gridHead: new Int32Array(1), gridNext: new Int32Array(256),
       events: [], eventRev: 0, history: [], sampleRev: 0,
       pop: { herb: 0, carn: 0 }, maxGen: 0, nextGenMilestone: 5,
       records: { herb: INIT_HERB, carn: INIT_CARN }, stats: { born: 0, pred: 0, starve: 0, old: 0, meteor: 0, born_herb: 0, born_carn: 0, starve_herb: 0, starve_carn: 0, old_herb: 0, old_carn: 0 },
-      terrainRev: 0, daylight: 1, season: 0, timeInfo: null
+      terrainRev: 0, daylight: 1, season: 0, timeInfo: null,
+      weather: WEATHER_CLEAR, weatherUntil: 0, weatherIntensity: 0.7
     };
     sim.chunks = new Map();
     sim.gridBuckets = new Map();
     // Startregion um den Ursprung erzeugen, damit Kamera und Startpopulation einen sinnvollen Ausschnitt sehen.
     for (let cy = -2; cy <= 2; cy++) for (let cx = -2; cx <= 2; cx++) ensureChunk(sim, cx, cy);
     sim.timeInfo = timeInfo(0); sim.daylight = sim.timeInfo.daylight; sim.season = sim.timeInfo.season;
+    sim.weather = rollWeather(sim, sim.season);
+    sim.weatherUntil = 1800 + Math.floor(sim.rng() * 2400);
+    sim.weatherIntensity = 0.55 + sim.rng() * 0.45;
 
-    // Startpopulation
+    // Startpopulation (respektiert die Tragfähigkeit der Chunks)
     for (let k = 0; k < INIT_HERB; k++) {
-      const cell = randomGrassCell(sim);
+      let cell = null;
+      for (let tries = 0; tries < 36; tries++) {
+        const ox = ((tries % 6) - 2.5) * 28, oy = (Math.floor(tries / 6) - 2.5) * 28;
+        const cand = randomGrassCell(sim, Math.round(ox), Math.round(oy));
+        if (canSpawnAt(sim, 'herb', cand.x + 0.5, cand.y + 0.5)) { cell = cand; break; }
+      }
+      if (!cell) continue;
       const c = createCreature(sim, 'herb', cell.x + 0.5, cell.y + 0.5, { age: 0, energy: 0 });
       applyInitialState(sim, c);
     }
     for (let k = 0; k < INIT_CARN; k++) {
-      const cell = randomGrassCell(sim);
+      let cell = null;
+      for (let tries = 0; tries < 36; tries++) {
+        const ox = ((tries % 6) - 2.5) * 28, oy = (Math.floor(tries / 6) - 2.5) * 28;
+        const cand = randomGrassCell(sim, Math.round(ox), Math.round(oy));
+        if (canSpawnAt(sim, 'carn', cand.x + 0.5, cand.y + 0.5)) { cell = cand; break; }
+      }
+      if (!cell) continue;
       const c = createCreature(sim, 'carn', cell.x + 0.5, cell.y + 0.5, { age: 0, energy: 0 });
       applyInitialState(sim, c);
     }
     buildGrid(sim);
     addEvent(sim, 'world', 'Welt erschaffen · Seed ' + seedStr);
     addEvent(sim, 'season', 'Frühling beginnt · Tag ' + sim.timeInfo.day);
+    addEvent(sim, 'weather', WEATHER_TEXT[sim.weather]);
     recordSample(sim);
     return sim;
   }
@@ -1344,7 +1955,17 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     sim.tick++;
     const ti = timeInfo(sim.tick);
     sim.timeInfo = ti; sim.daylight = ti.daylight; sim.season = ti.season;
-    if (ti.season !== oldSeason) addEvent(sim, 'season', SEASON_NAMES[ti.season] + ' beginnt · Tag ' + ti.day);
+    if (ti.season !== oldSeason) {
+      addEvent(sim, 'season', SEASON_NAMES[ti.season] + ' beginnt · Tag ' + ti.day);
+      sim.weatherUntil = Math.min(sim.weatherUntil || 0, sim.tick);
+    }
+    if (sim.tick >= sim.weatherUntil) {
+      const prev = sim.weather;
+      sim.weather = rollWeather(sim, ti.season);
+      sim.weatherIntensity = 0.55 + sim.rng() * 0.45;
+      sim.weatherUntil = sim.tick + 1500 + Math.floor(sim.rng() * 2400);
+      if (sim.weather !== prev) addEvent(sim, 'weather', WEATHER_TEXT[sim.weather]);
+    }
     growPlants(sim, ti);
     buildGrid(sim);
 
@@ -1352,6 +1973,8 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     for (let i = 0; i < n0; i++) {
       const c = list[i];
       if (!c.alive) continue;
+      // Nur Kreaturen in geladenen Chunks simulieren; ferne Chunks sind entladen und pausiert.
+      if (!sim.chunks.has(chunkKey(Math.floor(c.x / CHUNK), Math.floor(c.y / CHUNK)))) continue;
       c.age++;
       if (c.cooldown > 0) c.cooldown--;
       if (c.attackCd > 0) c.attackCd--;
@@ -1372,6 +1995,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
         if (c.type === 'herb' && c.alive) tryGraze(sim, c);
       }
       if (steps === 2) c.moveAcc = Math.min(c.moveAcc, 0.95);
+      if (c.alive) syncCreatureChunk(sim, c);
     }
 
     // Tote entfernen, Bestände zählen
@@ -1413,27 +2037,42 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   function applyTool(sim, tool, cx, cy, opts) {
     opts = opts || {};
     cx = Math.floor(cx); cy = Math.floor(cy);
+    const brush = clamp(Math.floor(Number(opts.radius) || 1), 1, 5);
+    const half = brush - 1;
+    const touched = new Set();
+    const touchCell = (x, y) => { const { ch } = chunkAndIndex(sim, x, y); touched.add(ch); };
     if (tool === 'feed') {
-      const R = 2.6; let added = 0, cells = 0;
-      for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
+      const R = 1.6 + brush * 0.7, span = Math.ceil(R);
+      let added = 0, cells = 0;
+      for (let dy = -span; dy <= span; dy++) for (let dx = -span; dx <= span; dx++) {
         if (dx * dx + dy * dy > R * R) continue;
         const x = cx + dx, y = cy + dy;
         if (terrainAt(sim, x, y) !== MEADOW) continue;
         const before = plantAt(sim, x, y), after = Math.min(PLANT_MAX, before + 1.3);
-        if (after > before + 0.001) { setPlant(sim, x, y, after); added += after - before; cells++; }
+        if (after > before + 0.001) { setPlant(sim, x, y, after); recordEdit(sim, x, y, 'p', after); added += after - before; cells++; }
       }
       return { ok: cells > 0, added, cells };
     }
-    if (tool === 'rock') {
+    if (tool === 'rock' || tool === 'water' || tool === 'meadow') {
       let placed = 0;
-      for (let dy = 0; dy <= 1; dy++) for (let dx = 0; dx <= 1; dx++) {
-        const x = cx + dx, y = cy + dy;
-        if (terrainAt(sim, x, y) === ROCK) continue;
+      const targetTerrain = tool === 'rock' ? ROCK : (tool === 'water' ? WATER : MEADOW);
+      for (let dy = -half; dy <= half; dy++) for (let dx = -half; dx <= half; dx++) {
+        const x = cx + dx, y = cy + dy, cur = terrainAt(sim, x, y);
+        if (tool === 'meadow') {
+          const curP = plantAt(sim, x, y), wantP = Math.max(curP, 1.0);
+          if (cur === MEADOW && curP >= wantP - 0.001) continue;
+          setTerrain(sim, x, y, MEADOW); setPlant(sim, x, y, wantP);
+          recordEdit(sim, x, y, 't', MEADOW); recordEdit(sim, x, y, 'p', wantP);
+          touchCell(x, y); placed++; continue;
+        }
+        if (cur === targetTerrain) continue;
         if (creatureAtCell(sim, x, y)) continue;
-        setTerrain(sim, x, y, ROCK); setPlant(sim, x, y, 0); placed++;
+        setTerrain(sim, x, y, targetTerrain); setPlant(sim, x, y, 0);
+        recordEdit(sim, x, y, 't', targetTerrain); recordEdit(sim, x, y, 'p', 0);
+        touchCell(x, y); placed++;
       }
-      if (placed > 0) sim.terrainRev++;
-      return { ok: placed > 0, placed };
+      if (touched.size) { for (const ch of touched) rebuildChunkDerived(ch); sim.terrainRev++; }
+      return { ok: placed > 0, placed, brush, tool };
     }
     if (tool === 'herb' || tool === 'carn') {
       const type = tool === 'herb' ? 'herb' : 'carn';
@@ -1449,6 +2088,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
         }
       }
       if (!spot) return { ok: false };
+      if (!canSpawnAt(sim, type, spot.x + 0.5, spot.y + 0.5)) return { ok: false, reason: 'capacity' };
       const c = createCreature(sim, type, spot.x + 0.5, spot.y + 0.5, { age: 0, energy: 0, gen: 0 });
       c.lifespan = Math.round(lerp(SPECIES[type].lifeMin, SPECIES[type].lifeMax, sim.rng()));
       c.age = c.maturity + Math.floor(sim.rng() * 800);
@@ -1459,14 +2099,17 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     }
     if (tool === 'meteor') {
       const R = 10, R2 = R * R; let killed = 0;
+      const touchedMeteor = new Set();
       for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
         const d2 = dx * dx + dy * dy;
         if (d2 > R2) continue;
         const x = cx + dx, y = cy + dy;
-        setPlant(sim, x, y, 0);
-        if (d2 < 2.8 * 2.8) setTerrain(sim, x, y, ROCK);
-        else if (d2 < 4.3 * 4.3 && sim.rng() < 0.35) setTerrain(sim, x, y, ROCK);
+        const hadPlant = plantAt(sim, x, y) > 0.001;
+        if (hadPlant) { setPlant(sim, x, y, 0); recordEdit(sim, x, y, 'p', 0); }
+        if (d2 < 2.8 * 2.8) { setTerrain(sim, x, y, ROCK); recordEdit(sim, x, y, 't', ROCK); touchedMeteor.add(chunkAndIndex(sim, x, y).ch); }
+        else if (d2 < 4.3 * 4.3 && sim.rng() < 0.35) { setTerrain(sim, x, y, ROCK); recordEdit(sim, x, y, 't', ROCK); touchedMeteor.add(chunkAndIndex(sim, x, y).ch); }
       }
+      for (const ch of touchedMeteor) rebuildChunkDerived(ch);
       const list = sim.creatures;
       for (let i = 0; i < list.length; i++) {
         const c = list[i]; if (!c.alive) continue;
@@ -1481,17 +2124,95 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     return { ok: false };
   }
 
+  // ---------- Kompakte Welt-Links ----------
+  function shareCreatureArray(sim) {
+    const out = [];
+    for (const c of sim.creatures) {
+      if (!c.alive) continue;
+      out.push([
+        c.type === 'herb' ? 0 : 1, Math.round(c.x * 100) / 100, Math.round(c.y * 100) / 100, c.gen,
+        Math.round(c.age), Math.round(c.energy),
+        Math.round(c.g.speed * 1000) / 1000, Math.round(c.g.vision * 100) / 100, Math.round(c.g.size * 1000) / 1000,
+        Math.round(c.g.metabolism * 1000) / 1000, Math.round(c.g.fertility * 1000) / 1000, Math.round(c.g.hue)
+      ]);
+    }
+    return out;
+  }
+  function buildSharePayload(sim, camInfo) {
+    return {
+      v: 1, s: sim.seedStr,
+      p: [Math.round(sim.params.mutRate * 1000) / 1000, Math.round(sim.params.growthMul * 100) / 100],
+      t: sim.tick, r: sim.rng.getState(),
+      w: [sim.weather || 0, sim.weatherUntil || 0, Math.round((sim.weatherIntensity || 0.7) * 100) / 100],
+      k: camInfo || null,
+      e: editsToArray(sim.edits), c: shareCreatureArray(sim)
+    };
+  }
+  function createSimFromShare(d) {
+    if (!d || d.v !== 1 || !d.s) throw new Error('Ungültiger Welt-Link');
+    const pr = Array.isArray(d.p) ? d.p : [0.12, 1];
+    const sim = createSim(String(d.s), { mutRate: Number(pr[0]) || 0.12, growthMul: Number(pr[1]) || 1 });
+    sim.creatures = []; sim.byId = new Map(); sim.chunkCounts = new Map(); sim.genealogy = new Map(); sim.nextId = 1; sim.maxGen = 0; sim.nextGenMilestone = 5;
+    applyEditsArray(sim, d.e || []);
+    sim.edits = editsFromArray(d.e || []);
+    for (const cr of (d.c || [])) {
+      if (!Array.isArray(cr) || cr.length < 12) continue;
+      const x = Number(cr[1]), y = Number(cr[2]);
+      if (!isFinite(x) || !isFinite(y)) continue;
+      const type = cr[0] ? 'carn' : 'herb';
+      const genes = {
+        speed: clamp(Number(cr[6]) || 1, GENE_LIMITS.speed[0], GENE_LIMITS.speed[1]),
+        vision: clamp(Number(cr[7]) || 8, GENE_LIMITS.vision[0], GENE_LIMITS.vision[1]),
+        size: clamp(Number(cr[8]) || 1, GENE_LIMITS.size[0], GENE_LIMITS.size[1]),
+        metabolism: clamp(Number(cr[9]) || 1, GENE_LIMITS.metabolism[0], GENE_LIMITS.metabolism[1]),
+        fertility: clamp(Number(cr[10]) || 0.6, GENE_LIMITS.fertility[0], GENE_LIMITS.fertility[1]),
+        hue: normHue(Number(cr[11]) || (type === 'herb' ? 98 : 4))
+      };
+      ensureChunk(sim, Math.floor(x / CHUNK), Math.floor(y / CHUNK));
+      const c = createCreature(sim, type, x, y, { genes, gen: Math.max(0, Math.floor(Number(cr[3]) || 0)), age: 0, lifespan: 1, energy: 0 });
+      const S = SPECIES[type];
+      const rr = ((c.id * 2654435761) >>> 0) / 4294967296;
+      c.lifespan = Math.round(lerp(S.lifeMin, S.lifeMax, rr));
+      c.age = clamp(Math.floor(Number(cr[4]) || 0), 0, c.lifespan - 100);
+      c.energy = clamp(Number(cr[5]) || c.maxE * 0.6, 0, c.maxE * 0.96);
+      c.cooldown = 0; c.thinkTimer = 1 + (c.id % 6); c.mode = 'wander'; c.wanderTicks = 0;
+    }
+    sim.tick = Math.max(0, Math.floor(Number(d.t) || 0));
+    if (Array.isArray(d.w)) {
+      sim.weather = clamp(Math.floor(Number(d.w[0]) || 0), 0, 4);
+      sim.weatherUntil = Number(d.w[1]) || sim.tick + 1800;
+      sim.weatherIntensity = clamp(Number(d.w[2]) || 0.7, 0.2, 1);
+    }
+    sim.timeInfo = timeInfo(sim.tick); sim.daylight = sim.timeInfo.daylight; sim.season = sim.timeInfo.season;
+    sim.history = []; sim.events = []; sim.eventRev = 0; sim.sampleRev = 0;
+    sim.nextGenMilestone = Math.max(5, Math.floor(sim.maxGen / 5) * 5 + 5);
+    sim.rng.setState(Number(d.r) >>> 0);
+    recordSample(sim);
+    addEvent(sim, 'world', 'Geteilte Welt geladen · Seed ' + sim.seedStr);
+    addEvent(sim, 'weather', WEATHER_TEXT[sim.weather]);
+    buildGrid(sim);
+    return sim;
+  }
+
   // ---------- Export für Node-Tests (im Browser nicht aktiv) ----------
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
       createSim, stepSim, applyTool, timeInfo, computeLiveStats, clockString, simDuration,
       WORLD_W, WORLD_H, CELLS, CELL_PX, CANVAS_W, CANVAS_H, TICK_RATE, DAY_TICKS, SEASON_TICKS,
       SEASON_NAMES, SAMPLE_TICKS, HISTORY_MAX, CHART_WINDOW, PLANT_MAX, GENE_LIMITS, GENE_KEYS, SPECIES, MUT_STEP,
-      MAX_CREATURES, MEADOW, WATER, ROCK, GRID_W, GRID_H, CHUNK, findNearest, terrainAt, plantAt
+      MAX_CREATURES, MEADOW, WATER, ROCK, GRID_W, GRID_H, CHUNK, CHUNK_BUDGET, findNearest, terrainAt, plantAt, setPlant, setTerrain,
+      serializeSim, deserializeSim, chunkKey, ensureChunk, streamChunks, randomGrassCell,
+      BIOME_MEADOW, BIOME_FOREST, BIOME_DESERT, BIOME_SWAMP, BIOME_TUNDRA, BIOME_NAMES, BIOME_GROWTH, BIOME_CAPACITY, biomeAt, biomeAtRaw, climateAt,
+      chunkCapacity, getChunkCapacity, canSpawnAt, chunkAndIndex,
+      findPathStep, stepAround, stepSeek, groupHeading, passableCell,
+      WEATHER_CLEAR, WEATHER_RAIN, WEATHER_STORM, WEATHER_DROUGHT, WEATHER_SNOW, WEATHER_NAMES, WEATHER_GROWTH, WEATHER_VISION, rollWeather,
+      buildSharePayload, createSimFromShare, editsToArray, editsFromArray, applyEditsArray, recordEdit, rebuildChunkDerived,
+      genealogyToArray, genealogyFromArray, getLineage, makeChildGenome, addEvent
     };
     return;
   }
 
+  /* CORE-ONLY-END */
   /* =====================================================================
      PIXEL LIFE — Oberfläche, Canvas-Rendering, Diagramme, Bedienung
      ===================================================================== */
@@ -1499,6 +2220,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   const DEFAULT_SEED = 'PIXELLIFE-01';
   const STEP_MS = 1000 / TICK_RATE;
   const SEASON_CLASS = ['spring', 'summer', 'autumn', 'winter'];
+  const WEATHER_CLASS = ['clear', 'rain', 'storm', 'drought', 'snow'];
   const GENE_VIEW = [
     { key: 'speed', label: 'Tempo', color: '#ffd166', fmt: (v) => v.toFixed(2) + '×' },
     { key: 'vision', label: 'Sichtweite', color: '#57e2c2', fmt: (v) => v.toFixed(1) },
@@ -1511,7 +2233,9 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     feed: ['FUTTER', 'Klicken oder ziehen, um Pflanzen zu düngen. Futter wächst auf Wiese.'],
     herb: ['PFLANZENFRESSER', 'Klicke auf eine Wiese, um einen Pflanzenfresser auszusetzen.'],
     carn: ['RAUBTIER', 'Klicke auf eine Wiese, um ein Raubtier auszusetzen.'],
-    rock: ['FELS', 'Klicken oder ziehen setzt Fels. Kreaturen werden nicht begraben.'],
+    rock: ['FELS', 'Klicken oder ziehen setzt Fels in Pinselgröße. Kreaturen werden nicht begraben.'],
+    water: ['WASSER', 'Klicken oder ziehen setzt Wasser in Pinselgröße. Kreaturen bleiben auf dem Trockenen.'],
+    meadow: ['WIESE', 'Klicken oder ziehen setzt Wiese und entfernt Wasser oder Fels.'],
     meteor: ['METEOR', 'Klicke auf die Welt, um einen Meteoriten einzuschlagen.'],
   };
   const SEASON_PAL = [
@@ -1526,6 +2250,60 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   ];
   const WATER_BASE = '#1b4c5c', WATER_DEEP = '#16404f', WATER_LITE = '#2a6a78', WATER_HI = '#4c9aa4';
   const ROCK_BASE = '#55676e', ROCK_HI = '#81969d', ROCK_MID = '#687e85', ROCK_LO = '#34434a';
+  const BIOME_PAL_CACHE = [];
+  const BIOME_CLASS = ['meadow', 'forest', 'desert', 'swamp', 'tundra'];
+  function mixHex(a, b, t) {
+    const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+    const r = Math.round(((pa >> 16) & 255) * (1 - t) + ((pb >> 16) & 255) * t);
+    const g = Math.round(((pa >> 8) & 255) * (1 - t) + ((pb >> 8) & 255) * t);
+    const bl = Math.round((pa & 255) * (1 - t) + (pb & 255) * t);
+    return '#' + ((1 << 24) | (r << 16) | (g << 8) | bl).toString(16).slice(1);
+  }
+  function getBiomePal(biome, season) {
+    const key = biome * 4 + season;
+    if (BIOME_PAL_CACHE[key]) return BIOME_PAL_CACHE[key];
+    const sp = SEASON_PAL[season];
+    let p;
+    if (biome === BIOME_FOREST) {
+      p = {
+        grassA: mixHex(sp.grassA, '#245a30', 0.48), grassB: mixHex(sp.grassB, '#1f4f2a', 0.5),
+        speckA: mixHex(sp.speckA, '#3d8a3a', 0.42), speckB: mixHex(sp.speckB, '#5aa346', 0.4),
+        detail: sp.detail, plantDark: mixHex(sp.plantDark, '#1d5425', 0.45), plantMid: mixHex(sp.plantMid, '#3d8f38', 0.4),
+        plantLight: mixHex(sp.plantLight, '#88d95a', 0.35), bloom: sp.bloom,
+        waterBase: '#174958', waterDeep: '#123d4b', waterLite: '#2a6b78', waterHi: '#57a8b0'
+      };
+    } else if (biome === BIOME_DESERT) {
+      p = {
+        grassA: mixHex('#b9a05f', sp.grassA, 0.10), grassB: mixHex('#ae9556', sp.grassB, 0.10),
+        speckA: mixHex('#cdb873', sp.speckA, 0.08), speckB: mixHex('#dfcb8c', sp.speckB, 0.08),
+        detail: ['#ffd66b', '#e8a33d', '#f7f2a6'], plantDark: '#6f6a2f', plantMid: '#92903c',
+        plantLight: '#c2b45a', bloom: '#f1c84a',
+        waterBase: '#2a6c79', waterDeep: '#235c68', waterLite: '#3d8590', waterHi: '#6fb7ba'
+      };
+    } else if (biome === BIOME_SWAMP) {
+      p = {
+        grassA: mixHex(sp.grassA, '#2a4732', 0.56), grassB: mixHex(sp.grassB, '#24402d', 0.58),
+        speckA: mixHex(sp.speckA, '#4a6a45', 0.5), speckB: mixHex(sp.speckB, '#5f7d4f', 0.48),
+        detail: sp.detail, plantDark: mixHex(sp.plantDark, '#214a2c', 0.45), plantMid: mixHex(sp.plantMid, '#3f7b43', 0.45),
+        plantLight: mixHex(sp.plantLight, '#86bf6a', 0.4), bloom: sp.bloom,
+        waterBase: '#173c35', waterDeep: '#102f2a', waterLite: '#2a5a4b', waterHi: '#4f8a6a'
+      };
+    } else if (biome === BIOME_TUNDRA) {
+      p = {
+        grassA: mixHex(sp.grassA, '#c9dcd7', 0.62), grassB: mixHex(sp.grassB, '#b9cfc9', 0.62),
+        speckA: mixHex(sp.speckA, '#e3efec', 0.62), speckB: mixHex(sp.speckB, '#f0f8f6', 0.6),
+        detail: sp.detail, plantDark: mixHex(sp.plantDark, '#5f7d78', 0.5), plantMid: mixHex(sp.plantMid, '#8fa8a0', 0.5),
+        plantLight: '#d4e6df', bloom: '#ffffff',
+        waterBase: '#3d6f7e', waterDeep: '#315d6c', waterLite: '#5e96a4', waterHi: '#9fd3dc'
+      };
+    } else {
+      p = { grassA: sp.grassA, grassB: sp.grassB, speckA: sp.speckA, speckB: sp.speckB, detail: sp.detail,
+        plantDark: sp.plantDark, plantMid: sp.plantMid, plantLight: sp.plantLight, bloom: sp.bloom,
+        waterBase: WATER_BASE, waterDeep: WATER_DEEP, waterLite: WATER_LITE, waterHi: WATER_HI };
+    }
+    BIOME_PAL_CACHE[key] = p;
+    return p;
+  }
 
   const canvas = $('world');
   const ctx = canvas.getContext('2d');
@@ -1543,9 +2321,368 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     hover: null, painting: false, lastPaintKey: '', strokeFood: 0, strokeRock: 0,
     simAcc: 0, lastFrame: performance.now(), lastUi: 0, lastCharts: 0,
     logRev: -1, sampleRev: -1, effects: [], waterIdx: [], live: null,
-    cache: null, cacheKey: '', chartDirty: true, pendingChartFrame: 0
+    cache: null, cacheKey: '', chartDirty: true, pendingChartFrame: 0,
+    lastSave: 0, savedTick: -1, lastStream: 0, brushSize: 2,
+    overlay: 'none', overlayGene: 'speed',
+    ready: true, workerMode: false, pendingTool: 0, endStrokeAfterPending: false, lastToolSeq: 0,
+    savePending: false, lastViewKey: '', lastViewSent: 0
   };
   let sim = null;
+  // ---------- Simulations-Worker & Render-Snapshot ----------
+  function pixelWorkerMain() {
+    let wsim = null;
+    let lastEventRev = -1, lastSampleRev = -1, lastGenealogyRev = -1, lastEditsRev = -1;
+    const lastChunkRev = new Map();
+    function resetCaches() { lastEventRev = -1; lastSampleRev = -1; lastGenealogyRev = -1; lastEditsRev = -1; lastChunkRev.clear(); }
+    function creatureSnap() {
+      const out = [];
+      for (const c of wsim.creatures) {
+        if (!c.alive) continue;
+        out.push([c.id, c.type === 'carn' ? 1 : 0, Math.round(c.x * 1000) / 1000, Math.round(c.y * 1000) / 1000, c.gen, c.age, Math.round(c.energy * 100) / 100,
+          c.cooldown, c.mode, c.targetId, c.offspring, c.kills, c.lifespan,
+          Math.round(c.g.speed * 1000) / 1000, Math.round(c.g.vision * 100) / 100, Math.round(c.g.size * 1000) / 1000,
+          Math.round(c.g.metabolism * 1000) / 1000, Math.round(c.g.fertility * 1000) / 1000, Math.round(c.g.hue * 10) / 10,
+          c.thinkTimer, c.wanderTicks, c.facing, c.alertTicks]);
+      }
+      return out;
+    }
+    function makeSnapshot(reqId, toolResult, fresh) {
+      const transfer = [], chunks = [], liveKeys = new Set();
+      const pscale = 255 / PLANT_MAX;
+      for (const ch of wsim.chunks.values()) {
+        const k = chunkKey(ch.cx, ch.cy); liveKeys.add(k);
+        const p = new Uint8Array(CHUNK * CHUNK);
+        for (let i = 0; i < p.length; i++) { const v = ch.plant[i] * pscale; p[i] = v <= 0 ? 0 : (v >= 255 ? 255 : (v | 0)); }
+        const row = { cx: ch.cx, cy: ch.cy, rev: ch.rev || 0, p };
+        transfer.push(p.buffer);
+        if (lastChunkRev.get(k) !== (ch.rev || 0)) {
+          row.t = ch.terrain.slice(0, CHUNK * CHUNK);
+          if (ch.biome) row.b = ch.biome.slice(0, CHUNK * CHUNK);
+          transfer.push(row.t.buffer);
+          if (row.b) transfer.push(row.b.buffer);
+          lastChunkRev.set(k, ch.rev || 0);
+        }
+        chunks.push(row);
+      }
+      for (const k of Array.from(lastChunkRev.keys())) if (!liveKeys.has(k)) lastChunkRev.delete(k);
+      const snap = {
+        type: 'snapshot', reqId: reqId || 0, tick: wsim.tick, seedStr: wsim.seedStr, seedNum: wsim.seedNum,
+        params: { mutRate: wsim.params.mutRate, growthMul: wsim.params.growthMul },
+        rngState: wsim.rng.getState(), nextId: wsim.nextId, maxGen: wsim.maxGen, nextGenMilestone: wsim.nextGenMilestone,
+        weather: wsim.weather, weatherUntil: wsim.weatherUntil, weatherIntensity: wsim.weatherIntensity,
+        pop: { herb: wsim.pop.herb, carn: wsim.pop.carn }, stats: wsim.stats, records: wsim.records, terrainRev: wsim.terrainRev,
+        chunkCounts: Array.from(wsim.chunkCounts.entries()), storedCount: wsim.storedChunks ? wsim.storedChunks.size : 0,
+        chunks, creatures: creatureSnap(), eventRev: wsim.eventRev, sampleRev: wsim.sampleRev,
+        genealogyRev: wsim.genealogyRev || 0, editsRev: wsim.editsRev || 0
+      };
+      if (fresh) snap.fresh = true;
+      if (lastEventRev !== wsim.eventRev) { snap.events = wsim.events; lastEventRev = wsim.eventRev; }
+      if (lastSampleRev !== wsim.sampleRev) { snap.history = wsim.history; lastSampleRev = wsim.sampleRev; }
+      if (lastGenealogyRev !== (wsim.genealogyRev || 0)) { snap.genealogy = genealogyToArray(wsim.genealogy); lastGenealogyRev = wsim.genealogyRev || 0; }
+      if (lastEditsRev !== (wsim.editsRev || 0)) { snap.edits = editsToArray(wsim.edits); lastEditsRev = wsim.editsRev || 0; }
+      if (toolResult) snap.toolResult = toolResult;
+      return { snap, transfer };
+    }
+    function postSnap(m, fresh, toolResult) {
+      if (!wsim) { self.postMessage({ type: 'snapshot', reqId: m.reqId || 0, kind: m.type, empty: true, fresh: !!fresh }); return; }
+      const built = makeSnapshot(m.reqId || 0, toolResult, fresh);
+      built.snap.kind = m.type;
+      self.postMessage(built.snap, built.transfer);
+    }
+    self.onmessage = function (ev) {
+      const m = ev.data || {};
+      try {
+        if (m.type === 'reset') { wsim = createSim(m.seed, m.options || {}); resetCaches(); postSnap(m, true); }
+        else if (m.type === 'load') { wsim = deserializeSim(m.data); resetCaches(); postSnap(m, true); }
+        else if (m.type === 'fromShare') { wsim = createSimFromShare(m.payload); resetCaches(); postSnap(m, true); }
+        else if (!wsim) { self.postMessage({ type: 'snapshot', reqId: m.reqId || 0, kind: m.type, empty: true }); }
+        else if (m.type === 'step') {
+          if (m.view) streamChunks(wsim, m.view.x0, m.view.x1, m.view.y0, m.view.y1);
+          const n = Math.max(0, Math.min(240, m.ticks | 0));
+          for (let i = 0; i < n; i++) stepSim(wsim);
+          postSnap(m, false);
+        } else if (m.type === 'view') {
+          if (m.view) streamChunks(wsim, m.view.x0, m.view.x1, m.view.y0, m.view.y1);
+          postSnap(m, false);
+        } else if (m.type === 'tool') {
+          const res = applyTool(wsim, m.tool, m.cx, m.cy, m.opts || {});
+          postSnap(m, false, { id: m.id, tool: m.tool, res });
+        } else if (m.type === 'event') { addEvent(wsim, m.cat || 'tool', m.msg); postSnap(m, false); }
+        else if (m.type === 'params') { wsim.params.mutRate = Number(m.mutRate); wsim.params.growthMul = Number(m.growthMul); }
+        else if (m.type === 'save') {
+          const data = serializeSim(wsim);
+          self.postMessage({ type: 'saveData', reqId: m.reqId || 0, manual: !!m.manual, json: JSON.stringify(data), tick: wsim.tick, seedStr: wsim.seedStr });
+        } else if (m.type === 'share') {
+          self.postMessage({ type: 'shareData', reqId: m.reqId || 0, payload: buildSharePayload(wsim, m.camInfo) });
+        }
+      } catch (err) {
+        self.postMessage({ type: 'workerError', reqId: m.reqId || 0, message: String(err && err.message ? err.message : err) });
+      }
+    };
+  }
+  function makeMirrorSim(seedStr) {
+    return {
+      seedStr, seedNum: hashString(seedStr), tick: 0,
+      params: { mutRate: 0.12, growthMul: 1 },
+      chunks: new Map(), storedChunks: new Map(), _storedCount: 0, gridBuckets: new Map(), chunkCounts: new Map(), edits: new Map(),
+      creatures: [], byId: new Map(), genealogy: new Map(), genealogyRev: 0, editsRev: 0, nextId: 1,
+      rng: { getState() { return 0; }, setState() {} },
+      events: [], eventRev: -1, history: [], sampleRev: -1, pop: { herb: 0, carn: 0 },
+      maxGen: 0, nextGenMilestone: 5, records: { herb: 0, carn: 0 },
+      stats: { born: 0, pred: 0, starve: 0, old: 0, meteor: 0, born_herb: 0, born_carn: 0, starve_herb: 0, starve_carn: 0, old_herb: 0, old_carn: 0 },
+      terrainRev: 0, daylight: 1, season: 0, timeInfo: null,
+      weather: 0, weatherUntil: 0, weatherIntensity: 0.7
+    };
+  }
+  function applyWorkerSnapshot(m) {
+    if (!m || m.empty) return;
+    if (m.fresh || !sim || sim.seedStr !== m.seedStr) sim = makeMirrorSim(m.seedStr);
+    sim.tick = m.tick; sim.params = { mutRate: m.params.mutRate, growthMul: m.params.growthMul };
+    if (sim.rng && sim.rng.setState) sim.rng.setState(m.rngState); else sim.rng = { getState() { return m.rngState; }, setState() {} };
+    sim.nextId = m.nextId; sim.maxGen = m.maxGen; sim.nextGenMilestone = m.nextGenMilestone;
+    sim.weather = m.weather; sim.weatherUntil = m.weatherUntil; sim.weatherIntensity = m.weatherIntensity;
+    sim.pop = m.pop; sim.stats = m.stats; sim.records = m.records; sim.terrainRev = m.terrainRev;
+    sim.chunkCounts = new Map(m.chunkCounts || []);
+    sim._storedCount = m.storedCount || 0;
+    sim.eventRev = m.eventRev; sim.sampleRev = m.sampleRev; sim.genealogyRev = m.genealogyRev; sim.editsRev = m.editsRev;
+    if (m.events) sim.events = m.events;
+    if (m.history) sim.history = m.history;
+    if (m.genealogy) sim.genealogy = genealogyFromArray(m.genealogy);
+    if (m.edits) sim.edits = editsFromArray(m.edits);
+    const seen = new Set(), pscale = PLANT_MAX / 255;
+    for (const row of (m.chunks || [])) {
+      const k = chunkKey(row.cx, row.cy); seen.add(k);
+      let ch = sim.chunks.get(k);
+      if (!ch) { ch = { cx: row.cx, cy: row.cy, terrain: new Uint8Array(CHUNK * CHUNK), biome: new Uint8Array(CHUNK * CHUNK), plant: new Float32Array(CHUNK * CHUNK), grass: new Int32Array(0), waterCells: [], rev: -1 }; sim.chunks.set(k, ch); }
+      ch.rev = row.rev;
+      if (row.t) { ch.terrain = row.t; if (row.b) ch.biome = row.b; rebuildChunkDerived(ch); }
+      if (row.p) { const pl = ch.plant, src = row.p; for (let i = 0; i < pl.length; i++) pl[i] = src[i] * pscale; }
+    }
+    for (const k of Array.from(sim.chunks.keys())) if (!seen.has(k)) sim.chunks.delete(k);
+    const aliveIds = new Set();
+    for (const row of (m.creatures || [])) {
+      const id = row[0]; aliveIds.add(id);
+      let c = sim.byId.get(id);
+      if (!c) {
+        c = { id, type: row[1] ? 'carn' : 'herb', alive: true, x: 0, y: 0, g: { speed: 1, vision: 8, size: 1, metabolism: 1, fertility: 0.6, hue: 98 }, gen: 0, age: 0, lifespan: 1000, energy: 0, cooldown: 0, attackCd: 0, thinkTimer: 0, moveAcc: 0, mode: 'wander', targetId: 0, tx: 0, ty: 0, hx: 0.7071, hy: 0.7071, wanderTicks: 0, fx: 0, fy: 0, facing: 1, alertTicks: 0, blocked: 0, ignoreId: 0, ignoreTicks: 0, offspring: 0, kills: 0, _rgb: null, _path: null };
+        sim.byId.set(id, c); sim.creatures.push(c);
+      }
+      c.alive = true; c.type = row[1] ? 'carn' : 'herb'; c.x = row[2]; c.y = row[3]; c.gen = row[4]; c.age = row[5]; c.energy = row[6];
+      c.cooldown = row[7]; c.mode = row[8]; c.targetId = row[9]; c.offspring = row[10]; c.kills = row[11]; c.lifespan = row[12];
+      c.g.speed = row[13]; c.g.vision = row[14]; c.g.size = row[15]; c.g.metabolism = row[16]; c.g.fertility = row[17]; c.g.hue = row[18];
+      c.thinkTimer = row[19]; c.wanderTicks = row[20]; c.facing = row[21]; c.alertTicks = row[22];
+      deriveCreature(c);
+    }
+    for (const c of sim.creatures) if (c.alive && !aliveIds.has(c.id)) { c.alive = false; c.deathCause = 'worker'; }
+    if (sim.creatures.length > 900) sim.creatures = sim.creatures.filter((c) => c.alive || c === ui.selected);
+    sim.timeInfo = timeInfo(sim.tick); sim.daylight = sim.timeInfo.daylight; sim.season = sim.timeInfo.season;
+  }
+  const WORKER = { worker: null, failed: false, reqSeq: 1, reqs: new Map(), busySteps: 0, saveCache: null, epoch: 0 };
+  function onWorkerMsg(ev) {
+    const m = ev.data || {};
+    if (m.type === 'workerError') {
+      const r = WORKER.reqs.get(m.reqId);
+      if (r) { WORKER.reqs.delete(m.reqId); r.reject(new Error(m.message || 'Worker-Fehler')); }
+      return;
+    }
+    if (m.type === 'snapshot') {
+      if (m.kind === 'step') WORKER.busySteps = Math.max(0, WORKER.busySteps - 1);
+      if (!m.empty) applyWorkerSnapshot(m);
+      else if (m.fresh) sim = makeMirrorSim($('seedInput').value || DEFAULT_SEED);
+      const r = m.reqId && WORKER.reqs.get(m.reqId);
+      if (r) { WORKER.reqs.delete(m.reqId); r.resolve(m); }
+      return;
+    }
+    const r = m.reqId && WORKER.reqs.get(m.reqId);
+    if (r) { WORKER.reqs.delete(m.reqId); r.resolve(m); }
+  }
+  function onWorkerError(ev) {
+    const err = new Error(ev && ev.message ? ev.message : 'Worker-Fehler');
+    WORKER.failed = true;
+    for (const [, r] of WORKER.reqs) r.reject(err);
+    WORKER.reqs.clear(); WORKER.busySteps = 0;
+    if (WORKER.worker) { try { WORKER.worker.terminate(); } catch (_) { /* optional */ } WORKER.worker = null; }
+    if (ui.workerMode && ui.ready) {
+      ui.workerMode = false; ui.ready = false;
+      setSaveStatus('Worker nicht verfügbar – Simulation läuft im Hauptthread.', 'err');
+      try { startRunMain(sim ? sim.seedStr : ($('seedInput').value || DEFAULT_SEED), false, { loadSave: true }); } catch (_) { /* optional */ }
+    }
+  }
+  function ensureWorker() {
+    if (WORKER.worker) return true;
+    if (WORKER.failed || typeof Worker === 'undefined' || typeof Blob === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL) return false;
+    try {
+      const src = (document.getElementById('gameScript') || {}).textContent || '';
+      const idx = src.indexOf('/* CORE-ONLY-END */');
+      if (idx < 0) { WORKER.failed = true; return false; }
+      const full = src.slice(0, idx) + '\n(' + pixelWorkerMain.toString() + ')();\n})();';
+      const blob = new Blob([full], { type: 'text/javascript' });
+      const w = new Worker(URL.createObjectURL(blob));
+      w.onmessage = onWorkerMsg;
+      w.onerror = onWorkerError;
+      WORKER.worker = w;
+      return true;
+    } catch (_) { WORKER.failed = true; WORKER.worker = null; return false; }
+  }
+  function workerCall(msg) {
+    if (!WORKER.worker) return Promise.reject(new Error('Kein Worker'));
+    return new Promise((resolve, reject) => {
+      const reqId = WORKER.reqSeq++;
+      msg.reqId = reqId;
+      WORKER.reqs.set(reqId, { resolve, reject });
+      try { WORKER.worker.postMessage(msg); } catch (err) { WORKER.reqs.delete(reqId); reject(err); }
+    });
+  }
+  function currentViewBounds() {
+    const cw = cam.vw, chh = cam.vh, invScale = 1 / cam.scale;
+    return { x0: Math.floor((-cam.x) * invScale / CELL_PX) - 1, x1: Math.ceil((cw - cam.x) * invScale / CELL_PX) + 1, y0: Math.floor((-cam.y) * invScale / CELL_PX) - 1, y1: Math.ceil((chh - cam.y) * invScale / CELL_PX) + 1 };
+  }
+  function maybeSendView(now) {
+    if (!ui.workerMode || !WORKER.worker || !ui.ready) return;
+    const v = currentViewBounds(), key = v.x0 + ',' + v.x1 + ',' + v.y0 + ',' + v.y1;
+    if (key === ui.lastViewKey || now - ui.lastViewSent < 260) return;
+    ui.lastViewKey = key; ui.lastViewSent = now;
+    workerCall({ type: 'view', view: v }).catch(() => { /* optional */ });
+  }
+
+  const SAVE_PREFIX = 'pixellife.world.v1:';
+  const LAST_SEED_KEY = 'pixellife.lastSeed.v1';
+  function saveKey(seedStr) { return SAVE_PREFIX + seedStr; }
+  function setSaveStatus(text, kind) {
+    const el = $('saveStatus');
+    if (!el) return;
+    el.textContent = text;
+    el.classList.toggle('save-ok', kind === 'ok');
+    el.classList.toggle('save-err', kind === 'err');
+  }
+  function storeSaveJson(seedStr, tick, json, manual) {
+    try {
+      localStorage.setItem(saveKey(seedStr), json);
+      try { localStorage.setItem(LAST_SEED_KEY, seedStr); } catch (_) { /* optional */ }
+      ui.savedTick = tick;
+      const t = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+      setSaveStatus((manual ? 'Gespeichert' : 'Automatisch gespeichert') + ' · ' + t, 'ok');
+      return true;
+    } catch (err) {
+      setSaveStatus('Speichern fehlgeschlagen: ' + (err && err.message ? err.message : 'Browser-Speicher nicht verfügbar'), 'err');
+      return false;
+    }
+  }
+  function saveWorld(manual) {
+    if (!sim) return false;
+    if (ui.workerMode && WORKER.worker) {
+      if (WORKER.savePending) { if (manual) setSaveStatus('Speicherung läuft bereits …'); return false; }
+      WORKER.savePending = true;
+      const saveEpoch = WORKER.epoch;
+      workerCall({ type: 'save', manual: !!manual }).then((m) => {
+        if (WORKER.epoch !== saveEpoch) return;
+        WORKER.saveCache = { seedStr: m.seedStr, tick: m.tick, json: m.json };
+        storeSaveJson(m.seedStr, m.tick, m.json, manual);
+      }).catch((err) => {
+        setSaveStatus('Speichern fehlgeschlagen: ' + (err && err.message ? err.message : 'Fehler'), 'err');
+      }).finally(() => { WORKER.savePending = false; });
+      return true;
+    }
+    try {
+      const data = serializeSim(sim);
+      return storeSaveJson(sim.seedStr, data.tick, JSON.stringify(data), manual);
+    } catch (err) {
+      setSaveStatus('Speichern fehlgeschlagen: ' + (err && err.message ? err.message : 'Browser-Speicher nicht verfügbar'), 'err');
+      return false;
+    }
+  }
+  function emergencySave() {
+    if (!sim || sim.tick === ui.savedTick) return;
+    if (!ui.workerMode) { saveWorld(false); return; }
+    if (WORKER.saveCache && WORKER.saveCache.seedStr === sim.seedStr) {
+      try { localStorage.setItem(saveKey(WORKER.saveCache.seedStr), WORKER.saveCache.json); ui.savedTick = WORKER.saveCache.tick; } catch (_) { /* optional */ }
+    }
+    if (WORKER.worker) { try { WORKER.worker.postMessage({ type: 'save', reqId: 0, manual: false }); } catch (_) { /* optional */ } }
+  }
+  function hasSavedWorld(seedStr) {
+    try { const raw = localStorage.getItem(saveKey(seedStr)); if (!raw) return false; const d = JSON.parse(raw); return !!(d && d.seedStr === seedStr); } catch (_) { return false; }
+  }
+  function loadSimFromStorage(seedStr) {
+    try {
+      const raw = localStorage.getItem(saveKey(seedStr));
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      if (!data || data.seedStr !== seedStr) return null;
+      return deserializeSim(data);
+    } catch (_) { return null; }
+  }
+  function deleteSave(seedStr) { try { localStorage.removeItem(saveKey(seedStr)); } catch (_) { /* optional */ } }
+  // ---------- Teilbare Links ----------
+  function setShareStatus(text, kind) {
+    const el = $('shareStatus');
+    if (!el) return;
+    el.textContent = text;
+    el.classList.toggle('save-ok', kind === 'ok');
+    el.classList.toggle('save-err', kind === 'err');
+  }
+  function bytesToB64Url(u8) { return bytesToB64(u8).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, ''); }
+  function b64UrlToBytes(s) {
+    let t = String(s).replace(/-/g, '+').replace(/_/g, '/');
+    while (t.length % 4) t += '=';
+    return b64ToBytes(t);
+  }
+  async function encodeSharePayload(payload) {
+    const bytes = new TextEncoder().encode(JSON.stringify(payload));
+    if (typeof CompressionStream !== 'undefined') {
+      try {
+        const cs = new CompressionStream('deflate-raw');
+        const readDone = new Response(cs.readable).arrayBuffer();
+        const writer = cs.writable.getWriter();
+        await writer.write(bytes); await writer.close();
+        const buf = await readDone;
+        return 'z' + bytesToB64Url(new Uint8Array(buf));
+      } catch (_) { /* Fallback ohne Kompression */ }
+    }
+    return 'p' + bytesToB64Url(bytes);
+  }
+  async function decodeShareToken(token) {
+    if (!token) throw new Error('Leerer Link');
+    const mode = token[0];
+    let bytes = b64UrlToBytes(token.slice(1));
+    if (mode === 'z') {
+      if (typeof DecompressionStream === 'undefined') throw new Error('Browser unterstützt keine Kompression');
+      const ds = new DecompressionStream('deflate-raw');
+      const readDone = new Response(ds.readable).arrayBuffer();
+      const writer = ds.writable.getWriter();
+      await writer.write(bytes); await writer.close();
+      const buf = await readDone;
+      bytes = new Uint8Array(buf);
+    } else if (mode !== 'p') throw new Error('Unbekanntes Link-Format');
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  function buildSeedLink() {
+    const u = new URL(location.href);
+    u.search = ''; u.hash = '';
+    u.searchParams.set('seed', sim.seedStr);
+    return u.toString();
+  }
+  async function buildWorldLink() {
+    const f = camFocus();
+    const cx = Math.round(((f.x - cam.x) / (cam.scale * CELL_PX)) * 10) / 10;
+    const cy = Math.round(((f.y - cam.y) / (cam.scale * CELL_PX)) * 10) / 10;
+    const camInfo = [cx, cy, Math.round(cam.zoom * 100) / 100];
+    let payload;
+    if (ui.workerMode && WORKER.worker) {
+      const msg = await workerCall({ type: 'share', camInfo });
+      payload = msg.payload;
+    } else payload = buildSharePayload(sim, camInfo);
+    const token = await encodeSharePayload(payload);
+    return { url: (() => { const u = new URL(location.href); u.search = ''; u.hash = 'w=' + token; return u.toString(); })(), chars: token.length };
+  }
+  async function copyText(text) {
+    try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; } } catch (_) { /* Fallback */ }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); ta.remove(); return ok;
+    } catch (_) { return false; }
+  }
 
   // ---------- Laufsteuerung ----------
   function randomSeed() {
@@ -1559,14 +2696,38 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     }
     return out;
   }
-  function startRun(seedInput, resetParams) {
+  function startRunMain(seedInput, resetParams, opts) {
+    opts = opts || {};
+    ui.workerMode = false; ui.ready = true; ui.pendingTool = 0; ui.endStrokeAfterPending = false;
     const seedStr = String(seedInput == null ? '' : seedInput).trim() || DEFAULT_SEED;
     if (resetParams) {
       $('mutSlider').value = '12'; $('growthSlider').value = '100';
       syncSliderOutputs();
     }
-    sim = createSim(seedStr, { mutRate: Number($('mutSlider').value) / 100, growthMul: Number($('growthSlider').value) / 100 });
+    let restored = null, fromShare = false;
+    if (resetParams) deleteSave(seedStr);
+    if (opts.shared) {
+      try {
+        sim = createSimFromShare(opts.shared);
+        fromShare = true;
+      } catch (_) { sim = null; }
+    }
+    if (!sim) {
+      if (!resetParams && opts.loadSave) restored = loadSimFromStorage(seedStr);
+      sim = restored || createSim(seedStr, { mutRate: Number($('mutSlider').value) / 100, growthMul: Number($('growthSlider').value) / 100 });
+    }
+    if (restored || fromShare) {
+      $('mutSlider').value = String(Math.round(sim.params.mutRate * 100));
+      $('growthSlider').value = String(Math.round(sim.params.growthMul * 100));
+      syncSliderOutputs();
+      const t = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+      setSaveStatus((fromShare ? 'Geteilte Welt geladen · ' : 'Spielstand geladen · ') + t, 'ok');
+    } else {
+      setSaveStatus('Weltänderungen werden automatisch im Browser gespeichert.');
+    }
+    try { localStorage.setItem(LAST_SEED_KEY, sim.seedStr); } catch (_) { /* optional */ }
     $('seedInput').value = sim.seedStr;
+    ui.lastSave = performance.now(); ui.savedTick = sim.tick;
     ui.running = true; ui.speed = 1; ui.selected = null; ui.hover = null; ui.painting = false;
     cam.follow = false; cam.tween = null; drag = null; pinch = null; toolPtr = null; ptrs.clear();
     canvas.classList.remove('dragging'); lastTap = null;
@@ -1578,6 +2739,76 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     syncRunButtons();
     updateHud(); updateStats(); updateInspector(); renderLog(); drawCharts();
     closeDrawers();
+  }
+  async function startRunWorker(seedInput, resetParams, opts) {
+    opts = opts || {};
+    const seedStr = String(seedInput == null ? '' : seedInput).trim() || DEFAULT_SEED;
+    if (resetParams) {
+      $('mutSlider').value = '12'; $('growthSlider').value = '100';
+      syncSliderOutputs();
+    }
+    if (!ensureWorker()) throw new Error('Worker nicht verfügbar');
+    ui.ready = false; ui.workerMode = true; ui.pendingTool = 0; ui.endStrokeAfterPending = false;
+    ui.running = true; ui.speed = 1; ui.selected = null; ui.hover = null; ui.painting = false;
+    cam.follow = false; cam.tween = null; drag = null; pinch = null; toolPtr = null; ptrs.clear();
+    canvas.classList.remove('dragging'); lastTap = null;
+    ui.strokeFood = 0; ui.strokeRock = 0; ui.simAcc = 0; ui.effects = []; ui.savedTick = -1;
+    ui.logRev = -1; ui.sampleRev = -1; ui.lastUi = 0; ui.lastCharts = 0; ui.cache = null; ui.cacheKey = '';
+    ui.lastViewKey = ''; ui.lastViewSent = 0; ui.lastSave = performance.now();
+    WORKER.busySteps = 0; WORKER.saveCache = null; WORKER.savePending = false; WORKER.epoch = (WORKER.epoch || 0) + 1;
+    setTool('select');
+    cam.zoom = 1; camApplyBase(false);
+    syncFollowUI(); syncRunButtons();
+    setSaveStatus('Welt wird geladen …');
+    closeDrawers();
+    let msg;
+    if (opts.shared) {
+      msg = { type: 'fromShare', payload: opts.shared };
+    } else {
+      let data = null;
+      if (!resetParams && opts.loadSave) {
+        try { const raw = localStorage.getItem(saveKey(seedStr)); if (raw) { const d = JSON.parse(raw); if (d && d.seedStr === seedStr) data = d; } } catch (_) { /* optional */ }
+      }
+      if (data) msg = { type: 'load', data };
+      else {
+        if (resetParams) deleteSave(seedStr);
+        msg = { type: 'reset', seed: seedStr, options: { mutRate: Number($('mutSlider').value) / 100, growthMul: Number($('growthSlider').value) / 100 } };
+      }
+    }
+    try { localStorage.setItem(LAST_SEED_KEY, seedStr); } catch (_) { /* optional */ }
+    $('seedInput').value = seedStr;
+    const snap = await workerCall(msg);
+    if (!sim) throw new Error('Keine Weltdaten erhalten');
+    $('mutSlider').value = String(Math.round(sim.params.mutRate * 100));
+    $('growthSlider').value = String(Math.round(sim.params.growthMul * 100));
+    syncSliderOutputs();
+    const fromShare = msg.type === 'fromShare', loaded = msg.type === 'load';
+    if (fromShare || loaded) {
+      const t = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+      setSaveStatus((fromShare ? 'Geteilte Welt geladen · ' : 'Spielstand geladen · ') + t, 'ok');
+    } else {
+      setSaveStatus('Weltänderungen werden automatisch im Browser gespeichert.');
+    }
+    ui.savedTick = sim.tick; ui.lastSave = performance.now(); ui.simAcc = 0; ui.lastFrame = performance.now();
+    ui.running = true; ui.ready = true;
+    syncRunButtons(); syncFollowUI();
+    updateHud(); updateStats(); updateInspector(); renderLog(); drawCharts();
+    return snap;
+  }
+  async function startRun(seedInput, resetParams, opts) {
+    opts = opts || {};
+    if (ensureWorker()) {
+      try { await startRunWorker(seedInput, resetParams, opts); return true; }
+      catch (_) {
+        WORKER.failed = true;
+        for (const [, r] of WORKER.reqs) r.reject(new Error('Worker abgebrochen'));
+        WORKER.reqs.clear(); WORKER.busySteps = 0;
+        if (WORKER.worker) { try { WORKER.worker.terminate(); } catch (__) { /* optional */ } WORKER.worker = null; }
+        ui.workerMode = false; ui.ready = false;
+      }
+    }
+    startRunMain(seedInput, resetParams, opts);
+    return false;
   }
   function syncRunButtons() {
     const bp = $('btnPause');
@@ -1603,20 +2834,34 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   function syncSliderOutputs() {
     const m = Number($('mutSlider').value), g = Number($('growthSlider').value);
     $('mutOut').textContent = m + ' %'; $('growthOut').textContent = (g / 100).toFixed(2) + '×';
+    const b = $('brushSlider');
+    if (b) { ui.brushSize = clamp(Math.round(Number(b.value) || 2), 1, 5); $('brushOut').textContent = String(ui.brushSize); }
   }
   function applyParams() {
     if (!sim) return;
     sim.params.mutRate = Number($('mutSlider').value) / 100;
     sim.params.growthMul = Number($('growthSlider').value) / 100;
     syncSliderOutputs();
+    if (ui.workerMode && WORKER.worker) { try { WORKER.worker.postMessage({ type: 'params', mutRate: sim.params.mutRate, growthMul: sim.params.growthMul }); } catch (_) { /* optional */ } }
   }
 
   // ---------- Werkzeuge ----------
+  let hintResetTimer = 0;
+  function flashToolHint(text) {
+    const el = $('toolHint'); if (!el) return;
+    el.textContent = text;
+    clearTimeout(hintResetTimer);
+    hintResetTimer = setTimeout(() => {
+      const info = TOOL_INFO[ui.tool];
+      if (info) el.textContent = info[1];
+    }, 2000);
+  }
   function setTool(tool) {
     ui.tool = tool;
     document.querySelectorAll('.tool-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tool === tool)));
     const info = TOOL_INFO[tool];
     $('toolLabel').textContent = info[0]; $('toolHint').textContent = info[1];
+    clearTimeout(hintResetTimer);
     canvas.style.cursor = tool === 'select' ? 'grab' : 'crosshair';
   }
   function eventPos(e) {
@@ -1641,19 +2886,42 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   function addImpactFx(x, y) { ui.effects.push({ x, y, start: performance.now() }); if (ui.effects.length > 6) ui.effects.shift(); }
   function handleToolAt(p) {
     const tool = ui.tool;
+    if (ui.workerMode && WORKER.worker) {
+      const opts = (tool === 'feed' || tool === 'rock' || tool === 'water' || tool === 'meadow') ? { radius: ui.brushSize } : {};
+      const id = ++ui.lastToolSeq; ui.pendingTool++;
+      workerCall({ type: 'tool', id, tool, cx: p.cx, cy: p.cy, opts }).then((snap) => {
+        ui.pendingTool = Math.max(0, ui.pendingTool - 1);
+        const tr = snap.toolResult;
+        if (tr) {
+          const res = tr.res || {};
+          if (res.ok) {
+            if (tool === 'feed') ui.strokeFood += res.added || 0;
+            else if (tool === 'rock' || tool === 'water' || tool === 'meadow') ui.strokeRock += res.placed || 0;
+            else if (tool === 'meteor') { addImpactFx(res.x, res.y); updateStats(); }
+            else if (tool === 'herb' || tool === 'carn') updateStats();
+          } else if (res.reason === 'capacity') flashToolHint('Chunk ist voll – mehr Pflanzen schaffen oder anderen Chunk wählen.');
+        }
+        if (ui.endStrokeAfterPending && ui.pendingTool === 0) { ui.endStrokeAfterPending = false; finalizeStrokeEvent(); }
+      }).catch(() => {
+        ui.pendingTool = Math.max(0, ui.pendingTool - 1);
+        if (ui.endStrokeAfterPending && ui.pendingTool === 0) { ui.endStrokeAfterPending = false; finalizeStrokeEvent(); }
+      });
+      return true;
+    }
     if (tool === 'feed') {
-      const res = applyTool(sim, 'feed', p.cx, p.cy);
+      const res = applyTool(sim, 'feed', p.cx, p.cy, { radius: ui.brushSize });
       if (res.ok) ui.strokeFood += res.added;
       return res.ok;
     }
-    if (tool === 'rock') {
-      const res = applyTool(sim, 'rock', p.cx, p.cy);
+    if (tool === 'rock' || tool === 'water' || tool === 'meadow') {
+      const res = applyTool(sim, tool, p.cx, p.cy, { radius: ui.brushSize });
       if (res.ok) ui.strokeRock += res.placed;
       return res.ok;
     }
     if (tool === 'herb' || tool === 'carn') {
       const res = applyTool(sim, tool, p.cx, p.cy);
       if (res.ok) updateStats();
+      else if (res.reason === 'capacity') flashToolHint('Chunk ist voll – mehr Pflanzen schaffen oder anderen Chunk wählen.');
       return res.ok;
     }
     if (tool === 'meteor') {
@@ -1663,16 +2931,26 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     }
     return false;
   }
-  function commitStroke() {
-    if (!ui.painting) return;
-    ui.painting = false;
-    if (ui.tool === 'feed' && ui.strokeFood > 0.001) {
-      addEvent(sim, 'tool', 'Futter verteilt · +' + ui.strokeFood.toFixed(1) + ' Pflanzenmasse');
-    } else if (ui.tool === 'rock' && ui.strokeRock > 0) {
-      addEvent(sim, 'tool', 'Fels gesetzt · ' + ui.strokeRock + ' Felder');
+  function finalizeStrokeEvent() {
+    const food = ui.strokeFood, rock = ui.strokeRock, tool = ui.tool;
+    let msg = '';
+    if (tool === 'feed' && food > 0.001) msg = 'Futter verteilt · +' + food.toFixed(1) + ' Pflanzenmasse';
+    else if (tool === 'rock' && rock > 0) msg = 'Fels gesetzt · ' + rock + ' Felder';
+    else if (tool === 'water' && rock > 0) msg = 'Wasser gesetzt · ' + rock + ' Felder';
+    else if (tool === 'meadow' && rock > 0) msg = 'Wiese gesetzt · ' + rock + ' Felder';
+    if (msg) {
+      if (ui.workerMode && WORKER.worker) workerCall({ type: 'event', cat: 'tool', msg }).catch(() => { /* optional */ });
+      else addEvent(sim, 'tool', msg);
     }
     ui.strokeFood = 0; ui.strokeRock = 0; ui.lastPaintKey = '';
     updateAllNow(true);
+    saveWorld(false);
+  }
+  function commitStroke() {
+    if (!ui.painting) return;
+    ui.painting = false;
+    if (ui.workerMode && ui.pendingTool > 0) { ui.endStrokeAfterPending = true; return; }
+    finalizeStrokeEvent();
   }
 
   // ---------- Canvas-Ereignisse: Werkzeuge, Ziehen, Zoomen ----------
@@ -1756,7 +3034,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     }
     toolPtr = e.pointerId;
     if (!p.inside) return;
-    if (ui.tool === 'feed' || ui.tool === 'rock') {
+    if (ui.tool === 'feed' || ui.tool === 'rock' || ui.tool === 'water' || ui.tool === 'meadow') {
       ui.painting = true; ui.strokeFood = 0; ui.strokeRock = 0; ui.lastPaintKey = p.cx + ',' + p.cy;
     }
     handleToolAt(p);
@@ -2005,6 +3283,34 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   // ---------- Globale Bedienung ----------
   $('btnPause').addEventListener('click', togglePause);
   $('btnRestart').addEventListener('click', () => startRun($('seedInput').value, true));
+  $('btnSaveWorld').addEventListener('click', () => saveWorld(true));
+  $('btnLoadWorld').addEventListener('click', () => {
+    const seed = String($('seedInput').value || '').trim() || DEFAULT_SEED;
+    if (!hasSavedWorld(seed)) { setSaveStatus('Kein gespeicherter Spielstand für diesen Seed.', 'err'); return; }
+    startRun(seed, false, { loadSave: true });
+  });
+  $('btnCopySeedLink').addEventListener('click', async () => {
+    if (!sim) return;
+    const link = buildSeedLink();
+    const ok = await copyText(link);
+    setShareStatus(ok ? 'Seed-Link kopiert · ' + link : 'Kopieren nicht erlaubt · ' + link, ok ? 'ok' : 'err');
+  });
+  $('btnCopyWorldLink').addEventListener('click', async () => {
+    if (!sim) return;
+    try {
+      const res = await buildWorldLink();
+      if (res.url.length > 16000) {
+        const seedLink = buildSeedLink();
+        await copyText(seedLink);
+        setShareStatus('Welt-Link zu groß (' + res.chars + ' Zeichen) – Seed-Link kopiert.', 'err');
+        return;
+      }
+      const ok = await copyText(res.url);
+      setShareStatus(ok ? 'Welt-Link kopiert · ' + res.chars + ' Zeichen' : 'Kopieren nicht erlaubt · ' + res.url, ok ? 'ok' : 'err');
+    } catch (err) {
+      setShareStatus('Welt-Link fehlgeschlagen: ' + (err && err.message ? err.message : 'Fehler'), 'err');
+    }
+  });
   $('btnRandomSeed').addEventListener('click', () => { $('seedInput').value = randomSeed(); startRun($('seedInput').value, true); });
   $('seedInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); startRun($('seedInput').value, true); } });
   document.querySelectorAll('.seg-btn[data-speed]').forEach((b) => b.addEventListener('click', () => setSpeed(Number(b.dataset.speed))));
@@ -2014,10 +3320,22 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     document.querySelectorAll('.mini-seg button[data-gene-species]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.geneSpecies === ui.geneSpecies)));
     $('geneCard').classList.toggle('herb-mode', ui.geneSpecies === 'herb');
     $('geneCard').classList.toggle('carn-mode', ui.geneSpecies === 'carn');
-    drawCharts();
+    drawCharts(); syncOverlayUI();
   }));
+  document.querySelectorAll('#overlaySeg button[data-overlay]').forEach((b) => b.addEventListener('click', () => {
+    ui.overlay = b.dataset.overlay;
+    syncOverlayUI();
+  }));
+  $('overlayGene').addEventListener('change', () => {
+    ui.overlayGene = $('overlayGene').value;
+    syncOverlayUI();
+  });
   $('mutSlider').addEventListener('input', applyParams);
   $('growthSlider').addEventListener('input', applyParams);
+  $('brushSlider').addEventListener('input', () => {
+    ui.brushSize = clamp(Math.round(Number($('brushSlider').value) || 2), 1, 5);
+    $('brushOut').textContent = String(ui.brushSize);
+  });
   document.querySelectorAll('.menu-btn[data-drawer]').forEach((b) => b.addEventListener('click', () => toggleDrawer(b.dataset.drawer)));
   document.querySelectorAll('[data-drawer-close]').forEach((b) => b.addEventListener('click', closeDrawers));
   $('btnRotateContinue').addEventListener('click', () => document.documentElement.classList.add('allow-portrait'));
@@ -2029,6 +3347,21 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   $('btnInsClose').addEventListener('click', () => {
     ui.selected = null; stopFollow(); updateInspector();
     if (activeDrawer === 'kreatur') closeDrawers();
+  });
+  $('insCard').addEventListener('click', (e) => {
+    const b = e.target && e.target.closest ? e.target.closest('button[data-pick-id]') : null;
+    if (!b || !sim) return;
+    const id = Number(b.dataset.pickId);
+    let c = sim.byId.get(id);
+    if (!c && sim.genealogy && sim.genealogy.get(id)) {
+      const n = sim.genealogy.get(id);
+      c = { id, type: n.type, alive: false, x: 0, y: 0, g: { speed: 1, vision: 8, size: 1, metabolism: 1, fertility: 0.6, hue: n.type === 'carn' ? 4 : 98 }, gen: n.gen, age: 0, lifespan: 1, energy: 0, cooldown: 0, kills: 0, offspring: n.ch ? n.ch.length : 0, mode: 'wander', _rgb: null };
+      deriveCreature(c); sim.byId.set(id, c);
+    }
+    if (!c) return;
+    ui.selected = c;
+    if (c.alive) startFollow(c, true); else stopFollow();
+    updateInspector();
   });
   window.addEventListener('keydown', (e) => {
     const tag = (e.target && e.target.tagName ? e.target.tagName : '').toLowerCase();
@@ -2054,6 +3387,8 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     }
   });
   window.addEventListener('resize', () => { updateDrawerInset(); camApplyBase(true); scheduleCharts(); });
+  window.addEventListener('pagehide', emergencySave);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) emergencySave(); });
   if (window.ResizeObserver) {
     const ro = new ResizeObserver(() => scheduleCharts());
     ro.observe(popChart); ro.observe(geneChart);
@@ -2063,6 +3398,25 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   function scheduleCharts() {
     if (ui.pendingChartFrame) return;
     ui.pendingChartFrame = requestAnimationFrame(() => { ui.pendingChartFrame = 0; drawCharts(); });
+  }
+  function overlayLabel() {
+    if (ui.overlay === 'population') return 'Bevölkerung';
+    if (ui.overlay === 'plants') return 'Pflanzen';
+    if (ui.overlay === 'genes') {
+      const gi = GENE_VIEW.find((g) => g.key === ui.overlayGene);
+      return 'Merkmale: ' + (gi ? gi.label : ui.overlayGene) + ' · ' + (ui.geneSpecies === 'herb' ? 'Pflanzenfresser' : 'Raubtiere');
+    }
+    return 'Aus';
+  }
+  function syncOverlayUI() {
+    document.querySelectorAll('#overlaySeg button[data-overlay]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.overlay === ui.overlay)));
+    const row = $('overlayGeneRow');
+    if (row) row.hidden = ui.overlay !== 'genes';
+    const sel = $('overlayGene'); if (sel) sel.value = ui.overlayGene;
+    const label = overlayLabel();
+    const info = $('overlayInfo'); if (info) info.textContent = label;
+    const chip = $('overlayLegendChip');
+    if (chip) { chip.hidden = ui.overlay === 'none'; $('overlayLegend').textContent = 'Overlay: ' + label; }
   }
 
   // ---------- HUD & Kennzahlen ----------
@@ -2078,6 +3432,16 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     const timeTxt = 'Tag ' + ti.day + ' · ' + SEASON_NAMES[ti.season] + ' · ' + clockString(ti);
     $('hudTime').textContent = timeTxt;
     $('hudTimeChip').className = 'hud-chip season-' + SEASON_CLASS[ti.season] + (ti.darkness > 0.5 ? ' night' : '');
+    const fcx = (cam.vw / 2 - cam.x) / (cam.scale * CELL_PX), fcy = (cam.vh / 2 - cam.y) / (cam.scale * CELL_PX);
+    const bi = biomeAt(sim, fcx, fcy);
+    $('hudBiome').textContent = BIOME_NAMES[bi];
+    $('hudBiomeChip').className = 'hud-chip biome-' + BIOME_CLASS[bi];
+    const wi = sim.weather || 0;
+    $('hudWeather').textContent = WEATHER_NAMES[wi];
+    $('hudWeatherChip').className = 'hud-chip weather-' + WEATHER_CLASS[wi];
+    const meta = $('worldMeta');
+    const storedCount = sim._storedCount !== undefined ? sim._storedCount : (sim.storedChunks ? sim.storedChunks.size : 0);
+    if (meta) meta.textContent = 'Unendliche Welt · ' + sim.chunks.size + ' Chunks geladen · ' + storedCount + ' gespeichert · 16×16 Felder' + (ui.workerMode ? ' · Worker' : '');
     updateHudRun();
   }
   function updateStats() {
@@ -2097,6 +3461,58 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
 
   // ---------- Inspektor ----------
   const MODE_LABEL = { flee: ['Flieht', 'hot'], forage: ['Frisst', 'life'], hunt: ['Jagt Beute', 'hot'], mate: ['Sucht Partner', 'amber'], wander: ['Streift umher', ''] };
+  const MUT_LABEL = { speed: 'Tempo', vision: 'Sicht', size: 'Größe', metabolism: 'Stoffwechsel', fertility: 'Fruchtbarkeit', hue: 'Farbe' };
+  function famChip(id) {
+    const g = sim && sim.genealogy; const n = g && g.get(id); if (!n) return null;
+    const live = !!(sim.byId.get(id) && sim.byId.get(id).alive);
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'fam-chip ' + (n.type === 'carn' ? 'carn' : 'herb'); b.dataset.pickId = String(id);
+    b.textContent = '#' + id + (live ? '' : ' †');
+    b.title = (SPECIES[n.type] ? SPECIES[n.type].name : '') + ' · Gen ' + n.gen + (live ? ' · lebt' : ' · verstorben');
+    return b;
+  }
+  function formatMutation(m) {
+    const key = m[0], from = Number(m[1]) || 0, to = Number(m[2]) || 0;
+    if (key === 'hue') return 'Farbe ' + Math.round(from) + '° → ' + Math.round(to) + '°';
+    const d = to - from;
+    return (MUT_LABEL[key] || key) + ' ' + (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(2);
+  }
+  function fillFamily(c) {
+    const line = $('insLine'), parents = $('insParents'), kids = $('insChildren'), muts = $('insMutations'), mutsRow = $('insMutsRow');
+    if (!line || !sim) return;
+    parents.textContent = ''; kids.textContent = ''; muts.textContent = '';
+    const lin = getLineage(sim, c.id);
+    if (!lin) {
+      line.textContent = 'Keine Daten';
+      const sp = document.createElement('span'); sp.className = 'fam-none'; sp.textContent = '–'; parents.appendChild(sp);
+      const sk = document.createElement('span'); sk.className = 'fam-none'; sk.textContent = '–'; kids.appendChild(sk);
+      mutsRow.hidden = true; return;
+    }
+    const node = lin.node;
+    let txt = node.p ? 'Gen ' + node.gen + ' · Eltern #' + node.p[0] + ' × #' + node.p[1] : 'Gründer · Gen ' + node.gen;
+    if (node.d !== null && node.d !== undefined) txt += ' · † Tag ' + timeInfo(node.d).day;
+    line.textContent = txt;
+    if (node.p && node.p.length) {
+      let shown = 0;
+      for (const pid of node.p) { const chip = famChip(pid); if (chip) { parents.appendChild(chip); shown++; } }
+      if (!shown) { const sp = document.createElement('span'); sp.className = 'fam-none'; sp.textContent = 'Nicht protokolliert'; parents.appendChild(sp); }
+    } else {
+      const sp = document.createElement('span'); sp.className = 'fam-none'; sp.textContent = 'Gründer (keine Eltern)'; parents.appendChild(sp);
+    }
+    if (!lin.children.length) {
+      const sp = document.createElement('span'); sp.className = 'fam-none'; sp.textContent = 'Noch keine'; kids.appendChild(sp);
+    } else {
+      const shown = lin.children.slice(-8);
+      for (const n of shown) { const chip = famChip(n.id); if (chip) kids.appendChild(chip); }
+      if (lin.children.length > 8) { const more = document.createElement('span'); more.className = 'fam-more'; more.textContent = '+' + (lin.children.length - 8) + ' weitere'; kids.appendChild(more); }
+    }
+    const list = node.m || [];
+    if (list.length) {
+      mutsRow.hidden = false;
+      for (const m of list.slice(0, 6)) { if (!Array.isArray(m)) continue; const chip = document.createElement('span'); chip.className = 'fam-mut'; chip.textContent = formatMutation(m); muts.appendChild(chip); }
+      if (list.length > 6) { const more = document.createElement('span'); more.className = 'fam-more'; more.textContent = '+' + (list.length - 6); muts.appendChild(more); }
+    } else mutsRow.hidden = true;
+  }
   function updateInspector() {
     const c = ui.selected;
     inspectorPanel.classList.toggle('has-sel', !!c);
@@ -2131,6 +3547,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     $('insExtraCell').style.display = herb ? 'none' : '';
     meta.style.gridTemplateColumns = herb ? 'repeat(3,minmax(0,1fr))' : 'repeat(4,minmax(0,1fr))';
     $('insKills').textContent = String(c.kills);
+    fillFamily(c);
     for (const gi of GENE_VIEW) {
       const v = c.g[gi.key], lim = GENE_LIMITS[gi.key];
       $('gval-' + gi.key).textContent = gi.fmt(v);
@@ -2279,16 +3696,16 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   }
 
   // ---------- Welt zeichnen ----------
-  function drawCellTerrain(g, cx, cy, pal, season, seed) {
-    const t = terrainAt(sim, cx, cy);
+  function drawCellTerrain(g, cx, cy, season, seed, biome, t) {
+    const pal = getBiomePal(biome, season);
     const px = cx * CELL_PX, py = cy * CELL_PX;
     if (t === WATER) {
-      g.fillStyle = WATER_BASE; g.fillRect(px, py, 4, 4);
+      g.fillStyle = pal.waterBase; g.fillRect(px, py, 4, 4);
       const h = ihash(cx, cy, seed + 7);
-      g.fillStyle = WATER_DEEP;
+      g.fillStyle = pal.waterDeep;
       if ((cx + cy) % 2 === 0) g.fillRect(px + ((h * 3) | 0), py + 3, 2, 1);
-      if (h > 0.55) { g.fillStyle = WATER_LITE; g.fillRect(px + ((h * 2.2) | 0), py + 1, 2, 1); }
-      if (h > 0.86) { g.fillStyle = WATER_HI; g.fillRect(px + 1, py + 1, 1, 1); }
+      if (h > 0.55) { g.fillStyle = pal.waterLite; g.fillRect(px + ((h * 2.2) | 0), py + 1, 2, 1); }
+      if (h > 0.86) { g.fillStyle = pal.waterHi; g.fillRect(px + 1, py + 1, 1, 1); }
     } else if (t === ROCK) {
       g.fillStyle = ROCK_BASE; g.fillRect(px, py, 4, 4);
       const h = ihash(cx, cy, seed + 23);
@@ -2315,6 +3732,27 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     }
   }
 
+  function drawPlantCell(g, cx, cy, pal, p) {
+    const x = cx * CELL_PX, y = cy * CELL_PX;
+    const h = (cx * 73 + cy * 19) & 3;
+    const bx = x + 1 + (h & 1);
+    if (p > 0.12) {
+      const len = p < 0.75 ? 1 : (p < 1.8 ? 2 : 3);
+      g.fillStyle = pal.plantDark; g.fillRect(bx, y + 4 - len, 1, len);
+      if (p > 1.7) g.fillRect(bx + (h & 1 ? 1 : -1), y + 3, 1, 2);
+    }
+    if (p > 0.45) {
+      const len = p < 1.0 ? 1 : (p < 2.2 ? 2 : 3);
+      g.fillStyle = p > 1.5 ? pal.plantMid : pal.plantDark;
+      g.fillRect(bx, y + 4 - len, 1, len);
+      if (p > 2.5) g.fillRect(bx + (h & 1 ? 1 : -1), y + 2, 1, 1);
+    }
+    if (p > 1.6) {
+      g.fillStyle = pal.plantLight;
+      g.fillRect(bx, y + 4 - (p < 2.6 ? 2 : 3), 1, 1);
+      if (p > 3.15) { g.fillStyle = pal.bloom; g.fillRect(bx + 1, y + 1, 1, 1); }
+    }
+  }
   function drawCreature(g, c, sx, sy) {
     const s = c.g.size, rgb = c._rgb, herb = c.type === 'herb', fx = c.facing >= 0 ? 1 : -1;
     const w = herb ? clamp(Math.round(4.6 + 2.6 * s), 5, 9) : clamp(Math.round(5.6 + 2.6 * s), 6, 10);
@@ -2352,6 +3790,116 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     bgPattern = ctx.createPattern(t, 'repeat');
     return bgPattern;
   }
+  function drawWeather(c, cw, ch, dpr) {
+    if (!sim) return;
+    const w = sim.weather || 0;
+    if (!w) return;
+    const intensity = sim.weatherIntensity || 0.7, t = sim.tick, seed = sim.seedNum;
+    c.save();
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (w === WEATHER_RAIN || w === WEATHER_STORM) {
+      const storm = w === WEATHER_STORM;
+      c.fillStyle = storm ? 'rgba(18,28,62,' + (0.14 * intensity).toFixed(3) + ')' : 'rgba(30,50,90,' + (0.05 * intensity).toFixed(3) + ')';
+      c.fillRect(0, 0, cw, ch);
+      const count = Math.round((storm ? 160 : 100) * intensity);
+      c.strokeStyle = storm ? 'rgba(175,210,255,0.52)' : 'rgba(160,210,255,0.38)';
+      c.lineWidth = 1;
+      c.beginPath();
+      for (let k = 0; k < count; k++) {
+        const h1 = ihash(k, 11, seed + 301), h2 = ihash(k, 29, seed + 401);
+        const speed = 10 + (k % 7);
+        const x = ((h1 * (cw + 160) + t * 0.9) % (cw + 160)) - 80;
+        const y = ((h2 * (ch + 120) + t * speed) % (ch + 120)) - 60;
+        c.moveTo(x, y); c.lineTo(x - 3, y + 9);
+      }
+      c.stroke();
+      if (storm) {
+        const slot = Math.floor(t / 10);
+        if (ihash(slot, 71, seed + 777) > 0.90) {
+          const lx = cw * (0.15 + 0.7 * ihash(slot, 13, seed + 55));
+          c.fillStyle = 'rgba(230,240,255,0.16)'; c.fillRect(0, 0, cw, ch);
+          c.strokeStyle = 'rgba(245,250,255,0.9)'; c.lineWidth = 2;
+          c.beginPath();
+          let bx = lx, by = 0; c.moveTo(bx, by);
+          for (let seg = 1; seg <= 6; seg++) { bx += (ihash(slot * 7 + seg, 3, seed) - 0.5) * 36; by = ch * seg / 6; c.lineTo(bx, by); }
+          c.stroke();
+        }
+      }
+    } else if (w === WEATHER_SNOW) {
+      const count = Math.round(95 * intensity);
+      c.fillStyle = 'rgba(225,242,255,0.80)';
+      for (let k = 0; k < count; k++) {
+        const h1 = ihash(k, 19, seed + 501), h2 = ihash(k, 37, seed + 601);
+        const x = ((h1 * (cw + 40) + Math.sin(t * 0.018 + k) * 22 + 2000) % (cw + 40)) - 20;
+        const y = ((h2 * (ch + 40) + t * (0.45 + (k % 5) * 0.12)) % (ch + 40)) - 20;
+        const sz = (k % 7 === 0) ? 2 : 1;
+        c.fillRect(x, y, sz, sz);
+      }
+    } else if (w === WEATHER_DROUGHT) {
+      c.fillStyle = 'rgba(255,150,60,' + (0.055 * intensity).toFixed(3) + ')';
+      c.fillRect(0, 0, cw, ch);
+    }
+    c.restore();
+  }
+  function drawOverlay(c, y0, x0, x1, y1) {
+    if (!sim || ui.overlay === 'none') return;
+    const cx0 = Math.floor(x0 / CHUNK), cx1 = Math.floor(x1 / CHUNK), cy0 = Math.floor(y0 / CHUNK), cy1 = Math.floor(y1 / CHUNK);
+    const sz = CHUNK * CELL_PX;
+    if (ui.overlay === 'genes') {
+      const key = ui.overlayGene, lim = GENE_LIMITS[key] || [0, 1], targetType = ui.geneSpecies;
+      const sums = new Map();
+      for (const cr of sim.creatures) {
+        if (!cr.alive || cr.type !== targetType) continue;
+        const k = chunkKey(Math.floor(cr.x / CHUNK), Math.floor(cr.y / CHUNK));
+        const nv = clamp((cr.g[key] - lim[0]) / (lim[1] - lim[0]), 0, 1);
+        let rec = sums.get(k); if (!rec) { rec = { s: 0, n: 0 }; sums.set(k, rec); }
+        rec.s += nv; rec.n++;
+      }
+      const vals = []; let min = 1, max = 0;
+      for (let cy = cy0; cy <= cy1; cy++) for (let cx = cx0; cx <= cx1; cx++) {
+        const ch = sim.chunks.get(chunkKey(cx, cy)); if (!ch) continue;
+        const rec = sums.get(chunkKey(cx, cy)); if (!rec || !rec.n) continue;
+        const avg = rec.s / rec.n; vals.push({ ch, avg });
+        if (avg < min) min = avg; if (avg > max) max = avg;
+      }
+      const span = Math.max(0.0001, max - min);
+      for (const it of vals) {
+        const t = clamp((it.avg - min) / span, 0, 1);
+        c.fillStyle = 'hsla(' + Math.round(205 + t * 85) + ',85%,58%,' + (0.14 + 0.38 * t).toFixed(3) + ')';
+        c.fillRect(it.ch.cx * CHUNK * CELL_PX, it.ch.cy * CHUNK * CELL_PX, sz, sz);
+      }
+      return;
+    }
+    if (ui.overlay === 'population') {
+      let maxD = 1; const list = [];
+      for (let cy = cy0; cy <= cy1; cy++) for (let cx = cx0; cx <= cx1; cx++) {
+        const ch = sim.chunks.get(chunkKey(cx, cy)); if (!ch) continue;
+        const rec = (sim.chunkCounts && sim.chunkCounts.get(chunkKey(cx, cy))) || { herb: 0, carn: 0 };
+        const total = rec.herb + rec.carn; if (total > maxD) maxD = total;
+        list.push({ ch, rec, total });
+      }
+      for (const it of list) {
+        if (!it.total) continue;
+        const t = clamp(it.total / maxD, 0, 1);
+        const herbShare = clamp(it.rec.herb / Math.max(1, it.total), 0, 1);
+        c.fillStyle = 'hsla(' + Math.round(8 + herbShare * 92) + ',82%,55%,' + (0.08 + 0.44 * t).toFixed(3) + ')';
+        c.fillRect(it.ch.cx * CHUNK * CELL_PX, it.ch.cy * CHUNK * CELL_PX, sz, sz);
+      }
+      return;
+    }
+    if (ui.overlay === 'plants') {
+      for (let cy = cy0; cy <= cy1; cy++) for (let cx = cx0; cx <= cx1; cx++) {
+        const ch = sim.chunks.get(chunkKey(cx, cy)); if (!ch) continue;
+        let area = 0;
+        for (let k = 0; k < ch.grass.length; k++) area++;
+        if (!area) continue;
+        let sum = 0; for (let k = 0; k < ch.grass.length; k++) sum += ch.plant[ch.grass[k]];
+        const f = clamp(sum / (area * PLANT_MAX), 0, 1);
+        c.fillStyle = 'hsla(' + Math.round(28 + f * 86) + ',78%,50%,' + (0.06 + 0.42 * f).toFixed(3) + ')';
+        c.fillRect(ch.cx * CHUNK * CELL_PX, ch.cy * CHUNK * CELL_PX, sz, sz);
+      }
+    }
+  }
   function drawWorld(now) {
     if (!sim) return;
     const cw = cam.vw, ch = cam.vh;
@@ -2363,66 +3911,36 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     c.imageSmoothingEnabled = false;
     // Hintergrund
     c.fillStyle = ensureBgPattern() || '#060c0b';
-    c.fillRect(0, 0, cw, ch);
+    c.fillRect(0, 0, bw, bh);
     // Sichtbarer Zellbereich
     const invScale = 1 / cam.scale;
     const x0 = Math.floor((-cam.x) * invScale / CELL_PX) - 1;
     const x1 = Math.ceil((cw - cam.x) * invScale / CELL_PX) + 1;
     const y0 = Math.floor((-cam.y) * invScale / CELL_PX) - 1;
     const y1 = Math.ceil((ch - cam.y) * invScale / CELL_PX) + 1;
-    const pal = SEASON_PAL[sim.season];
+    if (!ui.workerMode && now - ui.lastStream > 180) { ui.lastStream = now; streamChunks(sim, x0, x1, y0, y1); }
     const season = sim.season, seed = sim.seedNum;
     // Welt-Transform
     c.save();
     c.setTransform(dpr * cam.scale, 0, 0, dpr * cam.scale, dpr * cam.x, dpr * cam.y);
-    // Terrain zeichnen
-    for (let cy = y0; cy <= y1; cy++) {
-      for (let cx = x0; cx <= x1; cx++) {
-        drawCellTerrain(c, cx, cy, pal, season, seed);
+    // Gebündeltes Rendering: Terrain, Pflanzen und Wasser in einem Durchgang pro sichtbarem Chunk.
+    const waterCells = [];
+    const ccx0 = Math.floor(x0 / CHUNK), ccx1 = Math.floor(x1 / CHUNK), ccy0 = Math.floor(y0 / CHUNK), ccy1 = Math.floor(y1 / CHUNK);
+    for (let ccy = ccy0; ccy <= ccy1; ccy++) for (let ccx = ccx0; ccx <= ccx1; ccx++) {
+      const ch = sim.chunks.get(chunkKey(ccx, ccy)); if (!ch) continue;
+      const lx0 = Math.max(0, x0 - ccx * CHUNK), lx1 = Math.min(CHUNK - 1, x1 - ccx * CHUNK);
+      const ly0 = Math.max(0, y0 - ccy * CHUNK), ly1 = Math.min(CHUNK - 1, y1 - ccy * CHUNK);
+      for (let ly = ly0; ly <= ly1; ly++) {
+        const wy = ccy * CHUNK + ly, row = ly * CHUNK;
+        for (let lx = lx0; lx <= lx1; lx++) {
+          const wx = ccx * CHUNK + lx, i = row + lx, biome = ch.biome[i], t = ch.terrain[i];
+          drawCellTerrain(c, wx, wy, season, seed, biome, t);
+          if (t === MEADOW) { const p = ch.plant[i]; if (p > 0.12) drawPlantCell(c, wx, wy, getBiomePal(biome, season), p); }
+          else if (t === WATER) waterCells.push({ cx: wx, cy: wy });
+        }
       }
     }
-    // Pflanzen (nur sichtbare Wiesen)
-    for (let cy = y0; cy <= y1; cy++) {
-      for (let cx = x0; cx <= x1; cx++) {
-        if (terrainAt(sim, cx, cy) !== MEADOW) continue;
-        const p = plantAt(sim, cx, cy);
-        if (p <= 0.12) continue;
-        const x = cx * CELL_PX, y = cy * CELL_PX;
-        const h = (cx * 73 + cy * 19) & 3;
-        const bx = x + 1 + (h & 1);
-        const len = p < 0.75 ? 1 : (p < 1.8 ? 2 : 3);
-        c.fillStyle = pal.plantDark;
-        c.fillRect(bx, y + 4 - len, 1, len);
-        if (p > 1.7) c.fillRect(bx + (h & 1 ? 1 : -1), y + 3, 1, 2);
-      }
-    }
-    for (let cy = y0; cy <= y1; cy++) {
-      for (let cx = x0; cx <= x1; cx++) {
-        if (terrainAt(sim, cx, cy) !== MEADOW) continue;
-        const p = plantAt(sim, cx, cy);
-        if (p <= 0.45) continue;
-        const x = cx * CELL_PX, y = cy * CELL_PX;
-        const h = (cx * 73 + cy * 19) & 3;
-        const bx = x + 1 + (h & 1);
-        const len = p < 1.0 ? 1 : (p < 2.2 ? 2 : 3);
-        c.fillStyle = p > 1.5 ? pal.plantMid : pal.plantDark;
-        c.fillRect(bx, y + 4 - len, 1, len);
-        if (p > 2.5) c.fillRect(bx + (h & 1 ? 1 : -1), y + 2, 1, 1);
-      }
-    }
-    for (let cy = y0; cy <= y1; cy++) {
-      for (let cx = x0; cx <= x1; cx++) {
-        if (terrainAt(sim, cx, cy) !== MEADOW) continue;
-        const p = plantAt(sim, cx, cy);
-        if (p <= 1.6) continue;
-        const x = cx * CELL_PX, y = cy * CELL_PX;
-        const h = (cx * 73 + cy * 19) & 3;
-        const bx = x + 1 + (h & 1);
-        c.fillStyle = pal.plantLight;
-        c.fillRect(bx, y + 4 - (p < 2.6 ? 2 : 3), 1, 1);
-        if (p > 3.15) { c.fillStyle = pal.bloom; c.fillRect(bx + 1, y + 1, 1, 1); }
-      }
-    }
+    if (ui.overlay !== 'none') drawOverlay(c, y0, x0, x1, y1);
     // Kreaturen
     const list = sim.creatures, len = list.length;
     for (let i = 0; i < len; i++) {
@@ -2433,8 +3951,6 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       drawCreature(c, cc, Math.round(sx), Math.round(sy));
     }
     // Wasser-Schimmer
-    const waterCells = [];
-    for (let cy = y0; cy <= y1; cy++) for (let cx = x0; cx <= x1; cx++) if (terrainAt(sim, cx, cy) === WATER) waterCells.push({ cx, cy });
     if (waterCells.length) {
       const t = Math.floor(sim.tick / 24);
       c.fillStyle = 'rgba(155,230,235,0.42)';
@@ -2473,21 +3989,25 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       const hx = ui.hover.cx * 4, hy = ui.hover.cy * 4;
       const tip = (px, py, col, alpha) => { c.globalAlpha = alpha; c.fillStyle = col; c.fillRect(Math.round(px) - 1, Math.round(py) - 1, 2, 2); };
       if (ui.tool === 'feed') {
+        const R = 1.6 + ui.brushSize * 0.7, span = Math.ceil(R);
         c.fillStyle = 'rgba(198,244,95,0.10)';
-        for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
-          if (dx * dx + dy * dy > 6.76) continue;
+        for (let dy = -span; dy <= span; dy++) for (let dx = -span; dx <= span; dx++) {
+          if (dx * dx + dy * dy > R * R) continue;
           const x = ui.hover.cx + dx, y = ui.hover.cy + dy;
           c.fillRect(x * 4, y * 4, 4, 4);
         }
-        for (let k = 0; k < 28; k++) { const a = k / 28 * TAU; tip(hx + 2 + Math.cos(a) * 2.6 * 4, hy + 2 + Math.sin(a) * 2.6 * 4, '#c6f45f', 0.95); }
+        for (let k = 0; k < 28; k++) { const a = k / 28 * TAU; tip(hx + 2 + Math.cos(a) * R * 4, hy + 2 + Math.sin(a) * R * 4, '#c6f45f', 0.95); }
       } else if (ui.tool === 'meteor') {
         for (let k = 0; k < 44; k++) { const a = k / 44 * TAU; tip(hx + 2 + Math.cos(a) * 40, hy + 2 + Math.sin(a) * 40, k % 2 ? '#ffc857' : '#ff7a4d', 0.9); }
         c.globalAlpha = 0.85; c.fillStyle = '#ffe7ae';
         c.fillRect(hx - 4, hy + 1, 12, 2); c.fillRect(hx + 1, hy - 4, 2, 12);
         c.fillRect(hx, hy, 4, 4); c.globalAlpha = 1;
-      } else if (ui.tool === 'rock') {
-        c.globalAlpha = 0.2; c.fillStyle = '#d7eef5'; c.fillRect(hx, hy, 8, 8); c.globalAlpha = 0.95; c.fillStyle = '#d7eef5';
-        c.fillRect(hx - 1, hy - 1, 10, 1); c.fillRect(hx - 1, hy + 8, 10, 1); c.fillRect(hx - 1, hy, 1, 8); c.fillRect(hx + 8, hy, 1, 8); c.globalAlpha = 1;
+      } else if (ui.tool === 'rock' || ui.tool === 'water' || ui.tool === 'meadow') {
+        const col = ui.tool === 'rock' ? '#d7eef5' : (ui.tool === 'water' ? '#6fc8f0' : '#9be05a');
+        const span = (ui.brushSize - 1) * 4, size = span * 2 + 4;
+        c.globalAlpha = 0.22; c.fillStyle = col; c.fillRect(hx - span, hy - span, size, size); c.globalAlpha = 0.95; c.fillStyle = col;
+        c.fillRect(hx - span - 1, hy - span - 1, size + 2, 1); c.fillRect(hx - span - 1, hy + span + 3, size + 2, 1);
+        c.fillRect(hx - span - 1, hy - span, 1, size); c.fillRect(hx + span + 3, hy - span, 1, size); c.globalAlpha = 1;
       } else {
         const col = ui.tool === 'herb' ? '#a4e65c' : '#ff6b5c';
         c.globalAlpha = 0.22; c.fillStyle = col; c.fillRect(hx, hy, 4, 4); c.globalAlpha = 1;
@@ -2509,6 +4029,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       cr(Math.round(l), Math.round(t), 1, 1); cr(Math.round(r), Math.round(t), -1, 1); cr(Math.round(l), Math.round(b), 1, -1); cr(Math.round(r), Math.round(b), -1, -1);
     }
     c.restore();
+    drawWeather(c, cw, ch, dpr);
     // Rahmen um sichtbaren Weltbereich nicht nötig (unendlich)
   }
 
@@ -2525,20 +4046,38 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   function frame(now) {
     const dt = Math.min(100, Math.max(0, now - ui.lastFrame));
     ui.lastFrame = now;
-    if (ui.running && sim) {
+    if (ui.running && sim && ui.ready) {
       ui.simAcc += dt * ui.speed;
-      let steps = 0;
-      while (ui.simAcc >= STEP_MS && steps < 72) { stepSim(sim); ui.simAcc -= STEP_MS; steps++; }
-      if (ui.simAcc > STEP_MS * 72) ui.simAcc = 0;
+      if (ui.workerMode) {
+        // Worker-Schritte fest takten: höchstens zwei Batches gleichzeitig, damit die Anzeige nicht hinterherläuft.
+        if (ui.simAcc > STEP_MS * 16) ui.simAcc = STEP_MS * 16;
+        let steps = Math.floor(ui.simAcc / STEP_MS);
+        if (steps > 0 && WORKER.worker && WORKER.busySteps < 2) {
+          steps = Math.min(steps, 12);
+          ui.simAcc -= steps * STEP_MS;
+          WORKER.busySteps++;
+          try { WORKER.worker.postMessage({ type: 'step', reqId: 0, ticks: steps, view: currentViewBounds() }); }
+          catch (_) { WORKER.busySteps = Math.max(0, WORKER.busySteps - 1); }
+        }
+      } else {
+        let steps = 0;
+        while (ui.simAcc >= STEP_MS && steps < 72) { stepSim(sim); ui.simAcc -= STEP_MS; steps++; }
+        if (ui.simAcc > STEP_MS * 72) ui.simAcc = 0;
+      }
     }
     camStep(now, dt);
+    if (ui.workerMode && ui.ready && (!ui.running || WORKER.busySteps === 0)) maybeSendView(now);
     drawWorld(now);
-    if (now - ui.lastUi > 110) {
+    if (ui.ready && sim && now - ui.lastUi > 110) {
       ui.lastUi = now;
       updateHud(); updateStats();
       if (ui.selected !== undefined) updateInspector();
       if (ui.sampleRev !== sim.sampleRev) { ui.sampleRev = sim.sampleRev; drawCharts(); }
       if (ui.logRev !== sim.eventRev) renderLog();
+    }
+    if (sim && now - ui.lastSave > 6000 && !document.hidden) {
+      ui.lastSave = now;
+      if (sim.tick !== ui.savedTick) saveWorld(false);
     }
     requestAnimationFrame(frame);
   }
@@ -2546,8 +4085,30 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   // ---------- Start ----------
   syncSliderOutputs();
   camApplyBase(false);
-  startRun($('seedInput').value || DEFAULT_SEED, false);
-  requestAnimationFrame((t) => { ui.lastFrame = t; frame(t); });
+  (async function boot() {
+    let shared = null;
+    if (location.hash && location.hash.indexOf('#w=') === 0) {
+      try { shared = await decodeShareToken(location.hash.slice(3)); } catch (_) { shared = null; }
+    }
+    let seedParam = '';
+    try { seedParam = new URLSearchParams(location.search).get('seed') || ''; } catch (_) { /* optional */ }
+    let initialSeed = shared ? shared.s : (seedParam || DEFAULT_SEED);
+    if (!shared && !seedParam) {
+      try { initialSeed = localStorage.getItem(LAST_SEED_KEY) || DEFAULT_SEED; } catch (_) { /* optional */ }
+    }
+    $('seedInput').value = initialSeed;
+    await startRun(initialSeed, false, { loadSave: !shared && !seedParam, shared });
+    if (shared && Array.isArray(shared.k) && sim) {
+      const cx = Number(shared.k[0]), cy = Number(shared.k[1]), z = clamp(Number(shared.k[2]) || 1, ZOOM_MIN, ZOOM_MAX);
+      if (isFinite(cx) && isFinite(cy)) {
+        cam.zoom = z; cam.scale = cam.base * z;
+        const f = camFocus(); cam.x = f.x - cx * CELL_PX * cam.scale; cam.y = f.y - cy * CELL_PX * cam.scale;
+        camClampPan(); camSyncZoomUI(); syncFollowUI();
+      }
+      updateAllNow(true);
+    }
+    requestAnimationFrame((t) => { ui.lastFrame = t; frame(t); });
+  })();
 
 })();
 
