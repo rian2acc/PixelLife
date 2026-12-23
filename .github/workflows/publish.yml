@@ -1,0 +1,28 @@
+name: Publish PixelLife
+on:
+  workflow_dispatch:
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Download index.html
+        run: |
+          curl -fsSL https://dpaste.org/UggDx/raw -o /tmp/index.html
+          echo "fa435fc1ad30cc875adb46916fbb72b4468c75f23e170a9f784530454e1f1e2a  /tmp/index.html" | sha256sum -c -
+      - name: Replace index.html
+        run: cp /tmp/index.html index.html
+      - name: Remove workflow
+        run: git rm -f .github/workflows/publish.yml
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Deploy zoom and layout update"
+          git push origin main
