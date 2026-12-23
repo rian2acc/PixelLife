@@ -361,7 +361,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   <div class="main-col">
     <section class="panel world-panel" aria-label="Simulationswelt">
       <div class="world-frame">
-        <canvas id="world" class="px" width="480" height="288" tabindex="0" role="img" aria-label="Gitterwelt mit Wiese, Wasser und Fels. Klicke auf die Karte, um sie im Vollbild zu öffnen."></canvas>
+        <canvas id="world" class="px" width="480" height="288" tabindex="0" role="img" aria-label="Gitterwelt mit Wiese, Wasser und Fels. Button Vollbild öffnet die Karte im Vollbild."></canvas>
         <div class="hud" aria-hidden="true">
           <div class="hud-chip season-spring" id="hudTimeChip"><i class="dot"></i><span id="hudTime">Tag 1 · Frühling · 07:12</span></div>
           <div class="hud-right">
@@ -378,7 +378,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
         </button>
       </div>
       <div class="world-foot">
-        <span><b>Klick</b> öffnet die Vollbildkarte · <b>Kreatur</b> anklicken zeigt ihre Gene · <b>Werkzeug</b> wirkt direkt</span>
+        <span><b>Vollbild-Button</b> öffnet die Karte · <b>Kreatur</b> anklicken zeigt ihre Gene · <b>Werkzeug</b> wirkt direkt</span>
         <span id="worldMeta">120 × 72 Felder · 1 Schritt = 1/60 s</span>
       </div>
     </section>
@@ -1384,7 +1384,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   const inspectorPanel = $('inspectorPanel'), railEl = document.querySelector('.rail'), logPanel = document.querySelector('.log-panel');
   const MF_MIN_ZOOM = 1, MF_MAX_ZOOM = 14;
   const mf = {
-    open: false, zoom: 1, base: 1, scale: 1, x: 0, y: 0, lastFocus: null,
+    open: false, zoom: 1, base: 1, scale: 1, x: 0, y: 0, lastFocus: null, follow: false,
     pointers: new Map(), drag: null, pinch: null, toolPtr: null
   };
   const popChart = $('popChart'), geneChart = $('geneChart');
@@ -1418,7 +1418,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     }
     sim = createSim(seedStr, { mutRate: Number($('mutSlider').value) / 100, growthMul: Number($('growthSlider').value) / 100 });
     $('seedInput').value = sim.seedStr;
-    ui.running = true; ui.speed = 1; ui.selected = null; ui.hover = null; ui.painting = false;
+    ui.running = true; ui.speed = 1; ui.selected = null; ui.hover = null; ui.painting = false; mf.follow = false;
     ui.strokeFood = 0; ui.strokeRock = 0; ui.simAcc = 0; ui.effects = [];
     ui.logRev = -1; ui.sampleRev = -1; ui.lastUi = 0; ui.lastCharts = 0; ui.cache = null; ui.cacheKey = '';
     const water = [];
@@ -1535,7 +1535,6 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       const hit = pickCreature(p, e.pointerType === 'touch' ? 30 : 22);
       ui.selected = hit || null;
       updateInspector();
-      openMapFull();
       return;
     }
     if (ui.tool === 'feed' || ui.tool === 'rock') {
@@ -1596,7 +1595,28 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   }
   function mfZoomCenter(mult) { const { w, h } = mfStageSize(); mfZoomAt(mf.zoom * mult, w / 2, h / 2); }
   function mfFitAll() { mf.zoom = 1; mfApplyBase(false); }
-  function mfPanBy(dx, dy) { mf.x += dx; mf.y += dy; mfClampPan(); }
+  function mfPanBy(dx, dy) { mf.follow = false; mf.x += dx; mf.y += dy; mfClampPan(); }
+  function mfCreatureTarget(c) {
+    const { w, h } = mfStageSize();
+    return { x: w / 2 - c.x * CELL_PX * mf.scale, y: h / 2 - c.y * CELL_PX * mf.scale };
+  }
+  function mfStartFollow(c) {
+    if (!c || !c.alive) { mf.follow = false; return; }
+    mf.follow = true;
+    if (!mf.open) return;
+    if (mf.zoom < 1.6) { mf.zoom = Math.min(3, MF_MAX_ZOOM); mf.scale = mf.base * mf.zoom; mfSyncZoomUI(); }
+    const t = mfCreatureTarget(c);
+    mf.x = t.x; mf.y = t.y; mfClampPan();
+  }
+  function mfFollowStep(dt) {
+    if (!mf.follow) return;
+    const c = ui.selected;
+    if (!c || !c.alive) { mf.follow = false; return; }
+    const t = mfCreatureTarget(c);
+    const k = 1 - Math.exp(-Math.max(0, dt) / 110);
+    mf.x += (t.x - mf.x) * k; mf.y += (t.y - mf.y) * k;
+    mfClampPan();
+  }
   function mfEventPos(e) {
     const r = mfCanvas.getBoundingClientRect();
     const sx = clamp(e.clientX - r.left, 0, r.width), sy = clamp(e.clientY - r.top, 0, r.height);
@@ -1615,8 +1635,9 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     mfEl.hidden = false;
     mfStage.appendChild(inspectorPanel);
     document.documentElement.classList.add('map-full-open');
-    mf.zoom = 1; mf.base = 1; mf.scale = 1; mf.x = 0; mf.y = 0;
+    mf.zoom = 1; mf.base = 1; mf.scale = 1; mf.x = 0; mf.y = 0; mf.follow = false;
     mfApplyBase(false);
+    if (ui.selected && ui.selected.alive) mfStartFollow(ui.selected);
     $('mfToolHint').textContent = TOOL_INFO[ui.tool][0] + ' · ' + TOOL_INFO[ui.tool][1];
     mfCanvas.style.cursor = ui.tool === 'select' ? 'grab' : 'crosshair';
     updateInspector(); updateHud();
@@ -1625,7 +1646,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   }
   function closeMapFull() {
     if (!mf.open) return;
-    mf.open = false;
+    mf.open = false; mf.follow = false;
     mf.pointers.clear(); mf.pinch = null;
     if (mf.drag) mfCanvas.classList.remove('dragging');
     mf.drag = null; mf.toolPtr = null;
@@ -1651,6 +1672,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
           if (ui.tool === 'select' && d.button !== 1) {
             const hit = pickCreature(p, e.pointerType === 'touch' ? 28 : 18);
             ui.selected = hit || null;
+            if (hit) mfStartFollow(hit); else mf.follow = false;
             updateInspector();
           }
           ui.hover = { cx: p.cx, cy: p.cy };
@@ -1687,6 +1709,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     ui.hover = p.inside && ui.tool !== 'select' ? { cx: p.cx, cy: p.cy } : null;
     if (mf.pointers.size === 2) {
       if (ui.painting) commitStroke();
+      mf.follow = false;
       mf.drag = null; mf.toolPtr = null; mfCanvas.classList.remove('dragging');
       const pts = Array.from(mf.pointers.values());
       const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
@@ -1729,7 +1752,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       if (!d.moved) {
         const th = d.touch ? 10 : 4;
         if (Math.hypot(e.clientX - d.startX, e.clientY - d.startY) > th) {
-          d.moved = true; mfCanvas.classList.add('dragging'); ui.hover = null;
+          d.moved = true; mf.follow = false; mfCanvas.classList.add('dragging'); ui.hover = null;
         }
       }
       if (d.moved) {
@@ -1778,7 +1801,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   $('mfZoomOut').addEventListener('click', () => mfZoomCenter(1 / 1.4));
   $('mfZoomFit').addEventListener('click', mfFitAll);
   $('btnInsClose').addEventListener('click', () => {
-    ui.selected = null; updateInspector();
+    ui.selected = null; mf.follow = false; updateInspector();
     if (mf.open) { try { mfCanvas.focus({ preventScroll: true }); } catch (_) { /* Fokus ist optional */ } }
   });
   window.addEventListener('keydown', (e) => {
@@ -2257,6 +2280,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       while (ui.simAcc >= STEP_MS && steps < 72) { stepSim(sim); ui.simAcc -= STEP_MS; steps++; }
       if (ui.simAcc > STEP_MS * 72) ui.simAcc = 0;
     }
+    if (mf.open) mfFollowStep(dt);
     drawWorld(now);
     if (now - ui.lastUi > 110) {
       ui.lastUi = now;
