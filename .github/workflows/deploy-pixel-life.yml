@@ -1,0 +1,28 @@
+name: Deploy Pixel Life
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Update index.html from verified paste
+        run: |
+          set -euo pipefail
+          curl --retry 6 --retry-delay 3 --retry-all-errors -fsSL https://dpaste.com/A29E6NRQT.txt -o /tmp/index.html
+          echo "9243adb3c71a9aab448807a572786590a882c7256de4bf7cf8b69f26c69d3587  /tmp/index.html" | sha256sum -c -
+          cp /tmp/index.html index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "Deploy PIXEL LIFE: four-phase update (structures, species, monsters, cleanup)"
+      - name: Remove temporary deploy workflow
+        run: |
+          set -euo pipefail
+          git rm .github/workflows/deploy-pixel-life.yml
+          git commit -m "Remove temporary deploy workflow"
+          git push origin HEAD:main
