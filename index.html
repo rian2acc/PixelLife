@@ -133,7 +133,10 @@ h1,h2,h3,p{margin:0}
 .hud-chip.weather-storm .dot{background:#b79cff}
 .hud-chip.weather-drought .dot{background:#ff8a4d}
 .hud-chip.weather-snow .dot{background:#e8f6ff}
+.hud-chip.crisis-chip .dot{background:var(--amber)}
+.hud-chip.crisis-chip{color:#ffe3a6;border-color:rgba(255,200,87,.55)}
 .log-list li.weather .log-dot{background:#6fb7ff} .log-list li.weather .log-msg{color:#cfe6ff}
+.log-list li.crisis .log-dot{background:var(--amber)} .log-list li.crisis .log-msg{color:#ffe3a6}
 #hudRun{color:var(--teal)}
 #hudRunChip.paused #hudRun{color:var(--amber)}
 .map-zoom{display:flex;align-items:center;gap:4px;padding:3px;flex:0 0 auto;pointer-events:auto;background:rgba(6,11,10,.86);border:2px solid rgba(49,71,67,.9);box-shadow:2px 2px 0 rgba(0,0,0,.45);backdrop-filter:blur(3px)}
@@ -162,6 +165,8 @@ h1,h2,h3,p{margin:0}
 .drawer{position:absolute;top:0;right:0;bottom:0;z-index:20;width:clamp(300px,34vw,400px);max-width:calc(100% - 8px);display:flex;flex-direction:column;
   background:linear-gradient(180deg,#101c1a 0%,#0b1413 100%);border-left:2px solid var(--line2);box-shadow:-6px 0 0 rgba(0,0,0,.4),-16px 0 30px rgba(0,0,0,.5);animation:drawerIn .16s ease-out}
 .drawer-stats{width:clamp(320px,44vw,580px)}
+.drawer-arten{width:clamp(320px,44vw,600px)}
+.drawer-chronik{width:clamp(320px,42vw,560px)}
 .drawer-kreatur{width:clamp(300px,34vw,400px)}
 @keyframes drawerIn{from{transform:translateX(22px);opacity:0}to{transform:none;opacity:1}}
 .drawer-head{display:flex;align-items:center;gap:8px;flex:0 0 auto;min-height:46px;padding:8px 9px 8px 13px;background:linear-gradient(180deg,#172724,#0f1a18);border-bottom:2px solid var(--line)}
@@ -306,6 +311,123 @@ h1,h2,h3,p{margin:0}
 .place-kind{display:block;font-size:9px;color:var(--dim);letter-spacing:.05em;text-transform:uppercase;margin-top:2px}
 .place-go{font-size:9px;color:var(--teal);white-space:nowrap}
 .place-empty{padding:16px 13px;font-family:var(--mono);font-size:10.5px;color:var(--dim);line-height:1.5}
+.place-help{padding:7px 12px 6px;font-family:var(--mono);font-size:9.5px;line-height:1.45;color:var(--muted);border-bottom:1px dashed rgba(49,71,67,.35)}
+.place-fx{display:block;font-size:9px;color:var(--teal);line-height:1.35;margin-top:3px;overflow-wrap:anywhere}
+
+/* ---------- Arten-Kodex ---------- */
+.codex-top{display:flex;flex-direction:column;gap:6px;margin-bottom:4px;padding:8px;border:2px solid var(--line);background:rgba(6,11,10,.55)}
+.codex-progress-head,.codex-goals-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.codex-progress-head b,.codex-goals-head b{color:var(--lime);font-size:10px;letter-spacing:.02em;text-transform:none}
+.codex-progress{height:12px;background:#09100f;border:2px solid var(--line2);padding:1px;box-shadow:2px 2px 0 var(--shadow)}
+.codex-progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#57e2c2,#c6f45f);transition:width .15s linear}
+.codex-note{font-family:var(--mono);font-size:9.5px;line-height:1.5;color:var(--muted)}
+.codex-goals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:5px}
+.codex-goal{display:flex;align-items:flex-start;gap:6px;background:#0a1211;border:2px solid var(--line);padding:5px 6px;font-family:var(--mono);font-size:10px;line-height:1.3;color:var(--muted);min-width:0}
+.codex-goal .mark{width:14px;height:14px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line2);color:var(--dim);font-size:9px;line-height:1;margin-top:1px}
+.codex-goal .gbody{min-width:0;flex:1 1 auto}
+.codex-goal b{display:block;color:#cbdad4;font-size:10px;font-weight:800;overflow-wrap:anywhere}
+.codex-goal .gbody span{display:block;font-size:9px;line-height:1.35;color:var(--dim);margin-top:2px;overflow-wrap:anywhere}
+.codex-goal.done{border-color:rgba(111,226,106,.45);background:#12200f}
+.codex-goal.done b{color:#dcffc0}
+.codex-goal.done .mark{border-color:#4f8f3d;background:#1c3317;color:var(--lime)}
+.codex-group{margin-top:10px}
+.codex-group-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);padding:0 1px 5px;border-bottom:1px dashed rgba(49,71,67,.45);margin-bottom:6px}
+.codex-group-head span{font-size:9px;color:var(--dim);letter-spacing:.02em;text-transform:none;font-weight:500}
+.codex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:7px}
+.codex-card{display:flex;gap:8px;align-items:flex-start;background:#0a1211;border:2px solid var(--line);padding:7px;min-width:0}
+.codex-card.unseen{border-style:dashed;background:rgba(10,18,17,.62)}
+.codex-sprite{width:40px;height:40px;flex:0 0 auto;display:block;background:#0d1a17;border:2px solid var(--line2);image-rendering:pixelated}
+.codex-card.unseen .codex-sprite{border-style:dashed}
+.codex-body{min-width:0;flex:1 1 auto}
+.codex-name{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;font-weight:800;color:var(--ink);line-height:1.25}
+.codex-role{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.03em;padding:1px 4px;border:1px solid var(--line2);color:var(--muted);background:#0f1b19;white-space:nowrap;text-transform:uppercase}
+.codex-role.herb{color:#c9f0a4;border-color:rgba(111,226,106,.4)}
+.codex-role.carn{color:#ffc2ba;border-color:rgba(255,92,70,.42)}
+.codex-role.monster{color:#d2c5ff;border-color:rgba(183,156,255,.45)}
+.codex-role.guardian{color:#ffe3a6;border-color:rgba(255,200,87,.45)}
+.codex-lines{margin-top:4px;font-family:var(--mono);font-size:9.5px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.codex-lines div{overflow-wrap:anywhere}
+.codex-lines div:first-child{color:#cbdad4}
+
+/* ---------- Evolutions-Chronik & Merkmale ---------- */
+.chron-block{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;padding:8px;border:2px solid var(--line);background:rgba(6,11,10,.55)}
+.chron-block:last-child{margin-bottom:0}
+.chron-section-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.chron-section-head b,.chron-section-head .sub{color:var(--teal);font-size:9.5px;letter-spacing:.02em;text-transform:none;font-weight:700}
+.chron-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:190px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.chron-entry{display:grid;grid-template-columns:50px 7px minmax(0,1fr);gap:7px;align-items:start;padding:4px 5px;background:#0a1211;border:1px solid var(--line);font-family:var(--mono);font-size:9.5px;line-height:1.4}
+.chron-time{color:var(--dim);font-size:9px;white-space:nowrap;padding-top:1px}
+.chron-dot{width:7px;height:7px;margin-top:3px;background:var(--teal)}
+.chron-entry.record .chron-dot{background:var(--amber)} .chron-entry.record .chron-msg{color:#ffe3a6}
+.chron-entry.mutation .chron-dot{background:var(--violet)} .chron-entry.mutation .chron-msg{color:#d9ceff}
+.chron-entry.gen .chron-dot{background:var(--lime)} .chron-entry.gen .chron-msg{color:#dff5bd}
+.chron-msg{color:#cbdad4;overflow-wrap:anywhere}
+.chron-empty{font-family:var(--mono);font-size:10px;color:var(--dim);padding:6px 2px}
+.trend-pick{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;color:var(--muted);font-weight:700}
+.trend-pick select{flex:1 1 auto;min-width:0;background:#0a1211;border:2px solid var(--line2);color:var(--ink);font-family:var(--mono);font-size:10px;font-weight:700;padding:5px 6px}
+.trend-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;color:#cbdad4}
+.trend-head b{color:var(--ink)}
+.trend-badge{font-size:8.5px;padding:1px 4px;border:1px solid var(--line2);color:var(--muted);background:#0f1b19}
+.trend-summary{font-family:var(--mono);font-size:9.5px;line-height:1.45;color:var(--muted)}
+.trend-summary b{color:var(--lime)}
+.trend-rows{display:flex;flex-direction:column;gap:5px}
+.trend-row{display:grid;grid-template-columns:74px minmax(0,1fr) 96px;gap:7px;align-items:center;font-family:var(--mono);font-size:9.5px;min-width:0}
+.trend-name{display:inline-flex;align-items:center;gap:5px;color:#b9cbc4;white-space:nowrap}
+.trend-name i{width:6px;height:6px;display:inline-block;flex:0 0 auto}
+.trend-bar{height:8px;background:#09100f;border:1px solid var(--line2);position:relative;overflow:hidden}
+.trend-bar>i{position:absolute;left:0;top:0;bottom:0;background:var(--tc,#c6f45f);width:50%}
+.trend-val{text-align:right;line-height:1.25;white-space:nowrap}
+.trend-val b{display:block;color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.trend-val span{display:block;font-size:8.5px;color:var(--dim)}
+.trend-val span.up{color:var(--teal)} .trend-val span.down{color:var(--carn)} .trend-val span.flat{color:var(--dim)}
+.chron-note{font-family:var(--mono);font-size:9px;line-height:1.45;color:var(--dim)}
+.chron-toggle{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9px;letter-spacing:.02em;text-transform:none;color:#cbdad4;font-weight:700;cursor:pointer}
+.chron-toggle input{accent-color:var(--lime);width:14px;height:14px;margin:0}
+.pheno-legend{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;font-family:var(--mono);font-size:9px;line-height:1.4;color:var(--muted)}
+.pheno-legend li{display:flex;gap:6px;align-items:flex-start;background:#0a1211;border:1px solid var(--line);padding:4px 5px}
+.pheno-legend i{width:8px;height:8px;flex:0 0 auto;margin-top:2px;display:inline-block;box-shadow:1px 1px 0 #000}
+.pheno-legend b{color:#cbdad4}
+.ins-pheno{font-family:var(--mono);font-size:9px;line-height:1.45;color:var(--amber);background:#1d170b;border:1px solid rgba(255,200,87,.3);padding:4px 6px}
+
+/* ---------- Einstieg, Hilfe & Schalter ---------- */
+.help-btn{appearance:none;width:26px;height:26px;min-width:26px;padding:0;border:2px solid var(--line2);background:#14211e;color:var(--teal);font-family:var(--mono);font-size:12px;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center;box-shadow:2px 2px 0 var(--shadow);flex:0 0 auto;touch-action:manipulation}
+.help-btn:hover{background:#1d312c;border-color:#5b7c75}
+.help-btn[aria-expanded="true"]{background:#12302b;border-color:var(--teal);color:#d7fff7}
+.help-btn:focus-visible,.guide-skip:focus-visible,.guide-item:focus-visible,.chron-toggle input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.drawer-head .sub + .help-btn{margin-left:0}
+.drawer-head .help-btn{margin-left:auto}
+.drawer-head .help-btn ~ .drawer-close{margin-left:0}
+.ins-head-right .help-btn{width:24px;height:24px;min-width:24px;margin-left:0}
+.drawer-help{flex:0 0 auto;padding:9px 12px;background:#0c1917;border-bottom:2px dashed var(--line);font-family:var(--mono);font-size:10px;line-height:1.55;color:#cbdad4}
+.drawer-help b{color:var(--lime)}
+.guide-card{position:absolute;left:12px;bottom:50px;z-index:8;width:min(310px,calc(100% - 24px));max-height:calc(100% - 120px);overflow:auto;display:flex;flex-direction:column;gap:6px;padding:8px;background:rgba(8,16,14,.94);border:2px solid rgba(87,226,194,.55);box-shadow:4px 4px 0 rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.4);backdrop-filter:blur(4px);font-family:var(--mono);pointer-events:auto;scrollbar-width:thin}
+.guide-head{display:flex;align-items:center;gap:7px}
+.guide-title{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
+.guide-title::before{content:"";width:6px;height:6px;background:var(--lime);box-shadow:2px 2px 0 #27411a}
+.guide-count{font-size:9.5px;color:var(--teal);font-weight:800;white-space:nowrap}
+.guide-skip{appearance:none;margin-left:auto;border:1px solid var(--line2);background:#14211e;color:var(--muted);font-family:var(--mono);font-size:8.5px;font-weight:700;padding:3px 6px;min-height:24px;letter-spacing:.03em}
+.guide-skip:hover{color:var(--ink);border-color:#5b7c75}
+.guide-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.guide-item{appearance:none;width:100%;border:1px solid var(--line);background:#0a1211;color:var(--ink);display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:7px;align-items:center;text-align:left;padding:5px 6px;font-family:var(--mono);cursor:pointer;min-height:34px}
+.guide-item:hover{background:#12221f;border-color:#48655f}
+.guide-item .mark{width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line2);font-size:9px;color:var(--dim);background:#0d1917}
+.guide-item .gbody{min-width:0}
+.guide-item b{display:block;font-size:10px;line-height:1.25;font-weight:800;color:#e7f4ee}
+.guide-item .gbody span{display:block;font-size:8.5px;line-height:1.3;color:var(--dim);margin-top:1px}
+.guide-item .go{font-size:8px;font-weight:800;letter-spacing:.05em;color:var(--teal);white-space:nowrap}
+.guide-item.done{border-color:rgba(111,226,106,.45);background:#11200f}
+.guide-item.done .mark{border-color:#4f8f3d;background:#1c3317;color:var(--lime)}
+.guide-item.done b{color:#dcffc0}
+.guide-item.done .go{color:var(--lime)}
+.guide-foot{font-size:8.5px;line-height:1.4;color:var(--dim)}
+.toggle-row{display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-family:var(--mono);font-size:10px;color:#cbdad4;line-height:1.45}
+.toggle-row input{appearance:none;-webkit-appearance:none;width:30px;height:18px;flex:0 0 auto;margin:1px 0 0;background:#0a1211;border:2px solid var(--line2);position:relative;cursor:pointer;box-shadow:2px 2px 0 var(--shadow)}
+.toggle-row input::after{content:"";position:absolute;left:2px;top:2px;width:10px;height:10px;background:var(--dim);transition:transform .12s ease,background .12s ease}
+.toggle-row input:checked{border-color:var(--teal);background:#12302b}
+.toggle-row input:checked::after{transform:translateX(12px);background:var(--lime)}
+.toggle-row input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.toggle-row b{display:block;color:var(--ink);font-size:10.5px}
+.toggle-row em{display:block;font-style:normal;color:var(--muted);font-size:9.5px;line-height:1.45;margin-top:2px}
 
 /* ---------- settings ---------- */
 .set-block{display:flex;flex-direction:column;gap:8px;padding-bottom:12px;margin-bottom:12px;border-bottom:2px dashed var(--line)}
@@ -397,6 +519,12 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   .drawer .inspector .panel-head{min-height:40px;padding:6px 7px 6px 10px}
   .drawer .inspector .insp-body{padding:10px}
   .drawer-close{width:28px;height:28px;min-width:28px}
+  .help-btn{width:24px;height:24px;min-width:24px;font-size:11px}
+  .guide-card{width:min(270px,calc(100% - 20px));bottom:44px;padding:6px;gap:4px}
+  .guide-item{padding:4px 5px;min-height:30px}
+  .guide-item .gbody span{display:none}
+  .chron-list{max-height:150px}
+  .trend-row{grid-template-columns:66px minmax(0,1fr) 88px}
   .ins-follow,.ins-unpick{width:22px;height:22px;min-width:22px}
   .stat-detail{gap:6px;margin-bottom:9px}
   .chart-wrap canvas{height:118px}
@@ -404,6 +532,8 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
 @media (max-width:700px) and (orientation:landscape){
   .drawer{width:min(300px,62%)}
   .drawer-stats{width:min(360px,68%)}
+  .drawer-arten{width:min(360px,68%)}
+  .drawer-chronik{width:min(360px,68%)}
 }
 @media (max-width:620px) and (orientation:landscape){
   .map-hud.has-drawer .map-hint{display:none}
@@ -515,6 +645,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
               <div class="hud-chip" id="hudRunChip"><span id="hudRun">1× · LÄUFT</span></div>
               <div class="hud-chip biome-meadow" id="hudBiomeChip"><i class="dot"></i><span id="hudBiome">Wiese</span></div>
               <div class="hud-chip weather-clear" id="hudWeatherChip"><i class="dot"></i><span id="hudWeather">Klar</span></div>
+              <div class="hud-chip crisis-chip" id="hudCrisisChip" hidden><i class="dot"></i><span id="hudCrisis">Krise</span></div>
               <div class="hud-chip species-pick" id="speciesPick" hidden><i class="dot" id="speciesPickDot"></i><select id="speciesSelect" aria-label="Tierart wählen" title="Tierart für das Werkzeug „Tier“"></select></div>
               <div class="hud-chip overlay-chip" id="overlayLegendChip" hidden><i class="dot"></i><span id="overlayLegend">Overlay</span></div>
             </div>
@@ -544,12 +675,28 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
             </div>
           </div>
         </div>
+        <div class="guide-card" id="guideCard" hidden aria-label="Erste Schritte">
+          <div class="guide-head">
+            <span class="guide-title">Erste Schritte</span>
+            <span class="guide-count" id="guideCount">0 / 5</span>
+            <button class="guide-skip" id="guideSkip" type="button" title="Einführung ausblenden">Überspringen</button>
+          </div>
+          <ol class="guide-list" id="guideList">
+            <li><button class="guide-item" type="button" data-guide="select"><span class="mark" aria-hidden="true">○</span><span class="gbody"><b>Wähle ein Tier</b><span>Werkzeug Auswahl, dann eine Kreatur anklicken</span></span><span class="go">LOS</span></button></li>
+            <li><button class="guide-item" type="button" data-guide="feed"><span class="mark" aria-hidden="true">○</span><span class="gbody"><b>Gib Futter</b><span>Werkzeug Futter wählen und auf Wiese klicken</span></span><span class="go">LOS</span></button></li>
+            <li><button class="guide-item" type="button" data-guide="species"><span class="mark" aria-hidden="true">○</span><span class="gbody"><b>Setze eine Art aus</b><span>Werkzeug Tier, oben Art wählen, passendes Gelände anklicken</span></span><span class="go">LOS</span></button></li>
+            <li><button class="guide-item" type="button" data-guide="stats"><span class="mark" aria-hidden="true">○</span><span class="gbody"><b>Öffne die Statistik</b><span>Menü Statistik rechts öffnen</span></span><span class="go">LOS</span></button></li>
+            <li><button class="guide-item" type="button" data-guide="village"><span class="mark" aria-hidden="true">○</span><span class="gbody"><b>Besuche ein Dorf</b><span>Im Menü Orte ein Dorf anspringen</span></span><span class="go">LOS</span></button></li>
+          </ol>
+          <p class="guide-foot">Alle Schritte sind freiwillig. Jedes Seitenfach hat oben ein <b>?</b> mit kurzer Hilfe.</p>
+        </div>
       </div>
 
       <aside class="drawer drawer-kreatur" id="drawerKreatur" hidden aria-label="Kreatur-Inspektor">
         <div class="drawer-scroll" id="insHome">
+          <div class="drawer-help" id="help-kreatur" hidden><b>Kreatur-Inspektor:</b> Mit dem Werkzeug <b>Auswahl</b> auf ein Tier klicken. Das Fach zeigt Energie, Gene, Generation, Abstammung und Mutationen. Das Kreuz-Symbol im Kopf startet das Verfolgen erneut, <b>×</b> hebt die Auswahl auf.</div>
           <section class="panel inspector" id="inspectorPanel" aria-label="Kreatur-Inspektor">
-            <div class="panel-head"><h2>Kreatur</h2><span class="ins-head-right"><span class="badge" id="insBadge">Keine Auswahl</span><button class="ins-follow" id="btnInsFollow" type="button" title="Kreatur verfolgen (zentrieren und zoomen)" aria-label="Kreatur verfolgen"><svg class="px" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M5 1h2v4h4v2H7v4H5V7H1V5h4V1z"/><rect x="5" y="5" width="2" height="2" fill="#0a1211"/></svg></button><button class="ins-unpick" id="btnInsClose" type="button" title="Auswahl aufheben und schließen" aria-label="Auswahl aufheben">×</button></span></div>
+            <div class="panel-head"><h2>Kreatur</h2><span class="ins-head-right"><span class="badge" id="insBadge">Keine Auswahl</span><button class="help-btn" type="button" data-help="kreatur" aria-expanded="false" title="Hilfe zu Kreatur" aria-label="Hilfe zu Kreatur">?</button><button class="ins-follow" id="btnInsFollow" type="button" title="Kreatur verfolgen (zentrieren und zoomen)" aria-label="Kreatur verfolgen"><svg class="px" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M5 1h2v4h4v2H7v4H5V7H1V5h4V1z"/><rect x="5" y="5" width="2" height="2" fill="#0a1211"/></svg></button><button class="ins-unpick" id="btnInsClose" type="button" title="Auswahl aufheben und schließen" aria-label="Auswahl aufheben">×</button></span></div>
             <div class="insp-body">
               <div class="ins-empty" id="insEmpty"><div class="mini-pix">?</div><span>Klicke oder tippe auf eine Kreatur in der Welt. Dann siehst du ihre Gene, Energie und Generation.</span></div>
               <div class="ins-card" id="insCard" hidden>
@@ -570,6 +717,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
                   <div class="meta-cell"><span>Nachkommen</span><b id="insKids">0</b></div>
                   <div class="meta-cell" id="insExtraCell"><span>Beute</span><b id="insKills">0</b></div>
                 </div>
+                <div class="ins-pheno" id="insPheno" hidden></div>
                 <div class="ins-family" id="insFamily" aria-label="Abstammung">
                   <div class="ins-row"><span>ABSTAMMUNG</span><b id="insLine">–</b></div>
                   <div class="fam-row"><span>Eltern</span><div class="fam-chips" id="insParents"></div></div>
@@ -592,7 +740,8 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       </aside>
 
       <aside class="drawer drawer-stats" id="drawerStats" hidden aria-label="Statistik">
-        <div class="drawer-head"><h2>Statistik</h2><button class="drawer-close" type="button" data-drawer-close title="Schließen (Esc)" aria-label="Statistik schließen">✕</button></div>
+        <div class="drawer-head"><h2>Statistik</h2><button class="help-btn" type="button" data-help="stats" aria-expanded="false" title="Hilfe zu Statistik" aria-label="Hilfe zu Statistik">?</button><button class="drawer-close" type="button" data-drawer-close title="Schließen (Esc)" aria-label="Statistik schließen">✕</button></div>
+        <div class="drawer-help" id="help-stats" hidden><b>Statistik:</b> Karten-Overlays färben die Karte nach Bevölkerung, Pflanzen oder Merkmalen. Die Diagramme zeigen die letzten 10 Minuten. Ausführliche Gen-Trends pro Art und Meilensteine stehen in der <b>Chronik</b>.</div>
         <div class="drawer-scroll">
           <div class="overlay-bar" aria-label="Karten-Overlay">
             <div class="overlay-head"><span class="overlay-title">Karten-Overlay</span><span class="sub" id="overlayInfo">Aus</span></div>
@@ -643,17 +792,65 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       </aside>
 
       <aside class="drawer log-panel drawer-events" id="drawerEvents" hidden aria-label="Ereignisprotokoll">
-        <div class="drawer-head"><h2>Ereignisse</h2><span class="sub" id="logCount">0 EINTRÄGE</span><button class="drawer-close" type="button" data-drawer-close title="Schließen (Esc)" aria-label="Ereignisse schließen">✕</button></div>
+        <div class="drawer-head"><h2>Ereignisse</h2><span class="sub" id="logCount">0 EINTRÄGE</span><button class="help-btn" type="button" data-help="events" aria-expanded="false" title="Hilfe zu Ereignissen" aria-label="Hilfe zu Ereignissen">?</button><button class="drawer-close" type="button" data-drawer-close title="Schließen (Esc)" aria-label="Ereignisse schließen">✕</button></div>
+        <div class="drawer-help" id="help-events" hidden><b>Ereignisprotokoll:</b> Die letzten 90 Ereignisse, neueste oben. Farben: Welt (teal), Jahreszeit (gelb), Wetter (blau), Gefahr (rot), Krise (bernstein), Leben (grün), Werkzeug (violett).</div>
         <ol class="log-list" id="logList" aria-live="polite"></ol>
       </aside>
 
       <aside class="drawer log-panel drawer-orte" id="drawerOrte" hidden aria-label="Entdeckte Orte">
-        <div class="drawer-head"><h2>Orte</h2><span class="sub" id="placeCount">0 ENTDECKT</span><button class="drawer-close" type="button" data-drawer-close title="Schließen (Esc)" aria-label="Orte schließen">✕</button></div>
+        <div class="drawer-head"><h2>Orte</h2><span class="sub" id="placeCount">0 ENTDECKT</span><button class="help-btn" type="button" data-help="orte" aria-expanded="false" title="Hilfe zu Orten" aria-label="Hilfe zu Orten">?</button><button class="drawer-close" type="button" data-drawer-close title="Schließen (Esc)" aria-label="Orte schließen">✕</button></div>
+        <div class="drawer-help" id="help-orte" hidden><b>Orte:</b> Jeder entdeckte Ort wirkt automatisch in seiner Umgebung; die Wirkung steht unter dem Eintrag. Ein Klick auf einen Eintrag springt direkt hin und schließt das Fach.</div>
+        <p class="place-help">Jeder entdeckte Ort wirkt in seiner Umgebung. Klicke einen Eintrag an, um hinzuspringen.</p>
         <ul class="place-list" id="placeList"></ul>
       </aside>
 
+      <aside class="drawer drawer-arten" id="drawerArten" hidden aria-label="Arten-Kodex">
+        <div class="drawer-head"><h2>Arten-Kodex</h2><span class="sub" id="codexCount">0 / 28 ENTDECKT</span><button class="help-btn" type="button" data-help="arten" aria-expanded="false" title="Hilfe zum Arten-Kodex" aria-label="Hilfe zum Arten-Kodex">?</button><button class="drawer-close" type="button" data-drawer-close title="Schließen (Esc)" aria-label="Arten-Kodex schließen">✕</button></div>
+        <div class="drawer-help" id="help-arten" hidden><b>Arten-Kodex:</b> Eine Art wird entdeckt, wenn du sie mit <b>Auswahl</b> wählst, mit <b>Tier</b> aussetzt oder ab 150 % Zoom im sichtbaren Kartenbereich beobachtest. Unentdeckte Arten zeigen eine Silhouette. Ziele werden einmal im Ereignisprotokoll gemeldet.</div>
+        <div class="drawer-scroll">
+          <div class="codex-top">
+            <div class="codex-progress-head"><span>Entdeckt</span><b id="codexProgressTxt">0 / 28</b></div>
+            <div class="codex-progress" id="codexProgress" role="progressbar" aria-valuemin="0" aria-valuemax="28" aria-valuenow="0" aria-label="Entdeckte Arten"><i id="codexProgressFill"></i></div>
+            <p class="codex-note">Entdecke Arten, indem du Tiere auswählst, aussetzt oder sie ab 150 % Zoom in der Nähe beobachtest.</p>
+            <div class="codex-goals-head"><span>Ziele</span><b id="codexGoalsTxt">0 / 8 Ziele</b></div>
+            <ul class="codex-goals" id="codexGoals"></ul>
+          </div>
+          <div id="codexGroups"></div>
+        </div>
+      </aside>
+
+      <aside class="drawer drawer-chronik" id="drawerChronik" hidden aria-label="Evolutions-Chronik">
+        <div class="drawer-head"><h2>Chronik</h2><span class="sub" id="chronicleCount">0 MEILENSTEINE</span><button class="help-btn" type="button" data-help="chronik" aria-expanded="false" title="Hilfe zur Chronik" aria-label="Hilfe zur Chronik">?</button><button class="drawer-close" type="button" data-drawer-close title="Schließen (Esc)" aria-label="Chronik schließen">✕</button></div>
+        <div class="drawer-help" id="help-chronik" hidden><b>Chronik:</b> Meilensteine werden automatisch festgehalten (erste Mutation, Rekorde, Generationen). Die Gen-Trends zeigen für jede Art, wohin sich Tempo, Sichtweite, Größe, Stoffwechsel und Fruchtbarkeit verschieben. Der Schalter bei „Merkmale am Tier“ blendet die Marker auf der Karte ein oder aus.</div>
+        <div class="drawer-scroll">
+          <section class="chron-block">
+            <div class="chron-section-head"><span>Meilensteine</span><b id="chronSummary">–</b></div>
+            <ol class="chron-list" id="chronList"></ol>
+          </section>
+          <section class="chron-block">
+            <div class="chron-section-head"><span>Gen-Trends pro Art</span><span class="sub" id="trendInfo">alle 15 s · 10 min</span></div>
+            <div class="trend-pick"><label for="trendSpecies">Art</label><select id="trendSpecies" aria-label="Art für Gen-Trends wählen"></select></div>
+            <div class="trend-head" id="trendHead"></div>
+            <div class="trend-summary" id="trendSummary"></div>
+            <div class="trend-rows" id="trendRows"></div>
+            <p class="chron-note" id="trendNote"></p>
+          </section>
+          <section class="chron-block">
+            <div class="chron-section-head"><span>Merkmale am Tier</span><label class="chron-toggle" for="chkPheno"><input type="checkbox" id="chkPheno" checked> Hervorheben</label></div>
+            <ul class="pheno-legend">
+              <li><i style="background:#ffd166"></i><span><b>Tempo:</b> Schweifspur hinter schnellen Tieren</span></li>
+              <li><i style="background:#ff9a6b"></i><span><b>Größe:</b> kräftige Silhouette und breiterer Schatten</span></li>
+              <li><i style="background:#fff3a8"></i><span><b>Sicht:</b> heller Leuchtpunkt vor scharfäugigen Tieren</span></li>
+              <li><i style="background:#b79cff"></i><span><b>Farbe:</b> Farbton aus dem Farb-Gen</span></li>
+            </ul>
+            <p class="chron-note">Marker erscheinen, wenn ein Gen deutlich über dem Art-Standard liegt. Der Schalter ändert nur die Anzeige.</p>
+          </section>
+        </div>
+      </aside>
+
       <aside class="drawer drawer-settings" id="drawerSettings" hidden aria-label="Einstellungen">
-        <div class="drawer-head"><h2>Optionen</h2><button class="drawer-close" type="button" data-drawer-close title="Schließen (Esc)" aria-label="Optionen schließen">✕</button></div>
+        <div class="drawer-head"><h2>Optionen</h2><button class="help-btn" type="button" data-help="settings" aria-expanded="false" title="Hilfe zu Optionen" aria-label="Hilfe zu Optionen">?</button><button class="drawer-close" type="button" data-drawer-close title="Schließen (Esc)" aria-label="Optionen schließen">✕</button></div>
+        <div class="drawer-help" id="help-settings" hidden><b>Optionen:</b> Mit <b>Neustart</b> beginnt der Seed neu (Spielstand dieses Seeds wird ersetzt), <b>Zufall</b> wählt einen neuen Seed. Mutationsrate und Pflanzenwachstum wirken sofort. <b>Einstieg erneut zeigen</b> holt die Checkliste zurück.</div>
         <div class="drawer-scroll">
           <section class="set-block">
             <h3>Welt</h3>
@@ -710,6 +907,19 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
             <p class="set-note">Beide Regler wirken sofort. <b>Leertaste</b> pausiert. Tempo 1×, 5× oder 20× oben rechts.</p>
           </section>
           <section class="set-block">
+            <h3>Ereignisse</h3>
+            <label class="toggle-row" for="chkDynEvents">
+              <input id="chkDynEvents" type="checkbox" checked>
+              <span><b>Dynamische Ereignisse</b><em>Wanderung, Krankheit, Dürre, Waldbrand, Kälteeinbruch, Algenblüte und Invasionsart. Ausgeschaltet bleibt die Welt ruhig.</em></span>
+            </label>
+            <p class="set-note">Krisen laufen nur, solange der Schalter an ist. Ein laufendes Ereignis endet beim Ausschalten sofort.</p>
+          </section>
+          <section class="set-block">
+            <h3>Hilfe</h3>
+            <div class="seed-row"><button class="btn" id="btnShowGuide" type="button" title="Einführungs-Checkliste erneut anzeigen">Einstieg erneut zeigen</button></div>
+            <p class="set-note">Jedes Seitenfach hat oben ein <b>?</b> mit kurzer Hilfe. Die Checkliste lässt sich jederzeit überspringen.</p>
+          </section>
+          <section class="set-block">
             <h3>Über die Welt</h3>
             <p class="set-meta" id="worldMeta">Unendliche Welt · 16×16 Felder pro Chunk · 1 Schritt = 1/60 s</p>
             <p class="set-note">Offline-fähig · keine Bibliotheken. <b>Mausrad</b> oder zwei Finger zoomen, Ziehen mit der Maus oder einem Finger verschiebt die Karte (Werkzeug <b>Auswahl</b>), <b>0</b> passt sie ein. Eine gewählte Kreatur wird automatisch verfolgt.</p>
@@ -730,6 +940,12 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       </button>
       <button class="menu-btn" type="button" data-drawer="orte" aria-pressed="false" title="Liste entdeckter Orte öffnen (Klick springt hin)">
         <svg class="ico px" viewBox="0 0 12 12" aria-hidden="true"><path fill="#ffd166" d="M1 5h10v2H1zM2 3h8v1H2z"/><path fill="#e7f4ee" d="M2 5h8v1H2zM3 7h1v3H3zM8 7h1v3H8z"/><path fill="#b5533c" d="M5 2h2v2H5z"/></svg><span>Orte</span>
+      </button>
+      <button class="menu-btn" type="button" data-drawer="arten" aria-pressed="false" title="Arten-Kodex öffnen: entdeckte Arten und Ziele">
+        <svg class="ico px" viewBox="0 0 12 12" aria-hidden="true"><path fill="#c6f45f" d="M2 1h8v1H2zM2 10h8v1H2z"/><path fill="#57e2c2" d="M3 2h2v8H3zM7 2h2v8H7zM5 2h2v8H5z"/><path fill="#ffd166" d="M4 4h1v1H4zM7 5h1v1H7zM4 7h1v1H4z"/></svg><span>Arten</span>
+      </button>
+      <button class="menu-btn" type="button" data-drawer="chronik" aria-pressed="false" title="Evolutions-Chronik öffnen: Meilensteine und Gen-Trends">
+        <svg class="ico px" viewBox="0 0 12 12" aria-hidden="true"><path fill="#c6f45f" d="M2 1h8v1H2zM2 10h8v1H2z"/><path fill="#57e2c2" d="M3 2h2v8H3zM5 2h1v8H5zM8 2h1v8H8z"/><path fill="#ffd166" d="M6 4h2v1H6zM6 6h2v1H6zM6 8h2v1H6z"/></svg><span>Chronik</span>
       </button>
       <button class="menu-btn" type="button" data-drawer="settings" aria-pressed="false" title="Optionen öffnen: Seed, Regler, Neustart">
         <svg class="ico px" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M1 3h10v1H1zM1 8h10v1H1z"/><path fill="#ffc857" d="M3 2h2v3H3z"/><path fill="#57e2c2" d="M7 7h2v3H7z"/></svg><span>Optionen</span>
@@ -1370,6 +1586,16 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   const STRUCT_CACHE_MAX = 512;
   const STRUCT_LABEL = { village: 'Dorf', temple: 'Wüstentempel', ruins: 'Ruine', witch_hut: 'Hexenhütte', igloo: 'Iglu', mine: 'Mine', tower: 'Turm' };
   const STRUCT_GLYPH = { village: '⌂', temple: '▲', ruins: '╥', witch_hut: '✦', igloo: '◒', mine: '▼', tower: '♜' };
+  // Jeder Ortstyp hat eine Wirkung in seiner Umgebung. Numerische Werte gelten auch für Simulation/Tests.
+  const PLACE_FX = {
+    village: { tag: 'Dorfleben', desc: 'Bewohner, Golem und Nachtwache: Nachts verteidigt der Golem das Dorf gegen Monster.' },
+    tower: { radius: 144, tag: 'deckt Orte auf', desc: 'Deckt beim Entdecken weitere Orte im Umkreis von 3 Rasterzellen auf.' },
+    ruins: { radius: 24, growthMul: 1.35, tag: 'Wildnisrefugium', desc: 'Pflanzen wachsen im Umkreis von 24 Feldern 35 % schneller.' },
+    witch_hut: { radius: 16, mutationBonus: 0.18, tag: 'Hexenfluch', desc: 'Geburten im Umkreis von 16 Feldern mutieren um 18 Prozentpunkte häufiger.' },
+    igloo: { radius: 18, winterMul: 0.55, tag: 'Winterquartier', desc: 'Landtiere im Umkreis von 18 Feldern verbrauchen im Winter und bei Schnee 45 % weniger Energie.' },
+    temple: { radius: 18, cooldownMul: 0.75, childEnergyMul: 0.46, tag: 'Segen', desc: 'Tiere im Umkreis von 18 Feldern pflanzen sich schneller fort; Jungtiere starten kräftiger.' },
+    mine: { radius: 20, maxBats: 2, tag: 'Fledermausquartier', desc: 'In der Nacht fliegen bis zu 2 Fledermäuse pro Mine in die Umgebung.' }
+  };
   const STRUCT_DEFS = {
     village: { w: 36, h: 32 }, temple: { w: 15, h: 15 }, ruins: { w: 13, h: 11 },
     witch_hut: { w: 13, h: 13 }, igloo: { w: 11, h: 11 }, mine: { w: 11, h: 9 }, tower: { w: 11, h: 11 }
@@ -1591,7 +1817,9 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     sim.places.set(key, { key, gx: s.gx, gy: s.gy, kind: s.kind, name: s.name, biome: s.biome, x: s.center.x, y: s.center.y, w: s.w, h: s.h });
     sim.placesRev = (sim.placesRev || 0) + 1;
     if (s.kind === 'village') { addVillageVillagers(sim, s); ensureGolemsForPlaces(sim); }
-    addEvent(sim, 'world', 'Entdeckt: ' + s.name + ' · ' + (STRUCT_LABEL[s.kind] || 'Ort'));
+    const fx = PLACE_FX[s.kind];
+    addEvent(sim, 'world', 'Entdeckt: ' + s.name + ' · ' + (STRUCT_LABEL[s.kind] || 'Ort') + (fx ? ' · ' + fx.tag : ''));
+    if (s.kind === 'tower' && !sim._revealingTower) revealAllTowerPlaces(sim);
     return true;
   }
   function discoverStructuresInChunk(sim, ch) {
@@ -1633,8 +1861,113 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   function mergePlacesArray(sim, arr) {
     const map = placesFromArray(arr);
     if (!sim.places) sim.places = new Map();
-    for (const [k, p] of map) if (!sim.places.has(k)) { sim.places.set(k, p); sim.placesRev = (sim.placesRev || 0) + 1; }
+    let changed = false;
+    for (const [k, p] of map) if (!sim.places.has(k)) { sim.places.set(k, p); sim.placesRev = (sim.placesRev || 0) + 1; changed = true; }
+    if (changed) sim._placeFx = null;
     ensureVillagersForPlaces(sim);
+  }
+  // ---------- Ortsfunktionen ----------
+  const EMPTY_PLACE_LIST = [];
+  function getPlaceCenters(sim, kind) {
+    if (!sim || !sim.places || !sim.places.size) return EMPTY_PLACE_LIST;
+    const rev = sim.placesRev || 0;
+    let cache = sim._placeFx;
+    if (!cache || cache.rev !== rev || cache.size !== sim.places.size) {
+      const byKind = new Map();
+      for (const p of sim.places.values()) {
+        const s = getStructureAtCell(sim, p.gx, p.gy);
+        const cx = s && s.center ? s.center.x : p.x, cy = s && s.center ? s.center.y : p.y;
+        let arr = byKind.get(p.kind);
+        if (!arr) { arr = []; byKind.set(p.kind, arr); }
+        arr.push({ x: cx, y: cy, p });
+      }
+      cache = { rev, size: sim.places.size, byKind };
+      sim._placeFx = cache;
+    }
+    return cache.byKind.get(kind) || EMPTY_PLACE_LIST;
+  }
+  function nearPlaceList(list, x, y, radius) {
+    const r2 = radius * radius;
+    for (let i = 0; i < list.length; i++) {
+      const dx = x - list[i].x, dy = y - list[i].y;
+      if (dx * dx + dy * dy <= r2) return list[i];
+    }
+    return null;
+  }
+  function nearPlaceKind(sim, kind, x, y, radius) { return nearPlaceList(getPlaceCenters(sim, kind), x, y, radius); }
+  function revealNearbyPlaces(sim, s, radius) {
+    if (!s || !s.center) return 0;
+    const R = radius, gx0 = Math.floor((s.center.x - R) / STRUCT_CELL), gx1 = Math.floor((s.center.x + R) / STRUCT_CELL);
+    const gy0 = Math.floor((s.center.y - R) / STRUCT_CELL), gy1 = Math.floor((s.center.y + R) / STRUCT_CELL);
+    let added = 0;
+    for (let gy = gy0; gy <= gy1; gy++) for (let gx = gx0; gx <= gx1; gx++) {
+      const cand = getStructureAtCell(sim, gx, gy);
+      if (!cand || !cand.center) continue;
+      const dx = cand.center.x - s.center.x, dy = cand.center.y - s.center.y;
+      if (dx * dx + dy * dy > R * R) continue;
+      if (addPlace(sim, cand)) added++;
+    }
+    if (added) addEvent(sim, 'world', s.name + ' (Turm) deckt ' + added + ' weitere Orte auf.');
+    return added;
+  }
+  function revealAllTowerPlaces(sim) {
+    if (!sim || !sim.places || sim._revealingTower) return 0;
+    const done = new Set();
+    let added = 0, guard = 0;
+    sim._revealingTower = true;
+    try {
+      const pending = [];
+      for (const p of sim.places.values()) if (p.kind === 'tower') pending.push(p);
+      while (pending.length && guard++ < 10000) {
+        const p = pending.shift();
+        if (done.has(p.key)) continue;
+        done.add(p.key);
+        const s = getStructureAtCell(sim, p.gx, p.gy);
+        if (!s || s.kind !== 'tower') continue;
+        added += revealNearbyPlaces(sim, s, PLACE_FX.tower.radius);
+        for (const q of sim.places.values()) if (q.kind === 'tower' && !done.has(q.key)) pending.push(q);
+      }
+    } finally { sim._revealingTower = false; }
+    return added;
+  }
+  function placeUpkeepMul(sim, x, y, ti) {
+    if (!ti || !(ti.season === 3 || sim.weather === WEATHER_SNOW)) return 1;
+    const igloos = getPlaceCenters(sim, 'igloo');
+    return igloos.length && nearPlaceList(igloos, x, y, PLACE_FX.igloo.radius) ? PLACE_FX.igloo.winterMul : 1;
+  }
+  function mutationRateAt(sim, x, y) {
+    const base = sim.params ? Number(sim.params.mutRate) || 0 : 0;
+    const bonus = nearPlaceKind(sim, 'witch_hut', x, y, PLACE_FX.witch_hut.radius) ? PLACE_FX.witch_hut.mutationBonus : 0;
+    return clamp(base + bonus, 0, 1);
+  }
+  function mineBatTick(sim, ti) {
+    if (!ti || ti.daylight >= 0.30 || sim.tick % 300 !== 0) return 0;
+    const fx = PLACE_FX.mine, mines = getPlaceCenters(sim, 'mine');
+    if (!mines.length) return 0;
+    let spawned = 0;
+    const cl = sim.creatures;
+    for (let mi = 0; mi < mines.length; mi++) {
+      const mn = mines[mi];
+      const ch = sim.chunks.get(chunkKey(Math.floor(mn.x / CHUNK), Math.floor(mn.y / CHUNK)));
+      if (!ch) continue;
+      let bats = 0;
+      const r2 = fx.radius * fx.radius;
+      for (let i = 0; i < cl.length; i++) {
+        const c = cl[i]; if (!c.alive || c.type !== 'bat') continue;
+        const dx = c.x - mn.x, dy = c.y - mn.y;
+        if (dx * dx + dy * dy <= r2) bats++;
+      }
+      if (bats >= fx.maxBats || cl.length >= MAX_CREATURES * 0.96) continue;
+      const a = sim.rng() * TAU, r = 1.5 + sim.rng() * 2.5;
+      const x = clamp(mn.x + Math.cos(a) * r, ch.cx * CHUNK + 0.5, ch.cx * CHUNK + CHUNK - 0.5);
+      const y = clamp(mn.y + Math.sin(a) * r, ch.cy * CHUNK + 0.5, ch.cy * CHUNK + CHUNK - 0.5);
+      const c = createCreature(sim, 'bat', x, y, { age: 0, energy: 0 });
+      applyInitialState(sim, c);
+      c.hp = c.maxHp; c.mode = 'wander'; c.thinkTimer = 2 + (c.id % 4);
+      spawned++;
+    }
+    if (spawned) addEvent(sim, 'life', 'Fledermäuse verlassen eine Mine und jagen in der Nacht (' + spawned + ').');
+    return spawned;
   }
   function villagersToArray(list) {
     const out = [];
@@ -1829,15 +2162,18 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     }
     return {
       v: 1, seedStr: sim.seedStr, seedNum: sim.seedNum, tick: sim.tick, rngState: sim.rng.getState(),
-      params: { mutRate: sim.params.mutRate, growthMul: sim.params.growthMul },
+      params: { mutRate: sim.params.mutRate, growthMul: sim.params.growthMul, dynEvents: sim.params.dynEvents !== false },
       nextId: sim.nextId, maxGen: sim.maxGen, nextGenMilestone: sim.nextGenMilestone,
       records: sim.records, stats: sim.stats, pop: sim.pop,
       history: sim.history, events: sim.events, eventRev: sim.eventRev, sampleRev: sim.sampleRev,
       weather: sim.weather, weatherUntil: sim.weatherUntil, weatherIntensity: sim.weatherIntensity,
+      crisis: crisisToObj(sim.crisis), nextCrisisTick: sim.nextCrisisTick || 0,
+      chronicle: chronicleToObj(ensureChronicle(sim)), spTrend: spTrendToArray(sim.spTrend),
       terrainRev: sim.terrainRev, chunks, creatures,
       genealogy: genealogyToArray(sim.genealogy),
       edits: editsToArray(sim.edits),
       places: placesToArray(sim.places),
+      codex: codexToArray(sim.codex),
       golems: (sim.golems || []).map((g) => Object.assign({}, g)),
       storedChunks: sim.storedChunks ? Array.from(sim.storedChunks.values()) : []
     };
@@ -1882,7 +2218,8 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     const sim = createSim(data.seedStr, data.params || {});
     sim.chunks = new Map(); sim.creatures = []; sim.byId = new Map(); sim.gridBuckets = new Map(); sim.chunkCounts = new Map();
     sim.storedChunks = new Map(); sim.pausedIds = new Set();
-    sim.places = placesFromArray(data.places || []); sim.placesRev = sim.places.size;
+    sim.places = placesFromArray(data.places || []); sim.placesRev = sim.places.size; sim._placeFx = null;
+    sim.codex = codexFromArray(data.codex); sim.codexRev = 0;
     sim.villagers = []; sim._villagerKeys = new Set(); sim.villagersRev = 0; sim.structCache = new Map();
     sim.golems = []; sim._golemKeys = new Set();
     sim.edits = editsFromArray(data.edits || []);
@@ -1901,6 +2238,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       discoverStructuresInChunk(sim, ch);
     }
     if (!sim.chunks.size) for (let cy = -2; cy <= 2; cy++) for (let cx = -2; cx <= 2; cx++) ensureChunk(sim, cx, cy);
+    revealAllTowerPlaces(sim);
     for (const cd of (data.creatures || [])) restoreCreature(sim, cd);
     // In geladenen Chunks mitgespeicherte, pausierte Kreaturen wieder aktivieren.
     for (const ch of sim.chunks.values()) restoreChunkCreatures(sim, ch);
@@ -1916,9 +2254,16 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     const loadedSpecies = new Set();
     for (const c of sim.creatures) if (c.alive) loadedSpecies.add(c.type);
     if (data.pop) sim.pop = { herb: data.pop.herb || 0, carn: data.pop.carn || 0, monster: data.pop.monster || 0, species: data.pop.species || loadedSpecies.size };
+    sim.codex = codexFromArray(data.codex); sim.codexRev = 0;
     sim.weather = data.weather !== undefined ? data.weather : WEATHER_CLEAR;
     sim.weatherUntil = data.weatherUntil !== undefined ? data.weatherUntil : sim.tick + 1800;
     sim.weatherIntensity = data.weatherIntensity !== undefined ? data.weatherIntensity : 0.7;
+    sim.crisis = sim.params.dynEvents === false ? null : crisisFromObj(data.crisis); sim.crisisRev = 0;
+    sim.nextCrisisTick = (data.nextCrisisTick !== undefined && isFinite(Number(data.nextCrisisTick)) && Number(data.nextCrisisTick) > 0)
+      ? Math.max(sim.tick, Math.floor(Number(data.nextCrisisTick)))
+      : sim.tick + 1500 + (hashString(sim.seedStr + ':reload') % 1500);
+    sim.chronicle = data.chronicle ? chronicleFromObj(data.chronicle) : null; sim.chronicleRev = 0;
+    sim.spTrend = spTrendFromArray(data.spTrend); sim.trendRev = 0;
     sim.history = (data.history || []).slice();
     sim.events = (data.events || []).slice();
     sim.eventRev = data.eventRev || 0; sim.sampleRev = data.sampleRev || 0;
@@ -1938,6 +2283,9 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     }
     sim.placesRev = sim.places.size; updateVillagers(sim);
     buildGrid(sim);
+    if (!isChronicle(sim.chronicle)) initChronicle(sim, true);
+    else ensureChronicle(sim);
+    if (!sim.spTrend.length) recordSpeciesTrend(sim, true);
     return sim;
   }
 
@@ -1946,6 +2294,583 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     sim.events.push({ tick: sim.tick, stamp: eventStamp(sim.tick), cat, msg });
     if (sim.events.length > 90) sim.events.shift();
     sim.eventRev++;
+  }
+
+  // ---------- Arten-Kodex (Entdeckungen und Ziele; nur Metadaten, kein Einfluss auf RNG) ----------
+  const CODEX_GOAL_DEFS = [
+    { id: 'seen1', label: 'Erste Sichtung', desc: '1 Art entdecken', test: (sim) => codexSeenCount(sim) >= 1 },
+    { id: 'seen5', label: 'Forscherblick', desc: '5 Arten entdecken', test: (sim) => codexSeenCount(sim) >= 5 },
+    { id: 'seen10', label: 'Zehn Arten', desc: '10 Arten entdecken', test: (sim) => codexSeenCount(sim) >= 10 },
+    { id: 'seen15', label: 'Halbe Wildnis', desc: '15 Arten entdecken', test: (sim) => codexSeenCount(sim) >= 15 },
+    { id: 'seen20', label: 'Fast vollständig', desc: '20 Arten entdecken', test: (sim) => codexSeenCount(sim) >= 20 },
+    { id: 'seen28', label: 'Alle Arten', desc: 'Alle 28 Arten entdecken', test: (sim) => codexSeenCount(sim) >= SPECIES_KEYS.length },
+    { id: 'gen5', label: 'Generation 5', desc: 'Generation 5 erreichen', test: (sim) => (sim.maxGen || 0) >= 5 },
+    { id: 'gen10', label: 'Generation 10', desc: 'Generation 10 erreichen', test: (sim) => (sim.maxGen || 0) >= 10 }
+  ];
+  function makeCodex() { return { seen: new Map(), celebrated: new Set() }; }
+  function ensureCodex(sim) {
+    if (!sim.codex || !(sim.codex.seen instanceof Map) || !(sim.codex.celebrated instanceof Set)) sim.codex = codexFromArray(sim.codex);
+    return sim.codex;
+  }
+  function codexSeenCount(sim) {
+    return !!(sim && sim.codex && sim.codex.seen && typeof sim.codex.seen.size === 'number') ? sim.codex.seen.size : 0;
+  }
+  function codexToArray(codex) {
+    const out = { s: [], c: [] };
+    if (!codex) return out;
+    if (codex.seen instanceof Map) for (const k of SPECIES_KEYS) if (codex.seen.has(k)) out.s.push([k, Math.trunc(Number(codex.seen.get(k)) || 0)]);
+    if (codex.celebrated instanceof Set) for (const g of CODEX_GOAL_DEFS) if (codex.celebrated.has(g.id)) out.c.push(g.id);
+    return out;
+  }
+  function codexFromArray(data) {
+    const codex = makeCodex();
+    if (!data) return codex;
+    const seenRows = Array.isArray(data) ? data : (Array.isArray(data.s) ? data.s : []);
+    for (const row of seenRows) {
+      if (!Array.isArray(row) || !row[0]) continue;
+      const key = String(row[0]);
+      if (!SPECIES[key]) continue;
+      const t = Number(row[1]);
+      codex.seen.set(key, Number.isFinite(t) ? Math.trunc(t) : -1);
+    }
+    const celebrated = (!Array.isArray(data) && Array.isArray(data.c)) ? data.c : [];
+    for (const id of celebrated) if (CODEX_GOAL_DEFS.some((g) => g.id === id)) codex.celebrated.add(id);
+    return codex;
+  }
+  function checkCodexGoals(sim) {
+    if (!sim) return 0;
+    const codex = ensureCodex(sim);
+    let newly = 0;
+    for (const goal of CODEX_GOAL_DEFS) {
+      if (codex.celebrated.has(goal.id) || !goal.test(sim)) continue;
+      codex.celebrated.add(goal.id);
+      newly++;
+      addEvent(sim, 'life', 'Kodex-Ziel erreicht: ' + goal.label);
+    }
+    if (newly) sim.codexRev = (sim.codexRev || 0) + 1;
+    return newly;
+  }
+  function markSpeciesSeen(sim, types) {
+    if (!sim || !Array.isArray(types) || !types.length) return 0;
+    const codex = ensureCodex(sim);
+    let added = 0;
+    for (const raw of types) {
+      let type = null;
+      if (typeof raw === 'string') type = SPECIES[raw] ? raw : (LEGACY_SPECIES[raw] || null);
+      if (!type || !SPECIES[type] || codex.seen.has(type)) continue;
+      codex.seen.set(type, sim.tick >= 0 ? (sim.tick | 0) : 0);
+      added++;
+      sim.codexRev = (sim.codexRev || 0) + 1;
+      addEvent(sim, 'life', 'Kodex: ' + SPECIES[type].name + ' entdeckt (' + codex.seen.size + '/' + SPECIES_KEYS.length + ')');
+    }
+    if (added) checkCodexGoals(sim);
+    return added;
+  }
+
+  // ---------- Evolutions-Chronik (Meilensteine, Rekorde, Gen-Trends; deterministisch, kein RNG) ----------
+  const CHRONICLE_MAX = 60;
+  const TREND_TICKS = 900;       // alle 15 s bei 1×
+  const TREND_MAX = 40;          // letzte 10 Minuten
+  const CHRON_FLAG_KEYS = ['firstMutation', 'fastest', 'gen5', 'gen10', 'gen15', 'gen20'];
+  const CHRON_GENE_LABEL = { speed: 'Tempo', vision: 'Sichtweite', size: 'Größe', metabolism: 'Stoffwechsel', fertility: 'Fruchtbarkeit', hue: 'Farbe' };
+  const CHRON_RECORD_STEP = { speed: 0.06, vision: 0.8, size: 0.08, metabolism: 0.08, fertility: 0.05 };
+  const TREND_KEYS = SPECIES_KEYS.filter((k) => { const S = SPECIES[k]; return S && S.placeable && !S.monster && S.guild !== 'guardian'; });
+  function isChronicle(ch) { return !!(ch && Array.isArray(ch.entries) && ch.flags && ch.records); }
+  function makeChronicle() { return { entries: [], flags: {}, records: { speed: 0, vision: 0, size: 0, metabolism: 0, fertility: 0 }, goalSpeed: 0 }; }
+  function chronicleToObj(ch) {
+    if (!isChronicle(ch)) return null;
+    const f = {};
+    for (const k of CHRON_FLAG_KEYS) if (ch.flags[k]) f[k] = 1;
+    const r = GENE_KEYS.map((k) => Math.round((Number(ch.records[k]) || 0) * 1000) / 1000);
+    return { e: ch.entries.map((e) => [e.tick | 0, String(e.kind || 'info'), String(e.text || '').slice(0, 240)]), f, r, g: Math.round((Number(ch.goalSpeed) || 0) * 1000) / 1000 };
+  }
+  function chronicleFromObj(o) {
+    const ch = makeChronicle();
+    if (!o || typeof o !== 'object') return ch;
+    const list = Array.isArray(o.e) ? o.e : (Array.isArray(o.entries) ? o.entries : []);
+    for (const row of list) {
+      if (Array.isArray(row)) { const text = String(row[2] || '').slice(0, 240); if (text) ch.entries.push({ tick: Math.max(0, Math.floor(Number(row[0]) || 0)), kind: String(row[1] || 'info').slice(0, 20), text }); }
+      else if (row && typeof row === 'object') { const text = String(row.text || '').slice(0, 240); if (text) ch.entries.push({ tick: Math.max(0, Math.floor(Number(row.tick) || 0)), kind: String(row.kind || 'info').slice(0, 20), text }); }
+    }
+    ch.entries = ch.entries.slice(-CHRONICLE_MAX);
+    if (o.f && typeof o.f === 'object') for (const k of CHRON_FLAG_KEYS) if (o.f[k]) ch.flags[k] = 1;
+    if (Array.isArray(o.r)) GENE_KEYS.forEach((k, i) => { const v = Number(o.r[i]); if (isFinite(v) && v > 0) ch.records[k] = v; });
+    ch.goalSpeed = Number(o.g) || 0;
+    return ch;
+  }
+  function livingGeneMax(sim) {
+    const best = { speed: 0, vision: 0, size: 0, metabolism: 0, fertility: 0 }, holder = {};
+    const list = sim.creatures || [];
+    for (let i = 0; i < list.length; i++) {
+      const c = list[i]; if (!c.alive) continue;
+      const S = SPECIES[c.type]; if (!S || !S.placeable || S.monster || S.guild === 'guardian') continue;
+      for (let k = 0; k < GENE_KEYS.length; k++) { const gk = GENE_KEYS[k]; if (c.g[gk] > best[gk]) { best[gk] = c.g[gk]; holder[gk] = c; } }
+    }
+    return { best, holder };
+  }
+  function firstMutationInGenealogy(sim) {
+    if (!sim || !sim.genealogy) return false;
+    for (const n of sim.genealogy.values()) if (n && Array.isArray(n.m) && n.m.length) return true;
+    return false;
+  }
+  function initChronicle(sim, backfill) {
+    const ch = makeChronicle();
+    const mx = livingGeneMax(sim).best;
+    for (const k of GENE_KEYS) ch.records[k] = mx[k] || 0;
+    const fs = ch.records.speed || GENE_LIMITS.speed[0];
+    const headroom = Math.max(0, GENE_LIMITS.speed[1] - fs);
+    ch.goalSpeed = Math.min(GENE_LIMITS.speed[1], fs + Math.max(0.01, Math.min(0.05, headroom * 0.45)));
+    if (!backfill) {
+      ch.entries.push({ tick: sim.tick | 0, kind: 'start', text: 'Chronik beginnt · Seed ' + sim.seedStr });
+    } else {
+      if ((sim.maxGen || 0) >= 5) { ch.flags.gen5 = 1; ch.entries.push({ tick: sim.tick | 0, kind: 'gen', text: 'Generation 5 erreicht' }); }
+      if ((sim.maxGen || 0) >= 10) { ch.flags.gen10 = 1; ch.entries.push({ tick: sim.tick | 0, kind: 'gen', text: 'Generation 10 erreicht' }); }
+      if ((sim.maxGen || 0) >= 15) { ch.flags.gen15 = 1; ch.entries.push({ tick: sim.tick | 0, kind: 'gen', text: 'Generation 15 erreicht' }); }
+      if ((sim.maxGen || 0) >= 20) { ch.flags.gen20 = 1; ch.entries.push({ tick: sim.tick | 0, kind: 'gen', text: 'Generation 20 erreicht' }); }
+      if (firstMutationInGenealogy(sim)) { ch.flags.firstMutation = 1; ch.entries.push({ tick: sim.tick | 0, kind: 'mutation', text: 'Erste Mutation aus dem Stammbaum übernommen' }); }
+      if (!ch.entries.length) ch.entries.push({ tick: sim.tick | 0, kind: 'start', text: 'Chronik beginnt · Seed ' + sim.seedStr });
+    }
+    sim.chronicle = ch;
+    sim.chronicleRev = (sim.chronicleRev || 0) + 1;
+    return ch;
+  }
+  function ensureChronicle(sim) {
+    if (!sim) return makeChronicle();
+    if (!isChronicle(sim.chronicle) || !(Number(sim.chronicle.records && sim.chronicle.records.speed) > 0)) initChronicle(sim, true);
+    return sim.chronicle;
+  }
+  function addChronicle(sim, kind, text) {
+    const ch = ensureChronicle(sim);
+    ch.entries.push({ tick: sim.tick | 0, kind: kind || 'info', text: String(text).slice(0, 240) });
+    if (ch.entries.length > CHRONICLE_MAX) ch.entries.shift();
+    sim.chronicleRev = (sim.chronicleRev || 0) + 1;
+  }
+  function formatChronMutation(m) {
+    if (!Array.isArray(m)) return '';
+    const key = m[0], from = Number(m[1]) || 0, to = Number(m[2]) || 0;
+    if (key === 'hue') return 'Farbe ' + Math.round(from) + '° → ' + Math.round(to) + '°';
+    const d = to - from;
+    return (CHRON_GENE_LABEL[key] || key) + ' ' + (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(2);
+  }
+  function noteFirstMutation(sim, type, muts) {
+    if (!sim || !Array.isArray(muts) || !muts.length) return;
+    const ch = ensureChronicle(sim);
+    if (ch.flags.firstMutation) return;
+    ch.flags.firstMutation = 1;
+    const S = SPECIES[type] || SPECIES.hare;
+    const desc = muts.slice(0, 2).map(formatChronMutation).join(', ');
+    addChronicle(sim, 'mutation', 'Erste Mutation: ' + S.name + ' · ' + desc);
+    addEvent(sim, 'life', 'Chronik: Erste Mutation bei ' + S.name + ' · ' + desc);
+  }
+  function updateChronicle(sim) {
+    if (!sim) return false;
+    const ch = ensureChronicle(sim);
+    let changed = false;
+    const mx = livingGeneMax(sim);
+    for (const k of GENE_KEYS) {
+      const v = mx.best[k];
+      if (v > (ch.records[k] || 0) + 0.0001) {
+        const prev = ch.records[k] || 0;
+        const holder = mx.holder[k];
+        ch.records[k] = v;
+        const S = holder ? SPECIES[holder.type] : null;
+        const who = S && holder ? S.name + ' #' + holder.id : 'Art';
+        const label = CHRON_GENE_LABEL[k];
+        const fmtV = k === 'vision' ? v.toFixed(1) : (k === 'fertility' ? Math.round(v * 100) + ' %' : v.toFixed(2));
+        if (k === 'speed' && !ch.flags.fastest && v >= ch.goalSpeed) {
+          ch.flags.fastest = 1;
+          addChronicle(sim, 'record', 'Schnellster Läufer: ' + who + ' · Tempo ' + fmtV + '×');
+          addEvent(sim, 'life', 'Chronik: Schnellster Läufer · ' + who + ' mit Tempo ' + fmtV + '×');
+          changed = true;
+        } else if (v >= prev + CHRON_RECORD_STEP[k]) {
+          addChronicle(sim, 'record', 'Neuer Rekord: ' + label + ' ' + fmtV + ' · ' + who);
+          changed = true;
+        }
+      }
+    }
+    const genFlags = [[5, 'gen5'], [10, 'gen10'], [15, 'gen15'], [20, 'gen20']];
+    for (const [n, flag] of genFlags) {
+      if ((sim.maxGen || 0) >= n && !ch.flags[flag]) {
+        ch.flags[flag] = 1;
+        addChronicle(sim, 'gen', 'Generation ' + n + ' erreicht');
+        changed = true;
+      }
+    }
+    return changed;
+  }
+  function recordSpeciesTrend(sim, force) {
+    if (!sim) return 0;
+    if (!force && sim.tick % TREND_TICKS !== 0) return 0;
+    const acc = new Map();
+    const list = sim.creatures || [];
+    for (let i = 0; i < list.length; i++) {
+      const c = list[i]; if (!c.alive) continue;
+      const S = SPECIES[c.type]; if (!S || !S.placeable || S.monster || S.guild === 'guardian') continue;
+      let rec = acc.get(c.type);
+      if (!rec) { rec = { n: 0, sum: [0, 0, 0, 0, 0] }; acc.set(c.type, rec); }
+      rec.n++;
+      for (let k = 0; k < GENE_KEYS.length; k++) rec.sum[k] += c.g[GENE_KEYS[k]];
+    }
+    const sp = {};
+    for (let i = 0; i < TREND_KEYS.length; i++) {
+      const key = TREND_KEYS[i], rec = acc.get(key); if (!rec || !rec.n) continue;
+      const vals = [];
+      for (let k = 0; k < GENE_KEYS.length; k++) {
+        const gk = GENE_KEYS[k], lim = GENE_LIMITS[gk], avg = rec.sum[k] / rec.n;
+        vals.push(Math.round(clamp((avg - lim[0]) / (lim[1] - lim[0]), 0, 1) * 1000));
+      }
+      sp[key] = vals;
+    }
+    if (!Array.isArray(sim.spTrend)) sim.spTrend = [];
+    const last = sim.spTrend[sim.spTrend.length - 1];
+    if (last && last.tick === sim.tick) last.sp = sp;
+    else sim.spTrend.push({ tick: sim.tick | 0, sp });
+    if (sim.spTrend.length > TREND_MAX) sim.spTrend.shift();
+    sim.trendRev = (sim.trendRev || 0) + 1;
+    return 1;
+  }
+  function spTrendToArray(list) {
+    const out = [];
+    for (const row of (list || [])) {
+      if (!row || !row.sp) continue;
+      const flat = [row.tick | 0];
+      for (let ti = 0; ti < TREND_KEYS.length; ti++) {
+        const vals = row.sp[TREND_KEYS[ti]]; if (!Array.isArray(vals) || vals.length < GENE_KEYS.length) continue;
+        flat.push(TREND_KEYS[ti]);
+        for (let k = 0; k < GENE_KEYS.length; k++) flat.push(clamp(Math.round(Number(vals[k]) || 0), 0, 1000));
+      }
+      if (flat.length > 1) out.push(flat);
+    }
+    return out;
+  }
+  function spTrendFromArray(arr) {
+    const out = [];
+    if (!Array.isArray(arr)) return out;
+    for (const flat of arr) {
+      if (!Array.isArray(flat) || flat.length < 1 + 1 + GENE_KEYS.length) continue;
+      const tick = Math.max(0, Math.floor(Number(flat[0]) || 0)), sp = {};
+      for (let i = 1; i + GENE_KEYS.length < flat.length; i += 1 + GENE_KEYS.length) {
+        const key = String(flat[i]);
+        if (TREND_KEYS.indexOf(key) < 0) continue;
+        const vals = [];
+        for (let k = 0; k < GENE_KEYS.length; k++) vals.push(clamp(Math.round(Number(flat[i + 1 + k]) || 0), 0, 1000));
+        sp[key] = vals;
+      }
+      if (Object.keys(sp).length) out.push({ tick, sp });
+    }
+    return out.slice(-TREND_MAX);
+  }
+
+  // ---------- Dynamische Ereignisse und Krisen (deterministisch, nur sim.rng) ----------
+  const CRISIS_DEFS = {
+    migration: { name: 'Tierwanderung', short: 'Wanderung', desc: 'Eine Herde zieht ins Gebiet.' },
+    disease: { name: 'Krankheitswelle', short: 'Krankheit', desc: 'Eine Art wird krank; Futter hält die Energie hoch.' },
+    drought: { name: 'Dürrekatastrophe', short: 'Dürre', desc: 'Pflanzen wachsen langsamer und trocknen aus; Wasser und Wiese helfen.' },
+    wildfire: { name: 'Waldbrand', short: 'Waldbrand', desc: 'Flammen fressen Pflanzen; Wasser löscht sie.' },
+    cold: { name: 'Kälteeinbruch', short: 'Kälte', desc: 'Landtiere verbrauchen mehr Energie; Iglus schützen.' },
+    algae: { name: 'Algenblüte', short: 'Algenblüte', desc: 'Wassertiere leiden; mehr Wasser verdünnt die Blüte.' },
+    invasive: { name: 'Invasionsart', short: 'Invasionsart', desc: 'Eine gebietsfremde Art breitet sich aus.' }
+  };
+  const CRISIS_KEYS = ['migration', 'disease', 'drought', 'wildfire', 'cold', 'algae', 'invasive'];
+  const WILD_PLACEABLE_KEYS = SPECIES_KEYS.filter((k) => { const S = SPECIES[k]; return S && S.placeable && !S.monster && S.guild !== 'guardian'; });
+  function crisisToObj(c) {
+    if (!c || !CRISIS_DEFS[c.type]) return null;
+    const d = {};
+    for (const k in (c.data || {})) { const v = c.data[k]; if (typeof v === 'number' && isFinite(v)) d[k] = v; else if (typeof v === 'string') d[k] = v.slice(0, 40); }
+    return { t: c.type, s: Math.max(0, Math.floor(Number(c.start) || 0)), u: Math.max(0, Math.floor(Number(c.until) || 0)), d };
+  }
+  function crisisFromObj(o) {
+    if (!o || typeof o !== 'object' || !CRISIS_DEFS[o.t]) return null;
+    const d = {};
+    for (const k in (o.d || {})) { const v = o.d[k]; if (typeof v === 'number' && isFinite(v)) d[k] = v; else if (typeof v === 'string') d[k] = v.slice(0, 40); }
+    return { type: o.t, start: Math.max(0, Math.floor(Number(o.s) || 0)), until: Math.max(0, Math.floor(Number(o.u) || 0)), data: d };
+  }
+  function livingCountBySpecies(sim) {
+    const m = new Map();
+    const list = sim.creatures || [];
+    for (let i = 0; i < list.length; i++) if (list[i].alive) m.set(list[i].type, (m.get(list[i].type) || 0) + 1);
+    return m;
+  }
+  function loadedChunksSorted(sim) {
+    const arr = [];
+    for (const ch of sim.chunks.values()) arr.push(ch);
+    arr.sort((a, b) => (a.cx - b.cx) || (a.cy - b.cy));
+    return arr;
+  }
+  function waterCellCount(sim) {
+    let n = 0;
+    for (const ch of sim.chunks.values()) n += ch.waterCells ? ch.waterCells.length : 0;
+    return n;
+  }
+  function chooseCrisisType(sim, ti) {
+    const counts = livingCountBySpecies(sim), chunks = loadedChunksSorted(sim);
+    let grassChunks = 0, hasWater = false, diseaseMax = 0, aquatic = 0;
+    for (const ch of chunks) {
+      if (!ch.stats) updateChunkStats(ch);
+      if (ch.stats.grassArea >= 20) grassChunks++;
+      if (ch.stats.waterArea > 0) hasWater = true;
+    }
+    for (const [k, n] of counts) {
+      const S = SPECIES[k]; if (!S || S.monster || S.guild === 'guardian' || !S.placeable) continue;
+      if (n > diseaseMax) diseaseMax = n;
+      if (S.realm === 'water' || S.realm === 'amphibious') aquatic += n;
+    }
+    const candidates = [];
+    const add = (type, w) => { if (w > 0) candidates.push([type, w]); };
+    if (chunks.length && sim.creatures.length < MAX_CREATURES * 0.92) add('migration', 1.25);
+    if (diseaseMax >= 5) add('disease', 1.05);
+    if (ti.season !== 3 && sim.weather !== WEATHER_DROUGHT) add('drought', ti.season === 1 ? 1.15 : 0.85);
+    if (grassChunks) add('wildfire', (sim.weather === WEATHER_RAIN || sim.weather === WEATHER_STORM) ? 0.3 : 0.95);
+    add('cold', ti.season === 3 ? 0.55 : 1.0);
+    if (hasWater && aquatic >= 4) add('algae', 0.95);
+    if (chunks.length && sim.creatures.length < MAX_CREATURES * 0.9) add('invasive', 0.95);
+    if (!candidates.length) return null;
+    let total = 0; for (const c of candidates) total += c[1];
+    let r = sim.rng() * total;
+    for (const c of candidates) { r -= c[1]; if (r <= 0) return c[0]; }
+    return candidates[candidates.length - 1][0];
+  }
+  function pickDiseaseTarget(sim) {
+    const counts = livingCountBySpecies(sim);
+    const sorted = Array.from(counts.entries()).sort((a, b) => (a[0] < b[0] ? -1 : (a[0] > b[0] ? 1 : 0)));
+    const cand = []; let total = 0;
+    for (const [k, n] of sorted) {
+      const S = SPECIES[k]; if (!S || S.monster || S.guild === 'guardian' || !S.placeable || n < 5) continue;
+      cand.push([k, n]); total += n;
+    }
+    if (!cand.length) return null;
+    let r = sim.rng() * total;
+    for (const [k, n] of cand) { r -= n; if (r <= 0) return k; }
+    return cand[cand.length - 1][0];
+  }
+  function pickGroupSpecies(sim, mode) {
+    const chunks = loadedChunksSorted(sim).filter((ch) => { if (!ch.stats) updateChunkStats(ch); return ch.stats.grassArea >= 8 || ch.stats.waterArea >= 12; });
+    if (!chunks.length) return null;
+    const pool = WILD_PLACEABLE_KEYS.filter((k) => {
+      const S = SPECIES[k]; if (S.guild !== 'herb') return false;
+      if (S.realm === 'water' && waterCellCount(sim) < 12) return false;
+      return true;
+    });
+    if (!pool.length) return null;
+    let list = pool;
+    const counts = livingCountBySpecies(sim);
+    if (mode === 'invasive') {
+      const target = chunks[Math.floor(sim.rng() * chunks.length)];
+      let dom = 0, best = -1;
+      if (target.stats) for (let b = 0; b < 5; b++) { const v = (target.stats.grassBiome[b] || 0) + (target.stats.waterBiome[b] || 0); if (v > best) { best = v; dom = b; } }
+      const weird = pool.filter((k) => SPECIES[k].biomes.indexOf(dom) < 0 && (counts.get(k) || 0) < 6);
+      if (weird.length) list = weird;
+      else { const rare = pool.filter((k) => (counts.get(k) || 0) < 4); if (rare.length) list = rare; }
+    } else {
+      const present = pool.filter((k) => (counts.get(k) || 0) > 0);
+      if (present.length) list = present;
+    }
+    return list[Math.min(list.length - 1, Math.floor(sim.rng() * list.length))];
+  }
+  function spawnWildGroup(sim, sp, count, opts) {
+    opts = opts || {};
+    const S = SPECIES[sp]; if (!S) return 0;
+    if (sim.creatures.length >= MAX_CREATURES) return 0;
+    const chunks = loadedChunksSorted(sim).filter((ch) => { if (!ch.stats) updateChunkStats(ch); return ch.stats.grassArea >= 8 || ch.stats.waterArea >= 12; });
+    if (!chunks.length) return 0;
+    const anchor = chunks[Math.floor(sim.rng() * chunks.length)];
+    let spawned = 0;
+    for (let k = 0; k < count && sim.creatures.length < MAX_CREATURES; k++) {
+      let spot = null;
+      for (let tries = 0; tries < 30 && !spot; tries++) {
+        const ch = tries < 18 ? (sim.chunks.get(chunkKey(anchor.cx + Math.floor(sim.rng() * 3) - 1, anchor.cy + Math.floor(sim.rng() * 3) - 1)) || anchor) : chunks[Math.floor(sim.rng() * chunks.length)];
+        if (!ch) continue;
+        const s = randomHabitatSpot(ch, sp, sim.rng);
+        if (!s) continue;
+        if (S.realm !== 'air' && !canSpawnAt(sim, sp, s.x, s.y)) continue;
+        if (S.realm === 'air' && !sim.chunks.has(chunkKey(Math.floor(s.x / CHUNK), Math.floor(s.y / CHUNK)))) continue;
+        spot = s;
+      }
+      if (!spot) continue;
+      const c = createCreature(sim, sp, spot.x, spot.y, { age: 0, energy: 0, gen: 0 });
+      applyInitialState(sim, c);
+      c.energy = c.maxE * (0.86 + sim.rng() * 0.1);
+      c.hp = c.maxHp; c.mode = 'wander'; c.thinkTimer = 2 + (c.id % 4); c.cooldown = 0; c.age = Math.max(c.maturity, Math.floor(c.lifespan * 0.3));
+      spawned++;
+    }
+    return spawned;
+  }
+  function startCrisis(sim, type, ti) {
+    if (!sim || !CRISIS_DEFS[type] || !sim.params || sim.params.dynEvents === false) return false;
+    if (sim.crisis) endCrisis(sim, 'replaced');
+    const t = sim.tick, data = {};
+    let until = t + 1800;
+    if (type === 'migration') {
+      const sp = pickGroupSpecies(sim, 'migration'); if (!sp) return false;
+      const spawned = spawnWildGroup(sim, sp, 6 + Math.floor(sim.rng() * 5));
+      if (!spawned) return false;
+      data.sp = sp; data.count = spawned; until = t + 900;
+      addEvent(sim, 'crisis', 'Tierwanderung: ' + spawned + ' ' + SPECIES[sp].name + ' ziehen ins Gebiet.');
+    } else if (type === 'disease') {
+      const sp = pickDiseaseTarget(sim); if (!sp) return false;
+      const total = livingCountBySpecies(sim).get(sp) || 0;
+      data.sp = sp; data.killed = 0; data.limit = Math.max(1, Math.floor(total * 0.35));
+      until = t + 1500 + Math.floor(sim.rng() * 600);
+      addEvent(sim, 'crisis', 'Krankheitswelle bei ' + SPECIES[sp].name + ' · Futter hält die Energie hoch, Trennung hilft.');
+    } else if (type === 'drought') {
+      data.mul = 0.45; until = t + 2100;
+      addEvent(sim, 'crisis', 'Dürrekatastrophe: Pflanzen wachsen nur 45 % so schnell und trocknen aus. Wasser und Wiese helfen.');
+    } else if (type === 'wildfire') {
+      const chunks = loadedChunksSorted(sim).filter((ch) => { if (!ch.stats) updateChunkStats(ch); return ch.stats.grassArea >= 20; });
+      if (!chunks.length) return false;
+      const forest = chunks.filter((ch) => ch.stats.grassBiome[BIOME_FOREST] >= 20);
+      const pickFrom = (forest.length && sim.rng() < 0.75) ? forest : chunks;
+      const anchor = pickFrom[Math.floor(sim.rng() * pickFrom.length)];
+      const spot = randomMeadowInChunk(anchor, sim.rng); if (!spot) return false;
+      data.x = Math.floor(spot.x); data.y = Math.floor(spot.y); data.r = 3; data.burned = 0; data.killed = 0;
+      until = t + 840;
+      addEvent(sim, 'crisis', 'Waldbrand bei (' + data.x + ', ' + data.y + ') · Wasser löscht die Flammen.');
+    } else if (type === 'cold') {
+      until = t + 1800 + Math.floor(sim.rng() * 300);
+      addEvent(sim, 'crisis', 'Kälteeinbruch: Landtiere verbrauchen 55 % mehr Energie. Iglus und Futter helfen.');
+    } else if (type === 'algae') {
+      const counts = livingCountBySpecies(sim); let aquatic = 0;
+      for (const [k, n] of counts) { const S = SPECIES[k]; if (S && S.placeable && (S.realm === 'water' || S.realm === 'amphibious')) aquatic += n; }
+      const w0 = waterCellCount(sim);
+      if (aquatic < 4 || w0 < 8) return false;
+      data.w0 = w0; data.killed = 0; data.limit = Math.max(1, Math.floor(aquatic * 0.3));
+      until = t + 1800;
+      addEvent(sim, 'crisis', 'Algenblüte: Wassertiere verbrauchen 35 % mehr Energie. Mehr Wasser verdünnt die Blüte.');
+    } else if (type === 'invasive') {
+      const sp = pickGroupSpecies(sim, 'invasive'); if (!sp) return false;
+      const spawned = spawnWildGroup(sim, sp, 7 + Math.floor(sim.rng() * 4));
+      if (!spawned) return false;
+      data.sp = sp; data.count = spawned; data.introduced = spawned; until = t + 1500;
+      addEvent(sim, 'crisis', 'Invasionsart: ' + spawned + ' ' + SPECIES[sp].name + ' breiten sich aus · Räuber, Fels oder Meteorite begrenzen sie.');
+    } else return false;
+    sim.crisis = { type, start: t, until, data };
+    sim.crisisRev = (sim.crisisRev || 0) + 1;
+    return true;
+  }
+  function endCrisis(sim, mode, silent) {
+    const c = sim.crisis; if (!c) return false;
+    const def = CRISIS_DEFS[c.type] || { name: 'Ereignis' };
+    const d = c.data || {};
+    const spName = (k) => (SPECIES[k] ? SPECIES[k].name : 'Tiere');
+    let msg = def.name + ' endet.';
+    if (mode === 'off') msg = def.name + ' durch Einstellungen beendet.';
+    else if (mode === 'replaced') msg = def.name + ' endet vorzeitig.';
+    else if (c.type === 'disease') msg = 'Krankheitswelle bei ' + spName(d.sp) + ' endet · ' + (d.killed || 0) + ' Opfer.';
+    else if (c.type === 'wildfire') msg = (mode === 'water' ? 'Waldbrand mit Wasser gelöscht' : 'Waldbrand erlischt') + ' · ' + (d.burned || 0) + ' Felder verbrannt, ' + (d.killed || 0) + ' Opfer.';
+    else if (c.type === 'drought') msg = mode === 'rain' ? 'Regen beendet die Dürre.' : 'Dürrekatastrophe endet · Pflanzen erholen sich.';
+    else if (c.type === 'cold') msg = 'Kälteeinbruch endet · die Tiere erholen sich.';
+    else if (c.type === 'algae') msg = mode === 'water' ? 'Algenblüte durch mehr Wasser verdünnt.' : 'Algenblüte endet · ' + (d.killed || 0) + ' Opfer.';
+    else if (c.type === 'migration') msg = 'Tierwanderung: Die Herde aus ' + spName(d.sp) + ' hat sich verteilt.';
+    else if (c.type === 'invasive') {
+      const left = livingCountBySpecies(sim).get(d.sp) || 0;
+      const pushed = left <= Math.max(1, Math.floor((d.introduced || d.count || 1) * 0.35));
+      msg = 'Invasionsart ' + spName(d.sp) + (pushed ? ' zurückgedrängt' : ' etabliert') + ' · noch ' + left + ' Tiere.';
+    }
+    sim.crisis = null;
+    sim.crisisRev = (sim.crisisRev || 0) + 1;
+    if (!silent) addEvent(sim, 'crisis', msg);
+    if (mode !== 'off' && mode !== 'silent') sim.nextCrisisTick = sim.tick + 3000 + Math.floor(sim.rng() * 2400);
+    return true;
+  }
+  function setDynEvents(sim, enabled) {
+    if (!sim || !sim.params) return false;
+    const next = !!enabled;
+    if (!!sim.params.dynEvents === next) return false;
+    sim.params.dynEvents = next;
+    if (!next) {
+      if (sim.crisis) endCrisis(sim, 'off');
+      sim.nextCrisisTick = sim.tick + 1800;
+    } else {
+      if (!sim.crisis && (!sim.nextCrisisTick || sim.nextCrisisTick < sim.tick + 600)) sim.nextCrisisTick = sim.tick + 1200 + (hashString(sim.seedStr + ':events-on') % 1200);
+    }
+    return true;
+  }
+  function crisisTick(sim, ti) {
+    if (!sim || !sim.params || sim.params.dynEvents === false) return;
+    const c = sim.crisis;
+    if (c) {
+      if (sim.tick >= c.until) { endCrisis(sim, 'time'); return; }
+      const d = c.data || {};
+      if (c.type === 'wildfire') {
+        if (sim.tick % 15 !== 0) return;
+        const R = Math.min(8, 3 + Math.floor((sim.tick - c.start) / 140)); d.r = R;
+        const wet = sim.weather === WEATHER_RAIN || sim.weather === WEATHER_STORM;
+        for (let k = 0; k < 18; k++) {
+          const a = sim.rng() * TAU, rr = Math.sqrt(sim.rng()) * R;
+          const x = Math.floor(d.x + Math.cos(a) * rr), y = Math.floor(d.y + Math.sin(a) * rr);
+          const ch = sim.chunks.get(chunkKey(Math.floor(x / CHUNK), Math.floor(y / CHUNK))); if (!ch) continue;
+          const lx = ((x % CHUNK) + CHUNK) % CHUNK, ly = ((y % CHUNK) + CHUNK) % CHUNK, i = ly * CHUNK + lx;
+          if (ch.terrain[i] !== MEADOW) continue;
+          if (ch.plant[i] > 0.2 && (!wet || sim.rng() < 0.4)) { setPlant(sim, x, y, 0); recordEdit(sim, x, y, 'p', 0); d.burned = (d.burned || 0) + 1; }
+        }
+        const kr2 = 2.2 * 2.2, cl = sim.creatures;
+        for (let i = 0; i < cl.length && (d.killed || 0) < 10; i++) {
+          const q = cl[i]; if (!q.alive) continue;
+          const dx = q.x - (d.x + 0.5), dy = q.y - (d.y + 0.5);
+          if (dx * dx + dy * dy > kr2) continue;
+          if (sim.rng() < 0.22 && killCreature(sim, q, 'wildfire')) d.killed = (d.killed || 0) + 1;
+        }
+        if (sim.tick % 30 === 0) {
+          let water = 0, area = 0;
+          for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
+            if (dx * dx + dy * dy > R * R) continue;
+            const t = terrainAtLoaded(sim, d.x + dx, d.y + dy); if (t === -1) continue;
+            area++; if (t === WATER) water++;
+          }
+          if (area > 0 && water >= Math.max(6, Math.ceil(area * 0.12))) { endCrisis(sim, 'water'); return; }
+        }
+        return;
+      }
+      if (c.type === 'disease') {
+        if (sim.tick % 30 !== 0) return;
+        const sp = d.sp, cl = sim.creatures;
+        for (let i = 0; i < cl.length; i++) {
+          const q = cl[i]; if (!q.alive || q.type !== sp) continue;
+          if ((d.killed || 0) >= (d.limit || 1)) break;
+          if (!sim.chunks.has(creatureChunkKey(q))) continue;
+          if (sim.rng() < 0.024) {
+            q.energy = Math.max(0, q.energy - q.maxE * 0.16);
+            q.alertTicks = Math.max(q.alertTicks || 0, 30);
+            if ((q.energy < q.maxE * 0.5 ? sim.rng() < 0.25 : sim.rng() < 0.035) && killCreature(sim, q, 'disease')) d.killed = (d.killed || 0) + 1;
+          }
+        }
+        if ((d.killed || 0) >= (d.limit || 1)) endCrisis(sim, 'time');
+        return;
+      }
+      if (c.type === 'algae') {
+        if (sim.tick % 30 !== 0) return;
+        const cl = sim.creatures;
+        for (let i = 0; i < cl.length; i++) {
+          const q = cl[i]; if (!q.alive) continue;
+          const S = SPECIES[q.type]; if (!S || !S.placeable || S.realm !== 'water') continue;
+          if ((d.killed || 0) >= (d.limit || 1)) break;
+          if (!sim.chunks.has(creatureChunkKey(q))) continue;
+          if (sim.rng() < 0.02) {
+            q.energy = Math.max(0, q.energy - q.maxE * 0.12);
+            if (q.energy < q.maxE * 0.3 && sim.rng() < 0.18 && killCreature(sim, q, 'algae')) d.killed = (d.killed || 0) + 1;
+          }
+        }
+        if ((d.killed || 0) >= (d.limit || 1)) { endCrisis(sim, 'time'); return; }
+        if (waterCellCount(sim) >= (d.w0 || 0) + Math.max(8, Math.ceil((d.w0 || 0) * 0.12))) { endCrisis(sim, 'water'); return; }
+        return;
+      }
+      if (c.type === 'drought') {
+        if (sim.weather === WEATHER_RAIN || sim.weather === WEATHER_STORM) endCrisis(sim, 'rain');
+        return;
+      }
+      if (c.type === 'invasive') {
+        if (sim.tick % 60 !== 0) return;
+        const left = livingCountBySpecies(sim).get(d.sp) || 0;
+        if (left <= Math.max(1, Math.floor((d.introduced || d.count || 1) * 0.35))) endCrisis(sim, 'time');
+        return;
+      }
+      return;
+    }
+    if (sim.nextCrisisTick === undefined || !isFinite(sim.nextCrisisTick)) sim.nextCrisisTick = sim.tick + 1800;
+    if (sim.tick < sim.nextCrisisTick || sim.tick % 60 !== 0) return;
+    const type = chooseCrisisType(sim, ti);
+    if (type && startCrisis(sim, type, ti)) return;
+    sim.nextCrisisTick = sim.tick + 1200 + Math.floor(sim.rng() * 600);
   }
 
   // ---------- Genetik & Abstammung ----------
@@ -2005,8 +2930,9 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     g.hue = normHue(S.baseHue + off);
     return g;
   }
-  function makeChildGenome(sim, a, b) {
-    const S = SPECIES[a.type], ga = a.g, gb = b.g, rate = sim.params.mutRate, g = {}, muts = [];
+  function makeChildGenome(sim, a, b, rateOverride) {
+    const S = SPECIES[a.type], ga = a.g, gb = b.g, g = {}, muts = [];
+    const rate = clamp(rateOverride !== undefined ? Number(rateOverride) : sim.params.mutRate, 0, 1);
     for (const k of GENE_KEYS) {
       const base = (ga[k] + gb[k]) * 0.5;
       let v = base;
@@ -2189,8 +3115,9 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     else if (cause === 'meteor') bumpStat(sim, 'meteor', 1);
     else if (cause === 'sunrise') bumpStat(sim, 'sunrise', 1);
     else if (cause === 'golem') bumpStat(sim, 'golemKills', 1);
+    else if (cause === 'disease' || cause === 'algae' || cause === 'wildfire') bumpStat(sim, 'crisisKills', 1);
     const cx = Math.floor(c.x), cy = Math.floor(c.y);
-    if (cause !== 'sunrise' && cause !== 'golem' && terrainAtLoaded(sim, cx, cy) === MEADOW) {
+    if (cause !== 'sunrise' && cause !== 'golem' && cause !== 'wildfire' && terrainAtLoaded(sim, cx, cy) === MEADOW) {
       const add = (cause === 'predated' ? 0.35 : 0.8) * c.g.size;
       setPlant(sim, cx, cy, Math.min(PLANT_MAX, plantAtLoaded(sim, cx, cy) + add));
     }
@@ -2662,19 +3589,25 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       crowdMul = 1 + 1.8 * over / tgt;
     }
     if (sim.creatures.length > MAX_CREATURES * 0.88) crowdMul *= 2;
-    a.cooldown = Math.round(a.coolBase * (1.35 - 0.65 * a.g.fertility) * crowdMul);
-    b.cooldown = Math.round(b.coolBase * (1.35 - 0.65 * b.g.fertility) * crowdMul);
+    const midX = (a.x + b.x) * 0.5, midY = (a.y + b.y) * 0.5;
+    const temple = nearPlaceKind(sim, 'temple', midX, midY, PLACE_FX.temple.radius);
+    const templeMul = temple ? PLACE_FX.temple.cooldownMul : 1;
+    a.cooldown = Math.round(a.coolBase * (1.35 - 0.65 * a.g.fertility) * crowdMul * templeMul);
+    b.cooldown = Math.round(b.coolBase * (1.35 - 0.65 * b.g.fertility) * crowdMul * templeMul);
+    const mutRate = mutationRateAt(sim, midX, midY);
+    const childEnergyFrac = temple ? PLACE_FX.temple.childEnergyMul : 0.36;
     const childGen = Math.max(a.gen, b.gen) + 1;
     const guild = guildOf(a.type);
     for (let k = 0; k < litter; k++) {
       if (sim.creatures.length >= MAX_CREATURES) break;
-      const genome = makeChildGenome(sim, a, b);
+      const genome = makeChildGenome(sim, a, b, mutRate);
+      if (genome.muts.length) noteFirstMutation(sim, a.type, genome.muts);
       const spot = birthSpot(sim, a, b);
       const child = createCreature(sim, a.type, spot.x, spot.y, {
         genes: genome.genes, gen: childGen, age: 0, cooldown: 0, energy: 0, lifespan: undefined,
         parents: [a.id, b.id], muts: genome.muts
       });
-      child.energy = child.maxE * 0.36;
+      child.energy = child.maxE * childEnergyFrac;
       child.thinkTimer = 2 + (child.id % 4);
       a.offspring++; b.offspring++;
       bumpStat(sim, 'born', 1); bumpStat(sim, 'born_' + a.type, 1); bumpStat(sim, 'born_' + guild, 1);
@@ -2753,15 +3686,31 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   // ---------- Pflanzen ----------
   function growPlants(sim, ti) {
     const wmul = WEATHER_GROWTH[sim.weather] !== undefined ? WEATHER_GROWTH[sim.weather] : 1;
-    const rate = PLANT_BASE_GROWTH * sim.params.growthMul * wmul * (0.20 + 0.80 * ti.daylight) * SEASON_GROWTH[ti.season];
+    const drought = !!(sim.crisis && sim.crisis.type === 'drought');
+    const rate = PLANT_BASE_GROWTH * sim.params.growthMul * wmul * (0.20 + 0.80 * ti.daylight) * SEASON_GROWTH[ti.season] * (drought ? 0.45 : 1);
     const invMax = 1 / PLANT_MAX;
+    const dryTick = drought && sim.tick % 10 === 0;
+    const ruins = getPlaceCenters(sim, 'ruins');
+    const ruinR2 = PLACE_FX.ruins.radius * PLACE_FX.ruins.radius;
     for (const ch of sim.chunks.values()) {
       const plant = ch.plant, biome = ch.biome;
+      let placeMul = 1;
+      if (ruins.length) {
+        const x0 = ch.cx * CHUNK, x1 = x0 + CHUNK, y0 = ch.cy * CHUNK, y1 = y0 + CHUNK;
+        for (let ri = 0; ri < ruins.length; ri++) {
+          const rp = ruins[ri];
+          const dx = rp.x < x0 ? x0 - rp.x : (rp.x > x1 ? rp.x - x1 : 0);
+          const dy = rp.y < y0 ? y0 - rp.y : (rp.y > y1 ? rp.y - y1 : 0);
+          if (dx * dx + dy * dy <= ruinR2) { placeMul = PLACE_FX.ruins.growthMul; break; }
+        }
+      }
       for (let k = 0; k < ch.grass.length; k++) {
-        const i = ch.grass[k], p = plant[i];
+        const i = ch.grass[k];
+        let p = plant[i];
+        if (dryTick && p > 0.05) { p = Math.max(0, p - 0.0025); plant[i] = p; }
         if (p < PLANT_MAX) {
           const mul = biome ? BIOME_GROWTH[biome[i]] : 1;
-          plant[i] = p + rate * mul * (1 - p * invMax);
+          plant[i] = p + rate * mul * placeMul * (1 - p * invMax);
         }
       }
     }
@@ -2792,6 +3741,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     if (sim.history.length > HISTORY_MAX) sim.history.shift();
     sim.pop.herb = nH; sim.pop.carn = nC; sim.pop.monster = nM; sim.pop.species = active.size;
     sim.sampleRev++;
+    if (sim.tick % TREND_TICKS === 0) recordSpeciesTrend(sim);
   }
   function computeLiveStats(sim) {
     let nH = 0, nC = 0, nM = 0, sumGenH = 0, sumGenC = 0;
@@ -3020,10 +3970,14 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       seedStr, seedNum, rng, tick: 0,
       params: {
         mutRate: options.mutRate !== undefined ? options.mutRate : 0.12,
-        growthMul: options.growthMul !== undefined ? options.growthMul : 1.0
+        growthMul: options.growthMul !== undefined ? options.growthMul : 1.0,
+        dynEvents: options.dynEvents !== false
       },
       chunks: null, storedChunks: new Map(), pausedIds: new Set(), gridBuckets: null, chunkCounts: new Map(), edits: new Map(),
       places: new Map(), placesRev: 0, structCache: new Map(), villagers: [], villagersRev: 0, _villagerKeys: new Set(),
+      codex: makeCodex(), codexRev: 0, _placeFx: null,
+      crisis: null, nextCrisisTick: 0, crisisRev: 0,
+      chronicle: makeChronicle(), chronicleRev: 0, spTrend: [], trendRev: 0,
       golems: [], _golemKeys: new Set(),
       creatures: [], byId: new Map(), genealogy: new Map(), genealogyRev: 0, editsRev: 0, nextId: 1,
       gridHead: new Int32Array(1), gridNext: new Int32Array(256),
@@ -3077,6 +4031,8 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     recordSample(sim);
     ensureVillagersForPlaces(sim);
     updateVillagers(sim);
+    initChronicle(sim, false);
+    sim.nextCrisisTick = 1800 + (hashString(seedStr + ':events') % 2400);
     return sim;
   }
   function applyInitialState(sim, c, rng) {
@@ -3276,13 +4232,19 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       sim.weatherUntil = sim.tick + 1500 + Math.floor(sim.rng() * 2400);
       if (sim.weather !== prev) addEvent(sim, 'weather', WEATHER_TEXT[sim.weather]);
     }
+    crisisTick(sim, ti);
     ensureGolemsForPlaces(sim);
     nightMonsterTick(sim, ti);
+    mineBatTick(sim, ti);
     growPlants(sim, ti);
     buildGrid(sim);
     stepGolems(sim);
 
     const list = sim.creatures, n0 = list.length;
+    const coldSnap = !!(sim.crisis && sim.crisis.type === 'cold');
+    const algaeBloom = !!(sim.crisis && sim.crisis.type === 'algae');
+    const igloos = getPlaceCenters(sim, 'igloo');
+    const coldIgloo = igloos.length && (ti.season === 3 || sim.weather === WEATHER_SNOW || coldSnap);
     for (let i = 0; i < n0; i++) {
       const c = list[i];
       if (!c.alive) continue;
@@ -3294,7 +4256,11 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       if (c.attackCd > 0) c.attackCd--;
       if (c.wanderTicks > 0) c.wanderTicks--;
       if (c.ignoreTicks > 0) c.ignoreTicks--;
-      c.energy -= c.upkeep * (S.nocturnal && sim.daylight > 0.55 ? 0.4 : 1) * (S.monster ? 0.65 : 1);
+      const shelterMul = (coldIgloo && S.guild !== 'monster' && S.guild !== 'guardian' && S.realm === 'land' && nearPlaceList(igloos, c.x, c.y, PLACE_FX.igloo.radius)) ? PLACE_FX.igloo.winterMul : 1;
+      let crisisMul = 1;
+      if (coldSnap && S.placeable && (S.realm === 'land' || S.realm === 'amphibious')) crisisMul *= 1.55;
+      if (algaeBloom && S.placeable && S.realm === 'water') crisisMul *= 1.35;
+      c.energy -= c.upkeep * (S.nocturnal && sim.daylight > 0.55 ? 0.4 : 1) * (S.monster ? 0.65 : 1) * shelterMul * crisisMul;
       if (c.energy <= 0) { killCreature(sim, c, 'starve'); continue; }
       if (c.age >= c.lifespan) { killCreature(sim, c, 'age'); continue; }
       if (--c.thinkTimer <= 0) { c.thinkTimer = c.thinkEvery; think(sim, c); }
@@ -3341,6 +4307,8 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       addEvent(sim, 'life', 'Generation ' + sim.nextGenMilestone + ' erreicht');
       sim.nextGenMilestone += 5;
     }
+    checkCodexGoals(sim);
+    if (sim.tick % 120 === 0) updateChronicle(sim);
     if (sim.tick % SAMPLE_TICKS === 0) recordSample(sim);
   }
   function seasonAt(tick) { return Math.floor(tick / SEASON_TICKS) % 4; }
@@ -3476,21 +4444,30 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     return {
       v: 1, s: sim.seedStr,
       p: [Math.round(sim.params.mutRate * 1000) / 1000, Math.round(sim.params.growthMul * 100) / 100],
+      ev: sim.params.dynEvents === false ? 0 : 1,
       t: sim.tick, r: sim.rng.getState(),
       w: [sim.weather || 0, sim.weatherUntil || 0, Math.round((sim.weatherIntensity || 0.7) * 100) / 100],
+      cr: sim.params.dynEvents === false ? null : crisisToObj(sim.crisis), nt: sim.nextCrisisTick || 0,
+      ch: chronicleToObj(ensureChronicle(sim)), st: spTrendToArray(sim.spTrend),
       k: camInfo || null,
-      e: editsToArray(sim.edits), c: shareCreatureArray(sim), pl: placesToArray(sim.places)
+      e: editsToArray(sim.edits), c: shareCreatureArray(sim), pl: placesToArray(sim.places), cx: codexToArray(sim.codex)
     };
   }
   function createSimFromShare(d) {
     if (!d || d.v !== 1 || !d.s) throw new Error('Ungültiger Welt-Link');
     const pr = Array.isArray(d.p) ? d.p : [0.12, 1];
-    const sim = createSim(String(d.s), { mutRate: Number(pr[0]) || 0.12, growthMul: Number(pr[1]) || 1 });
+    const dynEvents = d.ev === undefined ? true : !!d.ev;
+    const sim = createSim(String(d.s), { mutRate: Number(pr[0]) || 0.12, growthMul: Number(pr[1]) || 1, dynEvents });
     sim.creatures = []; sim.byId = new Map(); sim.chunkCounts = new Map(); sim.genealogy = new Map(); sim.nextId = 1; sim.maxGen = 0; sim.nextGenMilestone = 5; sim.pausedIds = new Set();
     sim.golems = []; sim._golemKeys = new Set();
     applyEditsArray(sim, d.e || []);
     sim.edits = editsFromArray(d.e || []);
     if (Array.isArray(d.pl)) mergePlacesArray(sim, d.pl);
+    sim._placeFx = null; revealAllTowerPlaces(sim);
+    sim.codex = d.cx ? codexFromArray(d.cx) : makeCodex(); sim.codexRev = 0;
+    sim.crisis = dynEvents ? crisisFromObj(d.cr) : null; sim.crisisRev = 0;
+    sim.chronicle = d.ch ? chronicleFromObj(d.ch) : null; sim.chronicleRev = 0;
+    sim.spTrend = spTrendFromArray(d.st); sim.trendRev = 0;
     for (const key of sim.edits.keys()) { const ch = sim.chunks.get(key); if (ch) ch.wild = 1; }
     const shareTick = Math.max(0, Math.floor(Number(d.t) || 0)), shareTi = timeInfo(shareTick);
     for (const cr of (d.c || [])) {
@@ -3539,8 +4516,13 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     sim.timeInfo = timeInfo(sim.tick); sim.daylight = sim.timeInfo.daylight; sim.season = sim.timeInfo.season;
     sim.history = []; sim.events = []; sim.eventRev = 0; sim.sampleRev = 0;
     sim.nextGenMilestone = Math.max(5, Math.floor(sim.maxGen / 5) * 5 + 5);
+    sim.nextCrisisTick = (d.nt !== undefined && isFinite(Number(d.nt)) && Number(d.nt) > 0)
+      ? Math.max(sim.tick, Math.floor(Number(d.nt)))
+      : sim.tick + 1500 + (hashString(sim.seedStr + ':share') % 1800);
     sim.rng.setState(Number(d.r) >>> 0);
     recordSample(sim);
+    if (!isChronicle(sim.chronicle)) initChronicle(sim, true); else ensureChronicle(sim);
+    if (!sim.spTrend.length) recordSpeciesTrend(sim, true);
     sim.records.herb = Math.max(1, sim.pop.herb);
     sim.records.carn = Math.max(1, sim.pop.carn);
     addEvent(sim, 'world', 'Geteilte Welt geladen · Seed ' + sim.seedStr);
@@ -3553,11 +4535,15 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   // ---------- Export für Node-Tests (im Browser nicht aktiv) ----------
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
-      createSim, stepSim, applyTool, timeInfo, computeLiveStats, clockString, simDuration,
+      createSim, stepSim, growPlants, applyTool, timeInfo, computeLiveStats, clockString, simDuration,
       WORLD_W, WORLD_H, CELLS, CELL_PX, CANVAS_W, CANVAS_H, TICK_RATE, DAY_TICKS, SEASON_TICKS,
       SEASON_NAMES, SAMPLE_TICKS, HISTORY_MAX, CHART_WINDOW, PLANT_MAX, GENE_LIMITS, GENE_KEYS, SPECIES, SPECIES_KEYS, MUT_STEP, normSpecies, guildOf, spriteColor, buildSpriteRuns,
       MAX_CREATURES, MEADOW, WATER, ROCK, GRID_W, GRID_H, CHUNK, CHUNK_BUDGET, STORED_CHUNK_BUDGET, SIM_RADIUS_CX, SIM_RADIUS_CY, STRUCT_CELL, STRUCT_LABEL, STRUCT_GLYPH, STRUCT_DEFS, findNearest, terrainAt, plantAt, terrainAtLoaded, plantAtLoaded, setPlant, setTerrain,
       getStructureAtCell, applyStructuresToChunk, applyEditRecordToChunk, applyStructureAndEditOverrides, discoverStructuresInChunk, structureOverlapsChunk, structureCellStats, pickStructureType, placesToArray, placesFromArray, mergePlacesArray, updateVillagers, villagersToArray, villagersFromArray, ensureVillagersForPlaces,
+      PLACE_FX, getPlaceCenters, nearPlaceKind, nearPlaceList, placeUpkeepMul, mutationRateAt, revealNearbyPlaces, revealAllTowerPlaces, mineBatTick,
+      CODEX_GOAL_DEFS, makeCodex, ensureCodex, codexToArray, codexFromArray, markSpeciesSeen, checkCodexGoals, codexSeenCount,
+      CHRONICLE_MAX, TREND_TICKS, TREND_MAX, TREND_KEYS, makeChronicle, isChronicle, chronicleToObj, chronicleFromObj, initChronicle, ensureChronicle, addChronicle, updateChronicle, noteFirstMutation, recordSpeciesTrend, spTrendToArray, spTrendFromArray,
+      CRISIS_DEFS, CRISIS_KEYS, WILD_PLACEABLE_KEYS, crisisToObj, crisisFromObj, choosingCrisisType: chooseCrisisType, chooseCrisisType, pickDiseaseTarget, pickGroupSpecies, spawnWildGroup, startCrisis, endCrisis, setDynEvents, crisisTick, livingCountBySpecies, waterCellCount, loadedChunksSorted,
       WILD_SPAWN_INTERVAL, WILD_MIN_AREA,
       seedChunkWildlife, naturalSpawnTick, wildHerbTarget, recountPopulation, chunkWildRng, chunkSpeciesPlan, randomHabitatSpot, updateChunkStats, makeInitialGenomeRng, trimStoredChunks,
       createCreature, deriveCreature, applyInitialState, canHuntSpecies, findPrey, tryAttack, tryMate, tryGraze, tryAquaGraze, think, buildGrid, syncCreatureChunk,
@@ -3686,15 +4672,17 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     overlay: 'none', overlayGene: 'speed',
     ready: true, workerMode: false, pendingTool: 0, endStrokeAfterPending: false, lastToolSeq: 0,
     savePending: false, lastViewKey: '', lastViewSent: 0, linkSession: false,
-    familyKey: '', familyGenealogy: null
+    familyKey: '', familyGenealogy: null,
+    codexRev: -1, codexKey: '', codexAsked: new Set(), lastCodexScan: 0,
+    pheno: true, chronicleKey: '', trendSpecies: 'hare'
   };
   let sim = null;
   // ---------- Simulations-Worker & Render-Snapshot ----------
   function pixelWorkerMain() {
     let wsim = null;
-    let lastEventRev = -1, lastSampleRev = -1, lastGenealogyRev = -1, lastEditsRev = -1, lastPlacesRev = -1, lastVillagersRev = -1;
+    let lastEventRev = -1, lastSampleRev = -1, lastGenealogyRev = -1, lastEditsRev = -1, lastPlacesRev = -1, lastVillagersRev = -1, lastCodexRev = -1, lastChronicleRev = -1, lastTrendRev = -1;
     const lastChunkRev = new Map();
-    function resetCaches() { lastEventRev = -1; lastSampleRev = -1; lastGenealogyRev = -1; lastEditsRev = -1; lastPlacesRev = -1; lastVillagersRev = -1; lastChunkRev.clear(); }
+    function resetCaches() { lastEventRev = -1; lastSampleRev = -1; lastGenealogyRev = -1; lastEditsRev = -1; lastPlacesRev = -1; lastVillagersRev = -1; lastCodexRev = -1; lastChronicleRev = -1; lastTrendRev = -1; lastChunkRev.clear(); }
     function creatureSnap() {
       const out = [];
       for (const c of wsim.creatures) {
@@ -3728,16 +4716,18 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       for (const k of Array.from(lastChunkRev.keys())) if (!liveKeys.has(k)) lastChunkRev.delete(k);
       const snap = {
         type: 'snapshot', reqId: reqId || 0, tick: wsim.tick, seedStr: wsim.seedStr, seedNum: wsim.seedNum,
-        params: { mutRate: wsim.params.mutRate, growthMul: wsim.params.growthMul },
+        params: { mutRate: wsim.params.mutRate, growthMul: wsim.params.growthMul, dynEvents: wsim.params.dynEvents !== false },
         rngState: wsim.rng.getState(), nextId: wsim.nextId, maxGen: wsim.maxGen, nextGenMilestone: wsim.nextGenMilestone,
         weather: wsim.weather, weatherUntil: wsim.weatherUntil, weatherIntensity: wsim.weatherIntensity,
+        crisis: crisisToObj(wsim.crisis), crisisRev: wsim.crisisRev || 0, nextCrisisTick: wsim.nextCrisisTick || 0,
         pop: { herb: wsim.pop.herb || 0, carn: wsim.pop.carn || 0, monster: wsim.pop.monster || 0, species: wsim.pop.species || 0 },
         golems: golemsToArray(wsim.golems), stats: wsim.stats, records: wsim.records, terrainRev: wsim.terrainRev,
         chunkCounts: Array.from(wsim.chunkCounts.entries()), storedCount: wsim.storedChunks ? wsim.storedChunks.size : 0,
         pausedCount: wsim.pausedIds ? wsim.pausedIds.size : 0, pausedIds: wsim.pausedIds ? Array.from(wsim.pausedIds) : [],
         chunks, creatures: creatureSnap(), eventRev: wsim.eventRev, sampleRev: wsim.sampleRev,
         genealogyRev: wsim.genealogyRev || 0, editsRev: wsim.editsRev || 0,
-        placesRev: wsim.placesRev || 0, villagersRev: wsim.villagersRev || 0
+        placesRev: wsim.placesRev || 0, villagersRev: wsim.villagersRev || 0, codexRev: wsim.codexRev || 0,
+        chronicleRev: wsim.chronicleRev || 0, trendRev: wsim.trendRev || 0
       };
       if (fresh) snap.fresh = true;
       if (lastEventRev !== wsim.eventRev) { snap.events = wsim.events; lastEventRev = wsim.eventRev; }
@@ -3746,6 +4736,9 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       if (lastEditsRev !== (wsim.editsRev || 0)) { snap.edits = editsToArray(wsim.edits); lastEditsRev = wsim.editsRev || 0; }
       if (lastPlacesRev !== (wsim.placesRev || 0)) { snap.places = placesToArray(wsim.places); lastPlacesRev = wsim.placesRev || 0; }
       if (lastVillagersRev !== (wsim.villagersRev || 0)) { snap.villagers = villagersToArray(wsim.villagers); lastVillagersRev = wsim.villagersRev || 0; }
+      if (lastCodexRev !== (wsim.codexRev || 0)) { snap.codex = codexToArray(wsim.codex); lastCodexRev = wsim.codexRev || 0; }
+      if (lastChronicleRev !== (wsim.chronicleRev || 0)) { snap.chronicle = chronicleToObj(ensureChronicle(wsim)); lastChronicleRev = wsim.chronicleRev || 0; }
+      if (lastTrendRev !== (wsim.trendRev || 0)) { snap.spTrend = spTrendToArray(wsim.spTrend); lastTrendRev = wsim.trendRev || 0; }
       if (toolResult) snap.toolResult = toolResult;
       return { snap, transfer };
     }
@@ -3776,7 +4769,13 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
           const res = applyTool(wsim, m.tool, m.cx, m.cy, m.opts || {});
           postSnap(m, false, { id: m.id, tool: m.tool, res });
         } else if (m.type === 'event') { addEvent(wsim, m.cat || 'tool', m.msg); postSnap(m, false); }
-        else if (m.type === 'params') { wsim.params.mutRate = Number(m.mutRate); wsim.params.growthMul = Number(m.growthMul); }
+        else if (m.type === 'see') { markSpeciesSeen(wsim, m.types || []); postSnap(m, false); }
+        else if (m.type === 'params') {
+          wsim.params.mutRate = Number(m.mutRate); wsim.params.growthMul = Number(m.growthMul);
+          let toggled = false;
+          if (m.dynEvents !== undefined) toggled = setDynEvents(wsim, !!m.dynEvents);
+          if (toggled) postSnap(m, false);
+        }
         else if (m.type === 'save') {
           const data = serializeSim(wsim);
           if (Array.isArray(m.cam)) data.cam = m.cam.slice(0, 3);
@@ -3792,15 +4791,17 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   function makeMirrorSim(seedStr) {
     return {
       seedStr, seedNum: hashString(seedStr), tick: 0,
-      params: { mutRate: 0.12, growthMul: 1 },
+      params: { mutRate: 0.12, growthMul: 1, dynEvents: true },
+      crisis: null, nextCrisisTick: 0, crisisRev: 0, chronicle: makeChronicle(), chronicleRev: 0, spTrend: [], trendRev: 0,
       chunks: new Map(), storedChunks: new Map(), _storedCount: 0, _pausedCount: 0, _pausedIds: new Set(), gridBuckets: new Map(), chunkCounts: new Map(), edits: new Map(),
       places: new Map(), placesRev: 0, villagers: [], _villagerKeys: new Set(), villagersRev: 0, structCache: new Map(),
+      codex: makeCodex(), codexRev: 0,
       golems: [], _golemKeys: new Set(),
       creatures: [], byId: new Map(), genealogy: new Map(), genealogyRev: 0, editsRev: 0, nextId: 1,
       rng: { getState() { return 0; }, setState() {} },
       events: [], eventRev: -1, history: [], sampleRev: -1, pop: { herb: 0, carn: 0, monster: 0, species: 0 },
       maxGen: 0, nextGenMilestone: 5, records: { herb: 0, carn: 0, monster: 0 },
-      stats: { born: 0, pred: 0, starve: 0, old: 0, meteor: 0, sunrise: 0, golemKills: 0, born_herb: 0, born_carn: 0, starve_herb: 0, starve_carn: 0, old_herb: 0, old_carn: 0 },
+      stats: { born: 0, pred: 0, starve: 0, old: 0, meteor: 0, sunrise: 0, golemKills: 0, crisisKills: 0, born_herb: 0, born_carn: 0, starve_herb: 0, starve_carn: 0, old_herb: 0, old_carn: 0 },
       terrainRev: 0, daylight: 1, season: 0, timeInfo: null,
       weather: 0, weatherUntil: 0, weatherIntensity: 0.7
     };
@@ -3808,10 +4809,13 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   function applyWorkerSnapshot(m) {
     if (!m || m.empty) return;
     if (m.fresh || !sim || sim.seedStr !== m.seedStr) sim = makeMirrorSim(m.seedStr);
-    sim.tick = m.tick; sim.params = { mutRate: m.params.mutRate, growthMul: m.params.growthMul };
+    sim.tick = m.tick; sim.params = { mutRate: m.params.mutRate, growthMul: m.params.growthMul, dynEvents: m.params.dynEvents !== false };
     if (sim.rng && sim.rng.setState) sim.rng.setState(m.rngState); else sim.rng = { getState() { return m.rngState; }, setState() {} };
     sim.nextId = m.nextId; sim.maxGen = m.maxGen; sim.nextGenMilestone = m.nextGenMilestone;
     sim.weather = m.weather; sim.weatherUntil = m.weatherUntil; sim.weatherIntensity = m.weatherIntensity;
+    sim.crisis = crisisFromObj(m.crisis); sim.crisisRev = m.crisisRev || 0; sim.nextCrisisTick = m.nextCrisisTick || 0;
+    sim.chronicleRev = m.chronicleRev || 0; if (m.chronicle) sim.chronicle = chronicleFromObj(m.chronicle);
+    sim.trendRev = m.trendRev || 0; if (m.spTrend) sim.spTrend = spTrendFromArray(m.spTrend);
     sim.pop = m.pop ? { herb: m.pop.herb || 0, carn: m.pop.carn || 0, monster: m.pop.monster || 0, species: m.pop.species || 0 } : sim.pop;
     sim.stats = m.stats; sim.records = m.records; sim.terrainRev = m.terrainRev;
     sim.chunkCounts = new Map(m.chunkCounts || []);
@@ -3820,11 +4824,12 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     sim._pausedIds = new Set(m.pausedIds || []);
     sim.eventRev = m.eventRev; sim.sampleRev = m.sampleRev; sim.genealogyRev = m.genealogyRev; sim.editsRev = m.editsRev;
     sim.placesRev = m.placesRev || 0; sim.villagersRev = m.villagersRev || 0;
+    sim.codexRev = m.codexRev || 0; if (m.codex) sim.codex = codexFromArray(m.codex);
     if (m.events) sim.events = m.events;
     if (m.history) sim.history = m.history;
     if (m.genealogy) sim.genealogy = genealogyFromArray(m.genealogy);
     if (m.edits) sim.edits = editsFromArray(m.edits);
-    if (m.places) sim.places = placesFromArray(m.places);
+    if (m.places) { sim.places = placesFromArray(m.places); sim._placeFx = null; }
     sim.golems = golemsFromArray(m.golems || [], sim);
     if (m.villagers) { const vr = villagersFromArray(m.villagers); sim.villagers = vr.list; sim._villagerKeys = vr.keys; }
     const seen = new Set(), pscale = PLANT_MAX / 255;
@@ -4133,8 +5138,10 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     }
     if (!sim) {
       if (!resetParams && opts.loadSave) restored = loadSimFromStorage(seedStr);
-      sim = restored || createSim(seedStr, { mutRate: Number($('mutSlider').value) / 100, growthMul: Number($('growthSlider').value) / 100 });
+      const dynDefault = !$('chkDynEvents') || $('chkDynEvents').checked !== false;
+      sim = restored || createSim(seedStr, { mutRate: Number($('mutSlider').value) / 100, growthMul: Number($('growthSlider').value) / 100, dynEvents: dynDefault });
     }
+    if ($('chkDynEvents')) $('chkDynEvents').checked = sim.params.dynEvents !== false;
     if (restored || fromShare) {
       $('mutSlider').value = String(Math.round(sim.params.mutRate * 100));
       $('growthSlider').value = String(Math.round(sim.params.growthMul * 100));
@@ -4155,7 +5162,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     cam.follow = false; cam.tween = null; drag = null; pinch = null; toolPtr = null; ptrs.clear();
     canvas.classList.remove('dragging'); lastTap = null;
     ui.strokeFood = 0; ui.strokeRock = 0; ui.simAcc = 0; ui.effects = [];
-    ui.logRev = -1; ui.sampleRev = -1; ui.placesRev = -1; ui.lastUi = 0; ui.lastCharts = 0; ui.cache = null; ui.cacheKey = '';
+    ui.logRev = -1; ui.sampleRev = -1; ui.placesRev = -1; ui.codexRev = -1; ui.codexKey = ''; ui.codexAsked = new Set(); ui.lastCodexScan = 0; ui.lastUi = 0; ui.lastCharts = 0; ui.cache = null; ui.cacheKey = '';
     setTool('select');
     cam.zoom = 1; camApplyBase(false);
     if (opts.loadSave && sim.cam) applyCamInfo(sim.cam);
@@ -4177,7 +5184,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     cam.follow = false; cam.tween = null; drag = null; pinch = null; toolPtr = null; ptrs.clear();
     canvas.classList.remove('dragging'); lastTap = null;
     ui.strokeFood = 0; ui.strokeRock = 0; ui.simAcc = 0; ui.effects = []; ui.savedTick = -1;
-    ui.logRev = -1; ui.sampleRev = -1; ui.placesRev = -1; ui.lastUi = 0; ui.lastCharts = 0; ui.cache = null; ui.cacheKey = '';
+    ui.logRev = -1; ui.sampleRev = -1; ui.placesRev = -1; ui.codexRev = -1; ui.codexKey = ''; ui.codexAsked = new Set(); ui.lastCodexScan = 0; ui.lastUi = 0; ui.lastCharts = 0; ui.cache = null; ui.cacheKey = '';
     ui.lastViewKey = ''; ui.lastViewSent = 0; ui.lastSave = performance.now();
     WORKER.busySteps = 0; WORKER.saveCache = null; WORKER.savePending = false; WORKER.epoch = (WORKER.epoch || 0) + 1;
     setTool('select');
@@ -4196,7 +5203,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       if (data) { msg = { type: 'load', data }; if (Array.isArray(data.cam)) loadedCam = data.cam; }
       else {
         if (resetParams) deleteSave(seedStr);
-        msg = { type: 'reset', seed: seedStr, options: { mutRate: Number($('mutSlider').value) / 100, growthMul: Number($('growthSlider').value) / 100 } };
+        msg = { type: 'reset', seed: seedStr, options: { mutRate: Number($('mutSlider').value) / 100, growthMul: Number($('growthSlider').value) / 100, dynEvents: !$('chkDynEvents') || $('chkDynEvents').checked !== false } };
       }
     }
     if (!opts.link) { try { localStorage.setItem(LAST_SEED_KEY, seedStr); } catch (_) { /* optional */ } }
@@ -4206,6 +5213,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     if (loadedCam) applyCamInfo(loadedCam);
     $('mutSlider').value = String(Math.round(sim.params.mutRate * 100));
     $('growthSlider').value = String(Math.round(sim.params.growthMul * 100));
+    if ($('chkDynEvents')) $('chkDynEvents').checked = sim.params.dynEvents !== false;
     syncSliderOutputs();
     const fromShare = msg.type === 'fromShare', loaded = msg.type === 'load';
     if (opts.link && hasSavedWorld(sim.seedStr)) {
@@ -4268,8 +5276,22 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     if (!sim) return;
     sim.params.mutRate = Number($('mutSlider').value) / 100;
     sim.params.growthMul = Number($('growthSlider').value) / 100;
+    const dyn = $('chkDynEvents') ? $('chkDynEvents').checked : true;
     syncSliderOutputs();
-    if (ui.workerMode && WORKER.worker) { try { WORKER.worker.postMessage({ type: 'params', mutRate: sim.params.mutRate, growthMul: sim.params.growthMul }); } catch (_) { /* optional */ } }
+    if (ui.workerMode && WORKER.worker) {
+      sim.params.dynEvents = dyn;
+      try { WORKER.worker.postMessage({ type: 'params', mutRate: sim.params.mutRate, growthMul: sim.params.growthMul, dynEvents: dyn }); } catch (_) { /* optional */ }
+    } else if (setDynEvents(sim, dyn)) {
+      updateHud(); updateInspector(); if (activeDrawer === 'chronik') renderChronicle();
+    }
+  }
+  function applyDynToggle() {
+    if (!sim) return;
+    applyParams();
+    if (ui.workerMode && WORKER.worker) {
+      flashToolHint($('chkDynEvents') && $('chkDynEvents').checked ? 'Dynamische Ereignisse aktiviert.' : 'Dynamische Ereignisse aus – laufende Krise beendet.');
+    }
+    updateHud(); if (activeDrawer === 'chronik') renderChronicle();
   }
 
   // ---------- Werkzeuge ----------
@@ -4354,10 +5376,10 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
         if (tr) {
           const res = tr.res || {};
           if (res.ok) {
-            if (tool === 'feed') ui.strokeFood += res.added || 0;
+            if (tool === 'feed') { ui.strokeFood += res.added || 0; completeGuide('feed'); }
             else if (tool === 'rock' || tool === 'water' || tool === 'meadow') ui.strokeRock += res.placed || 0;
             else if (tool === 'meteor') { addImpactFx(res.x, res.y); updateStats(); }
-            else if (tool === 'species') updateStats();
+            else if (tool === 'species') { requestCodexSeen([res.type || ui.speciesKey]); completeGuide('species'); updateStats(); }
           } else if (res.reason === 'capacity') flashToolHint('Chunk ist voll – mehr Pflanzen schaffen oder anderen Chunk wählen.');
           else if (res.reason === 'habitat') flashToolHint('Kein passendes Gelände in der Nähe – z. B. Wasser für Fische, Wiese für Landtiere.');
         }
@@ -4370,7 +5392,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     }
     if (tool === 'feed') {
       const res = applyTool(sim, 'feed', p.cx, p.cy, { radius: ui.brushSize });
-      if (res.ok) ui.strokeFood += res.added;
+      if (res.ok) { ui.strokeFood += res.added; completeGuide('feed'); }
       return res.ok;
     }
     if (tool === 'rock' || tool === 'water' || tool === 'meadow') {
@@ -4380,7 +5402,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     }
     if (tool === 'species') {
       const res = applyTool(sim, 'species', p.cx, p.cy, { species: ui.speciesKey });
-      if (res.ok) updateStats();
+      if (res.ok) { requestCodexSeen([ui.speciesKey]); completeGuide('species'); updateStats(); }
       else if (res.reason === 'capacity') flashToolHint('Chunk ist voll – mehr Pflanzen schaffen oder anderen Chunk wählen.');
       else if (res.reason === 'habitat') flashToolHint('Kein passendes Gelände in der Nähe – z. B. Wasser für Fische, Wiese für Landtiere.');
       return res.ok;
@@ -4422,6 +5444,8 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     const hit = pickCreature(p, touch ? 30 : 22);
     ui.selected = hit || null;
     if (hit) {
+      requestCodexSeen([hit.type]);
+      completeGuide('select');
       openDrawer('kreatur');
       startFollow(hit, true);
     } else {
@@ -4568,7 +5592,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
   // ---------- Menüs (Seitenfächer) ----------
-  const DRAWER_IDS = { kreatur: 'drawerKreatur', stats: 'drawerStats', events: 'drawerEvents', orte: 'drawerOrte', settings: 'drawerSettings' };
+  const DRAWER_IDS = { kreatur: 'drawerKreatur', stats: 'drawerStats', events: 'drawerEvents', orte: 'drawerOrte', arten: 'drawerArten', chronik: 'drawerChronik', settings: 'drawerSettings' };
   let activeDrawer = null;
   function syncDrawerButtons() {
     document.querySelectorAll('.menu-btn[data-drawer]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.drawer === activeDrawer)));
@@ -4605,12 +5629,15 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     const d = $(DRAWER_IDS[name]); if (d) d.hidden = false;
     updateDrawerInset();
     syncDrawerButtons();
-    if (name === 'stats') requestAnimationFrame(() => drawCharts());
+    if (name === 'stats') { requestAnimationFrame(() => drawCharts()); completeGuide('stats'); }
     if (name === 'orte') { ui.placesRev = -1; renderPlaces(); }
+    if (name === 'arten') renderCodex();
+    if (name === 'chronik') renderChronicle();
   }
   function closeDrawers() {
     if (!activeDrawer) return;
     const d = $(DRAWER_IDS[activeDrawer]); if (d) d.hidden = true;
+    resetHelpPanels();
     activeDrawer = null;
     updateDrawerInset();
     syncDrawerButtons();
@@ -4801,6 +5828,17 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
   });
   $('mutSlider').addEventListener('input', applyParams);
   $('growthSlider').addEventListener('input', applyParams);
+  if ($('chkDynEvents')) $('chkDynEvents').addEventListener('change', applyDynToggle);
+  if ($('chkPheno')) $('chkPheno').addEventListener('change', () => {
+    ui.pheno = $('chkPheno').checked;
+    try { localStorage.setItem(PHENO_KEY, ui.pheno ? '1' : '0'); } catch (_) { /* optional */ }
+    updateInspector();
+  });
+  if ($('btnShowGuide')) $('btnShowGuide').addEventListener('click', () => { showGuide(true); closeDrawers(); });
+  if ($('guideSkip')) $('guideSkip').addEventListener('click', skipGuide);
+  if ($('guideList')) $('guideList').addEventListener('click', onGuideClick);
+  if ($('trendSpecies')) $('trendSpecies').addEventListener('change', () => { ui.trendSpecies = $('trendSpecies').value; renderTrends(); });
+  document.querySelectorAll('.help-btn[data-help]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); toggleHelp(b.dataset.help); }));
   $('brushSlider').addEventListener('input', () => {
     ui.brushSize = clamp(Math.round(Number($('brushSlider').value) || 2), 1, 5);
     $('brushOut').textContent = String(ui.brushSize);
@@ -4916,6 +5954,19 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     const wi = sim.weather || 0;
     $('hudWeather').textContent = WEATHER_NAMES[wi];
     $('hudWeatherChip').className = 'hud-chip weather-' + WEATHER_CLASS[wi];
+    const chipC = $('hudCrisisChip');
+    if (chipC) {
+      const cr = sim.crisis && CRISIS_DEFS[sim.crisis.type] ? sim.crisis : null;
+      chipC.hidden = !cr;
+      chipC.setAttribute('aria-hidden', cr ? 'false' : 'true');
+      if (cr) {
+        const def = CRISIS_DEFS[cr.type];
+        const rest = Math.max(0, Math.ceil((cr.until - sim.tick) / TICK_RATE));
+        $('hudCrisis').textContent = '⚠ ' + def.name + ' · ' + rest + ' s';
+        chipC.title = def.desc;
+        chipC.className = 'hud-chip crisis-chip crisis-' + cr.type;
+      } else { $('hudCrisis').textContent = ''; }
+    }
     const meta = $('worldMeta');
     const storedCount = sim._storedCount !== undefined ? sim._storedCount : (sim.storedChunks ? sim.storedChunks.size : 0);
     const pausedCount = sim._pausedCount || 0;
@@ -5020,6 +6071,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     if (!c) {
       $('insEmpty').hidden = false; $('insCard').hidden = true;
       $('insBadge').textContent = 'Keine Auswahl'; $('insBadge').className = 'badge';
+      if ($('insPheno')) { $('insPheno').hidden = true; $('insPheno').textContent = ''; }
       return;
     }
     $('insEmpty').hidden = true; $('insCard').hidden = false;
@@ -5057,6 +6109,372 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     const hueColor = 'hsl(' + c.g.hue.toFixed(1) + ',65%,58%)';
     $('gdot-hue').style.background = hueColor;
     $('gbar-hue').style.left = clamp(c.g.hue / 360 * 100, 0, 100).toFixed(1) + '%';
+    updatePhenoInspector(c);
+  }
+
+  // ---------- Merkmale am Tier, Hilfe, Einstieg & Chronik ----------
+  const PHENO_KEY = 'pixellife.pheno.v1';
+  const GUIDE_KEY = 'pixellife.guide.v1';
+  const GUIDE_STEPS = ['select', 'feed', 'species', 'stats', 'village'];
+  const TREND_GENE_LIST = [
+    ['speed', 'Tempo', '#ffd166', (v) => v.toFixed(2) + '×'],
+    ['vision', 'Sichtweite', '#57e2c2', (v) => v.toFixed(1)],
+    ['size', 'Größe', '#ff9a6b', (v) => v.toFixed(2)],
+    ['metabolism', 'Stoffwechsel', '#b79cff', (v) => v.toFixed(2)],
+    ['fertility', 'Fruchtbarkeit', '#c6f45f', (v) => Math.round(v * 100) + ' %']
+  ];
+  const CHRON_KIND_LABEL = { start: 'Start', mutation: 'Mutation', record: 'Rekord', gen: 'Generation', crisis: 'Krise', goal: 'Ziel', info: 'Notiz' };
+  function loadPhenoPref() {
+    try { ui.pheno = localStorage.getItem(PHENO_KEY) !== '0'; } catch (_) { ui.pheno = true; }
+    if ($('chkPheno')) $('chkPheno').checked = ui.pheno;
+  }
+  function phenoTraits(c) {
+    const S = c && SPECIES[c.type]; if (!S || !S.placeable) return [];
+    const d = S.defaults, out = [];
+    if (c.g.speed >= d.speed * 1.12) out.push({ key: 'fast', label: 'Schnell' });
+    if (c.g.size >= d.size * 1.12) out.push({ key: 'big', label: 'Groß' });
+    if (c.g.vision >= d.vision * 1.12) out.push({ key: 'sharp', label: 'Scharfäugig' });
+    return out;
+  }
+  function updatePhenoInspector(c) {
+    const el = $('insPheno'); if (!el) return;
+    const traits = phenoTraits(c);
+    if (!traits.length) { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false;
+    el.textContent = 'Merkmale: ' + traits.map((t) => t.label).join(' · ') + (ui.pheno ? '' : ' · Marker ausgeblendet');
+  }
+  function toggleHelp(name) {
+    const panel = $('help-' + name); if (!panel) return;
+    const btn = document.querySelector('.help-btn[data-help="' + name + '"]');
+    const show = panel.hidden;
+    panel.hidden = !show;
+    if (btn) btn.setAttribute('aria-expanded', String(show));
+  }
+  function resetHelpPanels() {
+    document.querySelectorAll('.drawer-help').forEach((p) => { p.hidden = true; });
+    document.querySelectorAll('.help-btn[data-help]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+  }
+  function loadGuideState() {
+    let st = { done: [], skipped: false };
+    try {
+      const raw = localStorage.getItem(GUIDE_KEY);
+      if (raw) {
+        const d = JSON.parse(raw);
+        if (d && Array.isArray(d.done)) st.done = d.done.filter((s) => GUIDE_STEPS.indexOf(s) >= 0);
+        if (d && d.skipped) st.skipped = true;
+      }
+    } catch (_) { /* optional */ }
+    return st;
+  }
+  let guideState = loadGuideState();
+  function saveGuideState() { try { localStorage.setItem(GUIDE_KEY, JSON.stringify(guideState)); } catch (_) { /* optional */ } }
+  function guideComplete() { return GUIDE_STEPS.every((s) => guideState.done.indexOf(s) >= 0); }
+  function renderGuide() {
+    const card = $('guideCard'); if (!card) return;
+    const items = card.querySelectorAll('.guide-item');
+    let n = 0;
+    for (const it of items) {
+      const step = it.dataset.guide, done = guideState.done.indexOf(step) >= 0;
+      if (done) n++;
+      it.classList.toggle('done', done);
+      const mark = it.querySelector('.mark'); if (mark) mark.textContent = done ? '✓' : '○';
+      const go = it.querySelector('.go'); if (go) go.textContent = done ? 'OK' : 'LOS';
+    }
+    if ($('guideCount')) $('guideCount').textContent = n + ' / ' + GUIDE_STEPS.length;
+    card.hidden = guideState.skipped || guideComplete();
+  }
+  function showGuide(reset) {
+    if (reset) { guideState = { done: [], skipped: false }; saveGuideState(); }
+    renderGuide();
+    if (!$('guideCard') || $('guideCard').hidden) return;
+  }
+  function skipGuide() {
+    guideState.skipped = true; saveGuideState(); renderGuide();
+  }
+  function completeGuide(step) {
+    if (!guideState || guideState.skipped || guideState.done.indexOf(step) >= 0) return;
+    if (GUIDE_STEPS.indexOf(step) < 0) return;
+    guideState.done.push(step); saveGuideState(); renderGuide();
+    if (guideComplete()) flashToolHint('Einstieg abgeschlossen – alle Schritte erledigt.');
+  }
+  function onGuideClick(e) {
+    const b = e.target && e.target.closest ? e.target.closest('.guide-item') : null;
+    if (!b || !sim) return;
+    const step = b.dataset.guide;
+    if (step === 'select') { setTool('select'); flashToolHint('Klicke auf eine Kreatur in der Welt.'); }
+    else if (step === 'feed') { setTool('feed'); flashToolHint('Klicke auf Wiese oder Wasser, um Futter zu geben.'); }
+    else if (step === 'species') { setTool('species'); flashToolHint('Wähle oben eine Art und klicke auf passendes Gelände.'); }
+    else if (step === 'stats') { openDrawer('stats'); }
+    else if (step === 'village') {
+      const arr = sim.places ? Array.from(sim.places.values()).filter((p) => p.kind === 'village') : [];
+      if (arr.length) { jumpToPlace(arr[0]); completeGuide('village'); }
+      else { closeDrawers(); openDrawer('orte'); flashToolHint('Noch kein Dorf entdeckt – erkunde die Karte, bis eines erscheint.'); }
+    }
+  }
+  function chronStamp(tick) {
+    const ti = timeInfo(tick || 0);
+    return 'T' + ti.day + ' ' + clockString(ti);
+  }
+  function populateTrendSpecies() {
+    const sel = $('trendSpecies'); if (!sel) return;
+    if (!sel.options.length) {
+      const groups = [
+        ['Landtiere', (S) => S.placeable && S.realm === 'land' && S.guild !== 'monster'],
+        ['Wassertiere', (S) => S.placeable && S.realm === 'water'],
+        ['Amphibien', (S) => S.placeable && S.realm === 'amphibious'],
+        ['Flugtiere', (S) => S.placeable && S.realm === 'air' && S.guild !== 'monster']
+      ];
+      for (const [label, test] of groups) {
+        const keys = TREND_KEYS.filter((k) => test(SPECIES[k]));
+        if (!keys.length) continue;
+        const og = document.createElement('optgroup'); og.label = label;
+        for (const k of keys) { const o = document.createElement('option'); o.value = k; o.textContent = SPECIES[k].name; og.appendChild(o); }
+        sel.appendChild(og);
+      }
+    }
+    if (TREND_KEYS.indexOf(ui.trendSpecies) < 0) ui.trendSpecies = TREND_KEYS[0] || 'hare';
+    sel.value = ui.trendSpecies;
+  }
+  function trendNormToRaw(gk, norm) {
+    const lim = GENE_LIMITS[gk]; return lim[0] + clamp(norm / 1000, 0, 1) * (lim[1] - lim[0]);
+  }
+  function trendCurrentStats(key) {
+    let n = 0; const sums = {};
+    for (const gk of GENE_KEYS) sums[gk] = 0;
+    for (const c of sim.creatures) {
+      if (!c.alive || c.type !== key) continue;
+      n++;
+      for (const gk of GENE_KEYS) sums[gk] += c.g[gk];
+    }
+    if (!n) return null;
+    const raw = {}; for (const gk of GENE_KEYS) raw[gk] = sums[gk] / n;
+    return { n, raw };
+  }
+  function renderTrends() {
+    if (!sim) return;
+    const key = ui.trendSpecies, S = SPECIES[key];
+    const head = $('trendHead'), summary = $('trendSummary'), rows = $('trendRows'), note = $('trendNote');
+    if (!head || !rows) return;
+    const list = sim.spTrend || [];
+    const cur = trendCurrentStats(key);
+    let first = null, last = null, samples = 0;
+    for (const row of list) { const sp = row && row.sp ? row.sp[key] : null; if (!sp) continue; samples++; if (!first) first = row; last = row; }
+    head.textContent = '';
+    const hb = document.createElement('b'); hb.textContent = S.name;
+    const b1 = document.createElement('span'); b1.className = 'trend-badge'; b1.textContent = cur ? (cur.n + ' Tiere') : 'nicht gesichtet';
+    const b2 = document.createElement('span'); b2.className = 'trend-badge'; b2.textContent = samples + (samples === 1 ? ' Sample' : ' Samples');
+    head.appendChild(hb); head.appendChild(b1); head.appendChild(b2);
+    rows.textContent = '';
+    let strongest = null;
+    for (const [gk, label, color, fmt] of TREND_GENE_LIST) {
+      const gi = GENE_KEYS.indexOf(gk), lim = GENE_LIMITS[gk];
+      const curRaw = cur ? cur.raw[gk] : (last ? trendNormToRaw(gk, last.sp[key][gi]) : null);
+      const firstNorm = first ? first.sp[key][gi] : null, lastNorm = last ? last.sp[key][gi] : null;
+      const curNorm = cur ? clamp((cur.raw[gk] - lim[0]) / (lim[1] - lim[0]), 0, 1) * 1000 : lastNorm;
+      const deltaRaw = (curRaw !== null && firstNorm !== null) ? curRaw - trendNormToRaw(gk, firstNorm) : null;
+      const row = document.createElement('div'); row.className = 'trend-row'; row.style.setProperty('--tc', color);
+      const nm = document.createElement('span'); nm.className = 'trend-name';
+      const dot = document.createElement('i'); dot.style.background = color; nm.appendChild(dot); nm.appendChild(document.createTextNode(label));
+      const bar = document.createElement('span'); bar.className = 'trend-bar';
+      const fill = document.createElement('i'); fill.style.width = clamp((curNorm || 0) / 10, 0, 100).toFixed(1) + '%'; bar.appendChild(fill);
+      const val = document.createElement('span'); val.className = 'trend-val';
+      const bv = document.createElement('b'); bv.textContent = curRaw === null ? '–' : fmt(curRaw); val.appendChild(bv);
+      const dv = document.createElement('span');
+      if (deltaRaw === null) { dv.className = 'flat'; dv.textContent = '–'; }
+      else {
+        const eps = (lim[1] - lim[0]) * 0.001;
+        const dir = deltaRaw > eps ? 'up' : (deltaRaw < -eps ? 'down' : 'flat');
+        dv.className = dir;
+        const shown = Math.abs(deltaRaw) < 0.005 ? '±0' : ((deltaRaw > 0 ? '+' : '−') + fmt(Math.abs(deltaRaw)));
+        dv.textContent = (dir === 'up' ? '▲ ' : dir === 'down' ? '▼ ' : '• ') + shown;
+        if (!strongest || Math.abs(deltaRaw) > strongest.abs) strongest = { abs: Math.abs(deltaRaw), label, dir, text: shown };
+      }
+      val.appendChild(dv); row.appendChild(nm); row.appendChild(bar); row.appendChild(val); rows.appendChild(row);
+    }
+    if (!samples && !cur) {
+      summary.textContent = 'Noch keine Daten für diese Art – sie wird ab dem nächsten Sample erfasst.';
+    } else if (!samples) {
+      summary.textContent = 'Erstes Sample entsteht nach 15 s – aktuell ' + cur.n + ' Tiere gesichtet.';
+    } else if (strongest) {
+      summary.textContent = 'Stärkste Verschiebung seit dem ersten Sample: ';
+      const sb = document.createElement('b'); sb.textContent = strongest.label + ' ' + strongest.text;
+      summary.appendChild(sb);
+      summary.appendChild(document.createTextNode(' · ' + samples + (samples === 1 ? ' Sample' : ' Samples')));
+    } else summary.textContent = 'Werte seit dem ersten Sample stabil.';
+    if (note) note.textContent = 'Samples alle 15 s (höchstens 10 min). Δ vergleicht den aktuellen Durchschnitt mit dem ältesten Sample dieser Art; die waagerechte Linie zeigt den aktuellen Wert im Wertebereich des Gens.';
+  }
+  function renderChronicle() {
+    if (!sim) return;
+    const ch = ensureChronicle(sim);
+    ui.chronicleKey = (sim.chronicleRev || 0) + '|' + (sim.trendRev || 0) + '|' + (sim.maxGen || 0) + '|' + (sim.spTrend ? sim.spTrend.length : 0);
+    const entries = ch.entries || [];
+    if ($('chronicleCount')) $('chronicleCount').textContent = entries.length + ' MEILENSTEINE';
+    if ($('chronSummary')) $('chronSummary').textContent = 'Rekordtempo ' + (Number(ch.records.speed) || 0).toFixed(2) + '×';
+    const ol = $('chronList');
+    if (ol) {
+      ol.textContent = '';
+      if (!entries.length) {
+        const li = document.createElement('li'); li.className = 'chron-empty'; li.textContent = 'Noch keine Meilensteine.'; ol.appendChild(li);
+      } else {
+        for (let i = entries.length - 1; i >= 0; i--) {
+          const ev = entries[i];
+          const li = document.createElement('li'); li.className = 'chron-entry ' + (CHRON_KIND_LABEL[ev.kind] ? ev.kind : 'info');
+          const tm = document.createElement('span'); tm.className = 'chron-time'; tm.textContent = chronStamp(ev.tick);
+          const dt = document.createElement('span'); dt.className = 'chron-dot';
+          const mg = document.createElement('span'); mg.className = 'chron-msg'; mg.textContent = ev.text;
+          li.appendChild(tm); li.appendChild(dt); li.appendChild(mg); ol.appendChild(li);
+        }
+      }
+    }
+    populateTrendSpecies();
+    renderTrends();
+  }
+
+  // ---------- Arten-Kodex ----------
+  const CODEX_GROUP_DEFS = [
+    ['Landtiere', (S) => !S.monster && !S.golem && S.realm === 'land'],
+    ['Wassertiere', (S) => !S.monster && !S.golem && S.realm === 'water'],
+    ['Amphibien', (S) => !S.monster && !S.golem && S.realm === 'amphibious'],
+    ['Flugtiere', (S) => !S.monster && !S.golem && S.realm === 'air'],
+    ['Nachtmonster', (S) => !!S.monster],
+    ['Golem', (S) => !!S.golem]
+  ];
+  function requestCodexSeen(types) {
+    if (!sim || !types || !types.length) return;
+    const seen = sim.codex && sim.codex.seen instanceof Map ? sim.codex.seen : null;
+    const fresh = [];
+    for (let i = 0; i < types.length; i++) {
+      const t = types[i];
+      if (!t || !SPECIES[t] || (seen && seen.has(t)) || ui.codexAsked.has(t)) continue;
+      ui.codexAsked.add(t); fresh.push(t);
+    }
+    if (!fresh.length) return;
+    if (ui.workerMode && WORKER.worker) workerCall({ type: 'see', types: fresh }).catch(() => { /* optional */ });
+    else markSpeciesSeen(sim, fresh);
+  }
+  function scanCodex(now) {
+    if (!sim || now - ui.lastCodexScan < 400) return;
+    ui.lastCodexScan = now;
+    const found = [];
+    if (ui.selected && SPECIES[ui.selected.type]) found.push(ui.selected.type);
+    if (cam.zoom >= 1.5 && sim.creatures) {
+      const cellPx = cam.scale * CELL_PX;
+      const left = -cam.x / cellPx - 0.5, right = (Math.max(0, cam.vw - (cam.insetR || 0)) - cam.x) / cellPx + 0.5;
+      const top = -cam.y / cellPx - 0.5, bottom = (cam.vh - cam.y) / cellPx + 0.5;
+      const cl = sim.creatures;
+      for (let i = 0; i < cl.length; i++) {
+        const c = cl[i]; if (!c.alive) continue;
+        if (c.x >= left && c.x <= right && c.y >= top && c.y <= bottom) found.push(c.type);
+      }
+      if (sim.golems) for (let i = 0; i < sim.golems.length; i++) {
+        const g = sim.golems[i]; if (!g.alive) continue;
+        if (g.x >= left && g.x <= right && g.y >= top && g.y <= bottom) found.push('golem');
+      }
+    }
+    if (found.length) requestCodexSeen(found);
+  }
+  function codexRoleLabel(S) {
+    if (S.golem) return 'Golem';
+    if (S.monster) return 'Nachtmonster';
+    return S.guild === 'carn' ? 'Raubtier' : 'Pflanzenfresser';
+  }
+  function codexHabitatLine(S) {
+    if (S.golem) return 'Bewacht Dörfer';
+    if (S.monster) return 'Erscheint nachts bei Dörfern';
+    const realm = { land: 'Land', water: 'Wasser', amphibious: 'Ufer', air: 'Luft' }[S.realm] || 'Land';
+    const biomes = (S.biomes || []).map((i) => BIOME_NAMES[i]).filter(Boolean);
+    return realm + (biomes.length ? ' · ' + biomes.join(', ') : '');
+  }
+  function codexDietLine(S) {
+    if (S.golem) return 'Beschützt Dorf und Bewohner';
+    if (S.monster) return 'Jagt alle Arten';
+    const names = (S.prey || []).map((k) => SPECIES[k] ? SPECIES[k].name : k).filter(Boolean);
+    if (S.diet === 'carn') return names.length ? 'Jagt: ' + names.join(', ') : 'Jagt andere Tiere';
+    if (S.diet === 'omni') return names.length ? 'Pflanzen, ' + names.join(', ') : 'Pflanzen und kleine Tiere';
+    return S.eatsPlants === false ? 'Weidet im Wasser' : 'Pflanzen';
+  }
+  function drawCodexSprite(cv, key, seen) {
+    const S = SPECIES[key]; if (!S) return;
+    const g = cv.getContext('2d'), w = cv.width, h = cv.height;
+    g.clearRect(0, 0, w, h); g.imageSmoothingEnabled = false;
+    const sp = S.sprite || [], rows = sp.length, cols = sp[0] ? sp[0].length : 0;
+    if (!rows || !cols) return;
+    const px = Math.max(1, Math.floor(34 / Math.max(cols, rows)));
+    const x0 = Math.round((w - cols * px) / 2), y0 = Math.round((h - rows * px) / 2);
+    const rgb = hueColors(key, S.baseHue);
+    for (let r = 0; r < rows; r++) for (let ci = 0; ci < cols; ci++) {
+      const ch = sp[r][ci]; if (ch === '.' || ch === ' ') continue;
+      g.fillStyle = seen ? spriteColor(ch, rgb, S) : '#2b4740';
+      g.fillRect(x0 + ci * px, y0 + r * px, px, px);
+    }
+  }
+  function renderCodex() {
+    if (!sim) return;
+    const seenMap = sim.codex && sim.codex.seen instanceof Map ? sim.codex.seen : new Map();
+    const total = SPECIES_KEYS.length;
+    let count = 0;
+    for (const k of SPECIES_KEYS) if (seenMap.has(k)) count++;
+    ui.codexKey = (sim.codexRev || 0) + '|' + (sim.maxGen || 0) + '|' + count;
+    const head = $('codexCount'); if (head) head.textContent = count + ' / ' + total + ' ENTDECKT';
+    const pTxt = $('codexProgressTxt'); if (pTxt) pTxt.textContent = count + ' / ' + total + ' Arten';
+    const bar = $('codexProgress');
+    if (bar) { bar.setAttribute('aria-valuenow', String(count)); bar.setAttribute('aria-valuemax', String(total)); }
+    const fill = $('codexProgressFill'); if (fill) fill.style.width = (total ? count / total * 100 : 0).toFixed(1) + '%';
+    const goalsUl = $('codexGoals');
+    let doneGoals = 0;
+    if (goalsUl) {
+      goalsUl.textContent = '';
+      for (const goal of CODEX_GOAL_DEFS) {
+        const done = !!goal.test(sim); if (done) doneGoals++;
+        const li = document.createElement('li'); li.className = 'codex-goal' + (done ? ' done' : '');
+        const mark = document.createElement('span'); mark.className = 'mark'; mark.textContent = done ? '✓' : '○'; mark.setAttribute('aria-hidden', 'true');
+        const body = document.createElement('span'); body.className = 'gbody';
+        const b = document.createElement('b'); b.textContent = goal.label;
+        const d = document.createElement('span'); d.textContent = goal.desc;
+        body.appendChild(b); body.appendChild(d); li.appendChild(mark); li.appendChild(body); goalsUl.appendChild(li);
+      }
+    }
+    const gt = $('codexGoalsTxt'); if (gt) gt.textContent = doneGoals + ' / ' + CODEX_GOAL_DEFS.length + ' Ziele';
+    const active = new Map();
+    for (const c of sim.creatures) if (c.alive) active.set(c.type, (active.get(c.type) || 0) + 1);
+    const aliveGolems = sim.golems ? sim.golems.filter((g) => g.alive).length : 0;
+    const host = $('codexGroups'); if (!host) return;
+    host.textContent = '';
+    for (const [groupLabel, test] of CODEX_GROUP_DEFS) {
+      const keys = SPECIES_KEYS.filter((k) => test(SPECIES[k]));
+      if (!keys.length) continue;
+      const sec = document.createElement('section'); sec.className = 'codex-group';
+      const title = document.createElement('h3'); title.className = 'codex-group-head'; title.textContent = groupLabel;
+      const num = document.createElement('span'); num.textContent = keys.length + ' Arten'; title.appendChild(num);
+      sec.appendChild(title);
+      const grid = document.createElement('div'); grid.className = 'codex-grid';
+      for (const k of keys) {
+        const S = SPECIES[k], seen = seenMap.has(k);
+        const card = document.createElement('article'); card.className = 'codex-card ' + (seen ? 'seen' : 'unseen');
+        const cv = document.createElement('canvas'); cv.className = 'codex-sprite'; cv.width = 40; cv.height = 40; cv.setAttribute('aria-hidden', 'true');
+        drawCodexSprite(cv, k, seen);
+        const body = document.createElement('div'); body.className = 'codex-body';
+        const nm = document.createElement('div'); nm.className = 'codex-name';
+        const nmTxt = document.createElement('span'); nmTxt.textContent = seen ? S.name : 'Unbekannte Art';
+        const role = document.createElement('span'); role.className = 'codex-role ' + (S.golem ? 'guardian' : S.guild); role.textContent = codexRoleLabel(S);
+        nm.appendChild(nmTxt); nm.appendChild(role); body.appendChild(nm);
+        const lines = document.createElement('div'); lines.className = 'codex-lines';
+        if (seen) {
+          const ft = Number(seenMap.get(k));
+          const cnt = S.golem ? aliveGolems : (active.get(k) || 0);
+          const l1 = document.createElement('div'); l1.textContent = 'Aktiv: ' + cnt + ' · ' + (ft >= 0 ? 'Zuerst gesehen: Tag ' + timeInfo(ft).day : 'Vor dem Update gesichtet');
+          const l2 = document.createElement('div'); l2.textContent = 'Lebensraum: ' + codexHabitatLine(S);
+          const l3 = document.createElement('div'); l3.textContent = 'Nahrung: ' + codexDietLine(S);
+          lines.appendChild(l1); lines.appendChild(l2); lines.appendChild(l3);
+        } else {
+          const l1 = document.createElement('div'); l1.textContent = 'Noch nicht entdeckt';
+          const l2 = document.createElement('div'); l2.textContent = 'Spur: ' + codexHabitatLine(S);
+          lines.appendChild(l1); lines.appendChild(l2);
+        }
+        body.appendChild(lines); card.appendChild(cv); card.appendChild(body); grid.appendChild(card);
+      }
+      sec.appendChild(grid); host.appendChild(sec);
+    }
   }
 
   // ---------- Entdeckte Orte ----------
@@ -5083,6 +6501,8 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       const kd = document.createElement('span'); kd.className = 'place-kind';
       kd.textContent = (STRUCT_LABEL[p.kind] || p.kind) + ' · ' + (BIOME_NAMES[p.biome] || '') + ' · ' + Math.round(p.x) + ',' + Math.round(p.y);
       mid.appendChild(nm); mid.appendChild(kd);
+      const fx = PLACE_FX[p.kind];
+      if (fx) { const fe = document.createElement('span'); fe.className = 'place-fx'; fe.textContent = fx.desc; mid.appendChild(fe); }
       const go = document.createElement('span'); go.className = 'place-go'; go.textContent = 'HIN →';
       b.appendChild(ico); b.appendChild(mid); b.appendChild(go); li.appendChild(b); ul.appendChild(li);
     }
@@ -5100,6 +6520,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     camClampPan(); camSyncZoomUI();
     ui.lastViewKey = '';
     closeDrawers();
+    if (p.kind === 'village') completeGuide('village');
   }
 
   // ---------- Ereignisprotokoll ----------
@@ -5322,8 +6743,41 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     const S = SPECIES[c.type] || SPECIES.hare, rgb = c._rgb || hueColors(c.type, c.g.hue);
     const sp = S.sprite, w = sp[0].length, h = sp.length;
     const x0 = Math.round(sx - w / 2), y0 = Math.round(sy - h / 2);
-    g.fillStyle = 'rgba(0,0,0,0.22)'; g.fillRect(x0 + 1, y0 + h, Math.max(2, w - 2), 1);
-    drawSpriteMatrix(g, S, rgb, sx, sy, 1, 1, c.facing >= 0 ? 1 : -1);
+    const face = c.facing >= 0 ? 1 : -1;
+    const traits = (ui.pheno && S.placeable) ? phenoTraits(c) : null;
+    const fast = traits && traits.some((t) => t.key === 'fast');
+    const big = traits && traits.some((t) => t.key === 'big');
+    const sharp = traits && traits.some((t) => t.key === 'sharp');
+    if (fast) {
+      // Schnelle Tiere: gestrichelte Schweifspur in Bewegungsrichtung.
+      for (let k = 1; k <= 3; k++) {
+        g.fillStyle = 'rgba(255,209,102,' + (0.34 / k).toFixed(2) + ')';
+        g.fillRect(x0 - face * (k * 2) - (face > 0 ? 1 : 0), y0 + k, 1, Math.max(1, h - k * 2));
+      }
+    }
+    g.fillStyle = big ? 'rgba(0,0,0,0.34)' : 'rgba(0,0,0,0.22)';
+    g.fillRect(big ? x0 - 1 : x0 + 1, y0 + h, big ? w + 2 : Math.max(2, w - 2), big ? 2 : 1);
+    if (big) {
+      // Kräftige Tiere: dunkle Silhouette einen Pixel um die Sprite.
+      g.fillStyle = 'rgba(4,9,8,0.72)';
+      for (let r = 0; r < h; r++) {
+        const row = sp[r];
+        for (let ci = 0; ci < w; ci++) {
+          const ch = row[ci]; if (ch === '.' || ch === ' ') continue;
+          const px = face > 0 ? x0 + ci : x0 + (w - 1 - ci);
+          const py = y0 + r;
+          g.fillRect(px - 1, py, 1, 1); g.fillRect(px + 1, py, 1, 1);
+          g.fillRect(px, py - 1, 1, 1); g.fillRect(px, py + 1, 1, 1);
+        }
+      }
+    }
+    drawSpriteMatrix(g, S, rgb, sx, sy, 1, 1, face);
+    if (sharp) {
+      // Scharfäugige Tiere: heller Leuchtpunkt nach vorn.
+      const gx = face > 0 ? x0 + w + 1 : x0 - 3, gy = y0 + Math.floor(h / 2) - 1;
+      g.fillStyle = 'rgba(255,243,168,0.32)'; g.fillRect(gx, gy, 3, 3);
+      g.fillStyle = '#fff3a8'; g.fillRect(gx + 1, gy + 1, 1, 1);
+    }
     if (c.hp !== undefined && c.maxHp && c.hp < c.maxHp - 0.01) {
       const pct = clamp(c.hp / c.maxHp, 0, 1);
       g.fillStyle = 'rgba(6,10,9,0.8)'; g.fillRect(x0, y0 - 2, w, 1);
@@ -6080,6 +7534,15 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
       if (ui.sampleRev !== sim.sampleRev) { ui.sampleRev = sim.sampleRev; drawCharts(); }
       if (ui.logRev !== sim.eventRev) renderLog();
       if (activeDrawer === 'orte' && ui.placesRev !== sim.placesRev) renderPlaces();
+      if (activeDrawer === 'arten') {
+        const ck = (sim.codexRev || 0) + '|' + (sim.maxGen || 0) + '|' + (sim.codex && sim.codex.seen ? sim.codex.seen.size : 0);
+        if (ui.codexKey !== ck) renderCodex();
+      }
+      if (activeDrawer === 'chronik') {
+        const chk = (sim.chronicleRev || 0) + '|' + (sim.trendRev || 0) + '|' + (sim.maxGen || 0) + '|' + (sim.spTrend ? sim.spTrend.length : 0);
+        if (ui.chronicleKey !== chk) renderChronicle();
+      }
+      scanCodex(now);
     }
     if (sim && now - ui.lastSave > 6000 && !document.hidden) {
       ui.lastSave = now;
@@ -6090,6 +7553,7 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
 
   // ---------- Start ----------
   syncSliderOutputs();
+  loadPhenoPref();
   camApplyBase(false);
   (async function boot() {
     let shared = null;
@@ -6105,6 +7569,8 @@ input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:3px
     }
     $('seedInput').value = initialSeed;
     await startRun(initialSeed, false, { loadSave: !linkSession, shared, link: linkSession });
+    showGuide(false);
+    if (activeDrawer === 'chronik') renderChronicle();
     if (shared && Array.isArray(shared.k) && sim) {
       const cx = Number(shared.k[0]), cy = Number(shared.k[1]), z = clamp(Number(shared.k[2]) || 1, ZOOM_MIN, ZOOM_MAX);
       if (isFinite(cx) && isFinite(cy)) {
