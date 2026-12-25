@@ -1,6 +1,6 @@
 # PIXEL LIFE — Anleitung
 
-PIXEL LIFE ist eine Offline-Ökosystem-Simulation im Spiel-Look. Du beobachtest, wie viele verschiedene Tierarten auf einer unendlichen, pixeligen Welt leben, fressen, jagen und sich fortpflanzen – von Hasen und Hirschen über Fische, Enten, Frösche und Schildkröten bis zu Bienen, Schmetterlingen, Vögeln, Fledermäusen, Wölfen und Bären. Dazu kommen nachtaktive Monster, die im Morgenlicht verschwinden, und Golems, die Dörfer beschützen. Dörfer, Wüstentempel, Ruinen, Hexenhütten, Iglus, Mineneingänge und Türme entstehen deterministisch aus dem Seed. Gene verändern sich über Generationen, und ein Stammbaum hält Eltern, Kinder und Mutationen fest. Eine Chronik hält Meilensteine und Gen-Trends pro Art fest, dynamische Ereignisse wie Dürre, Waldbrand oder Tierwanderung bringen Krisen ins Ökosystem, und eine Einstiegs-Checkliste mit kurzer Hilfe pro Seitenfach erklärt die Bedienung. Du kannst eingreifen: Futter geben, Tiere aussetzen, Fels, Wasser und Wiese malen, Meteore einschlagen lassen. Spielstände bleiben im Browser erhalten, alte Spielstände laden weiter, und du kannst Seeds oder ganze Welten als Link teilen.
+PIXEL LIFE ist eine Offline-Ökosystem-Simulation im Spiel-Look. Du beobachtest, wie viele verschiedene Tierarten auf einer unendlichen, pixeligen Welt leben, fressen, jagen und sich fortpflanzen – von Hasen und Hirschen über Fische, Enten, Frösche und Schildkröten bis zu Bienen, Schmetterlingen, Vögeln, Fledermäusen, Wölfen und Bären. Dazu kommen nachtaktive Monster, die im Morgenlicht verschwinden, und Golems, die Dörfer beschützen. Dörfer, Wüstentempel, Ruinen, Hexenhütten, Iglus, Mineneingänge und Türme entstehen deterministisch aus dem Seed. Gene verändern sich über Generationen, und ein Stammbaum hält Eltern, Kinder und Mutationen fest. Jede wilde Kreatur gehört einer benennbaren Gründerlinie an; eine Ahnentafel zeigt drei Generationen. Eine Chronik hält Meilensteine, Erfolge der Linien und Gen-Trends pro Art fest. Ein Arten-Monitor in der Statistik zeigt Bestand, Trend und Ursachen je wilder Art. Dynamische Ereignisse wie Dürre, Waldbrand oder Tierwanderung kündigen sich als Vorbote an, breiten sich aus und wirken nach. Ökologische Rollen wie Aasfresser, Bestäuber, Rudeljagd und Winterruhe beleben das Nahrungsnetz. Eine Einstiegs-Checkliste mit kurzer Hilfe pro Seitenfach erklärt die Bedienung. Du kannst eingreifen: Futter geben, Tiere aussetzen, Fels, Wasser und Wiese malen, Meteore einschlagen lassen. Spielstände bleiben im Browser erhalten, ein Weltarchiv („Meine Welten“) sichert und exportiert sie, alte Spielstände laden weiter, und du kannst Seeds oder ganze Welten als Link teilen.
 
 Die ganze Simulation läuft in einer einzigen Datei (`index.html`) im Browser. Kein Internet nötig, keine Bibliotheken, kein Server. Für den Home-Bildschirm auf Handy und Tablet kommen `manifest.webmanifest` und die Icon-Dateien dazu.
 
@@ -41,7 +41,8 @@ Die ganze Seite ist ein festes Spiel-Fenster ohne Seitenscrollen. Die Karte fül
 - Geländearten: **Wiese** (grün), **Wasser** (blau), **Fels** (grau).
 - **5 Biome** aus Temperatur- und Feuchtigkeitsrauschen: **Wiese**, **Wald**, **Wüste**, **Sumpf**, **Tundra**. Jedes Biom hat eigene Farbpaletten, Pflanzenwachstum und Tragfähigkeit.
 - **Wetter**: Klar, Regen, Sturm (mit Blitz), Dürre und Schnee wechseln deterministisch. Wetter beeinflusst Pflanzenwachstum und Sichtweite und wird auf der Karte und als Chip angezeigt.
-- **Dynamische Ereignisse**: Zusätzlich zum Wetter können Krisen ausbrechen (Tierwanderung, Krankheitswelle, Dürrekatastrophe, Waldbrand, Kälteeinbruch, Algenblüte, Invasionsart). Sie laufen deterministisch aus dem Seed, werden im Ereignisprotokoll und in der Chronik festgehalten und lassen sich in **Optionen** mit einem Schalter komplett abschalten. Details in Abschnitt 12.
+- **Dynamische Ereignisse**: Zusätzlich zum Wetter können Krisen ausbrechen (Tierwanderung, Krankheitswelle, Dürrekatastrophe, Waldbrand, Kälteeinbruch, Algenblüte, Invasionsart). Jede Krise kündigt sich 10 Sekunden (600 Ticks bei 1×) als **Vorbote** an, wirkt danach und hinterlässt Spuren. Sie laufen deterministisch aus dem Seed, werden im Ereignisprotokoll und in der Chronik festgehalten und lassen sich in **Optionen** mit einem Schalter sowie Reglern für Häufigkeit und Stärke steuern. Details in Abschnitt 12.
+- **Ökologie und Spuren**: Getötete Tiere hinterlassen **Kadaver** (bis 30 s, höchstens 120), die Aasfresser fressen. Bestäuber fördern das Pflanzenwachstum im Umkreis. Wölfe jagen im Rudel. Braunbär und Abendsegler halten im Winter **Winterruhe** und verbrauchen dann nur 15–18 % ihrer Energie. Ein Waldbrand hinterlässt **Brandnarben**, auf denen Pflanzen 90 s lang nur mit 25 % Wachstum nachwachsen.
 - **Tragfähigkeit pro Chunk**: Jeder Chunk begrenzt die Zahl der Pflanzenfresser und Raubtiere. Volle Chunks blockieren Geburten und neu ausgesetzte Tiere.
 - **Strukturen (Minecraft-artig)**: Deterministisch aus dem Seed und passend zum Biom entstehen Dörfer (4–5 Häuser, Felder, Kreuzwege, Brunnen, Bewohner und ein Golem), Wüstentempel, Ruinen, Hexenhütten, Iglus, Mineneingänge und Türme. Sie liegen überlappungsfrei auf einem 48er-Raster und werden auch über Chunk-Grenzen korrekt gestempelt; Spieler-Edits haben Vorrang. Entdeckte Orte erscheinen im Menü **Orte** und lassen sich per Klick anspringen. Dorfbewohner arbeiten tagsüber auf Feldern und am Brunnen und gehen nachts nach Hause.
 - **Ortsfunktionen**: Jeder entdeckte Ort wirkt automatisch in seiner Umgebung; die Wirkung steht im Menü **Orte** unter dem Eintrag. **Dorf**: Bewohner, Golem und Nachtwache. **Turm**: deckt beim Entdecken alle Orte im Umkreis von 144 Feldern (3 Rasterzellen) auf; ein so aufgedeckter Turm wirkt ebenfalls. **Ruine**: Pflanzen wachsen im Umkreis von 24 Feldern 35 % schneller. **Hexenhütte**: Geburten im Umkreis von 16 Feldern mutieren um 18 Prozentpunkte häufiger (maximal 100 %). **Iglu**: Landtiere im Umkreis von 18 Feldern verbrauchen im Winter und bei Schnee 45 % weniger Energie. **Wüstentempel**: Tiere im Umkreis von 18 Feldern pausieren nach der Brut 25 % kürzer; Jungtiere starten mit 46 % statt 36 % Energie. **Mine**: In der Nacht fliegen bis zu 2 Fledermäuse pro Mine im Umkreis von 20 Feldern (Prüfung alle 300 Ticks).
@@ -51,7 +52,7 @@ Die ganze Seite ist ein festes Spiel-Fenster ohne Seitenscrollen. Die Karte fül
 - **Tag/Nacht**: Ein Tag dauert 90 Sekunden bei 1×. Nacht senkt das Pflanzenwachstum und die Sichtweite.
 - **Jahreszeiten**: 4 Jahreszeiten (Frühling, Sommer, Herbst, Winter), je 2 Tage. Wachstumsfaktoren: Frühling 1.25, Sommer 1.08, Herbst 0.85, Winter 0.55.
 - Startzeit: Tag 1, 07:12.
-- **Spielstand**: Auto-Save alle 6 Sekunden und beim Schließen/Wechseln des Tabs. Gespeichert werden Chunks, Kreaturen, Gene, Abstammung, Wetter, Spieleränderungen und RNG-Zustand pro Seed (`pixellife.world.v1:<seed>`).
+- **Spielstand**: Auto-Save alle 6 Sekunden und beim Schließen/Wechseln des Tabs. Gespeichert werden Chunks, Kreaturen, Gene, Abstammung, Gründerlinien, Kadaver, Brandnarben, Arten-Monitor, Wetter, Krisen samt Vorbote, Spieleränderungen und RNG-Zustand pro Seed (`pixellife.world.v1:<seed>`). Das Weltarchiv **Meine Welten** hält zusätzlich bis zu drei Sicherungen je Seed und erlaubt Export/Import als JSON.
 
 ---
 
@@ -91,6 +92,7 @@ Alle Tiere laufen über eine feste Arten-Registry. Jede Art hat eigenes Pixel-Sp
 
 - **Pflanzenfresser**: fliehen vor Raubtieren und Monstern, fressen Pflanzen (Wassertiere und Amphibien weiden im Wasser, Flugtiere überall) und suchen dann einen Partner.
 - **Raubtiere**: jagen ihre Beute laut Registry (z. B. Fuchs Hasen und Mäuse, Hecht Karpfen und Rotfedern, Bussard Mäuse und Hasen), sobald sie hungrig sind; sonst Partner suchen oder Umherstreifen.
+- **Ökologische Rollen**: **Aasfresser** (Rotfuchs, Wildschwein, Braunbär, Waldkäfer) suchen bei Hunger Kadaver und fressen daraus Energie. **Bestäuber** (Wildbiene, Distelfalter) fördern alle 15 Schritte das Pflanzenwachstum auf Wiesen in ihrer Nähe. **Rudeljäger** (Grauwolf) schließen sich einem jagenden Rudelmitglied im Umkreis von 12 Feldern an und erhalten pro Rudelmitglied in der Nähe mehr Trefferchance und Schaden. **Winterruhe** (Braunbär, Abendsegler) lässt Tiere im Winter ruhen und nur 15 % bzw. 18 % der normalen Energie verbrauchen.
 - **Nachtmonster**: erscheinen nachts in der Nähe geladener Dörfer (höchstens 7), jagen Beute im Umkreis oder belagern Dorf und Golem. Bei Sonnenaufgang lösen sie sich auf.
 - **Steingolem**: patrouilliert um den Brunnen seines Dorfes, greift Monster im Umkreis an und regeneriert sich langsam; stirbt er, kehrt er nach einer Weile zurück.
 - **Wege und Gruppe**: Um Fels oder Wasser herum suchen Kreaturen lokal einen Weg (A*-Pfadsuche auf den geladenen Chunks). Tiere derselben Art streifen in lockeren Gruppen mit gemeinsamer Laufrichtung.
@@ -100,7 +102,8 @@ Alle Tiere laufen über eine feste Arten-Registry. Jede Art hat eigenes Pixel-Sp
 - Jede Kreatur hat Maximalenergie und Lebenspunkte (`hp`) gemäß ihren Artwerten und Genen. Pflanzenfresser fressen Pflanzen, Raubtiere, Monster und Amphibien-Räuber erbeuten andere Tiere (Energiegewinn abhängig von Größe und Energie der Beute).
 - Pro Schritt wird der Grundverbrauch (`upkeep`) abgezogen. Größere, schnellere und stoffwechselintensivere Tiere verbrauchen mehr.
 - Kampf: Raubtiere und Monster verursachen Schaden abhängig von Größe und Angriffswert; Beute kann zurückschlagen. Ein Treffer tötet nicht sofort – Tiere haben Lebenspunkte, die im Inspektor und als Balken sichtbar sind. Golems teilen 4–6 Schaden aus, Monster teilen 2 aus.
-- Bei Energie ≤ 0 verhungert eine Kreatur.
+- Bei Energie ≤ 0 verhungert eine Kreatur. Kranke Tiere verlieren zusätzlich Energie und stecken Artgenossen in der Nähe an; nach einer überstandenen Krankheitswelle sind Überlebende vorübergehend immun.
+- Beim Tod liegt die Kreatur als Kadaver auf der Karte (Ausnahme: Nachtmonster und Guardians). Kadaver verfallen nach 30 s; Aasfresser fressen sie.
 
 ### Alter, Fortpflanzung und Tod
 
@@ -127,8 +130,10 @@ Jede Kreatur hat 6 Gene. Sie werden bei der Fortpflanzung gemittelt und können 
 - Standardwerte (Tempo, Sichtweite, Größe, Stoffwechsel, Fruchtbarkeit, Farbe) sind je Art in der Arten-Registry hinterlegt; die Farbe bleibt rein optisch.
 - Jeder Vorteil kostet laufend Energie (Upkeep steigt mit Tempo, Sichtweite, Größe, Stoffwechsel, Fruchtbarkeit).
 - Mutationen verändern Werte bei der Weitergabe leicht (Mutationsrate einstellbar).
-- **Stammbaum**: Für jede Kreatur werden Geburt, Eltern, Kinder, Lebenszeit und Mutationen protokolliert. Im Inspektor siehst du die Linie (z. B. „Gen 1 · Eltern #51 × #31“), klickbare Eltern- und Kinder-Chips sowie die Mutationen des Tieres. Klickst du einen Chip an, springt die Auswahl zu diesem Vorfahren oder Nachkommen.
-- Die Abstammung wird mitgespeichert und beim Laden wiederhergestellt. Alte Spielstände ohne Stammbaum starten mit den lebenden Tieren als Gründern.
+- **Stammbaum**: Für jede Kreatur werden Geburt, Eltern, Kinder, Lebenszeit und Mutationen protokolliert. Im Inspektor siehst du die Abstammung (z. B. „Gen 1 · Eltern #51 × #31“), klickbare Eltern- und Kinder-Chips sowie die Mutationen des Tieres. Klickst du einen Chip an, springt die Auswahl zu diesem Vorfahren oder Nachkommen.
+- **Gründerlinien**: Jede wild geborene oder ausgesetzte Kreatur begründet eine Linie („Feldhase-Linie 1“); Nachkommen erben die Linie über den Stammbaum. Die Linie lässt sich im Kreatur-Fach unter **Linie** umbenennen (bis 28 Zeichen). Linien-Meilensteine (z. B. 15 oder 40 Tiere einer Linie, 8 oder 20 lebende Tiere) erscheinen einmalig in der Chronik; besondere Krisen-Überlebende werden dort ebenfalls vermerkt. In der Chronik zeigt **Erfolgreichste Linien** die stärksten Linien nach lebenden und gesamten Tieren.
+- **Ahnentafel**: Das Kreatur-Fach zeigt als SVG drei Generationen (Tier, Eltern, Großeltern) mit ID, Art, Generation und Status (lebt / † / pausiert / fort).
+- Die Abstammung wird mitgespeichert und beim Laden wiederhergestellt. Alte Spielstände ohne Stammbaum starten mit den lebenden Tieren als Gründern; fehlende Linien- und Abstammungsdaten werden beim Laden ergänzt (Backfill).
 - **Merkmale am Tier**: In der **Chronik** lässt sich die Hervorhebung einschalten. Tiere, die deutlich über dem Art-Standard liegen (mehr als 12 %), tragen dann sichtbare Marker auf der Karte: **Tempo** eine goldene Schweifspur, **Größe** eine kräftige Silhouette mit breiterem Schatten, **Sichtweite** einen hellen Leuchtpunkt nach vorn. Der Farbton kommt ohnehin aus dem Farb-Gen. Der Schalter ändert nur die Anzeige und wird im Browser gespeichert.
 
 ---
@@ -158,22 +163,26 @@ Alle Geländeänderungen werden als Spieler-Edits erfasst, gespeichert und in We
 | Element | Funktion |
 |---|---|
 | **Seed** (Textfeld) | Name des Zufalls-Startwerts. Gleicher Seed = gleicher Lauf. |
-| **Zufall** | Erzeugt einen zufälligen Seed und startet neu. |
-| **Neustart** | Startet die Welt mit dem eingegebenen Seed neu. |
+| **Zufall** | Erzeugt einen zufälligen Seed und startet neu; der aktuelle Stand wird vorher als Sicherung abgelegt. |
+| **Neustart** | Startet die Welt mit dem eingegebenen Seed neu; der aktuelle Stand wird vorher als Sicherung abgelegt. |
+| **Meine Welten** | Öffnet das Weltarchiv mit gespeicherten Welten, bis zu 3 Sicherungen je Seed (höchstens 12 insgesamt), Export und Import. |
 | **Pinselgröße** | 1–5 Felder, Standard 2. Gilt für Futter, Fels, Wasser und Wiese. |
 | **Mutationsrate** | 0 % – 50 %, Schritt 1 %, Standard 12 %. Wahrscheinlichkeit, dass ein Gen bei der Weitergabe mutiert. |
 | **Pflanzenwachstum** | 25 % – 250 % (Faktor 0.25 – 2.50), Schritt 5 %, Standard 100 %. Multipliziert das Grundwachstum der Pflanzen. |
 | **Speichern** | Schreibt den kompletten Spielstand sofort in den Browser. |
 | **Laden** | Lädt den gespeicherten Spielstand des Seeds aus dem Browser. |
 | **Seed-Link kopieren** | Kopiert einen Link mit `?seed=<seed>`, der eine frische Welt mit diesem Seed startet. |
-| **Welt-Link kopieren** | Kopiert einen kompakten Link mit `#w=…`, der Seed, Regler, Tick, Wetter, Kamera, Spieler-Edits, Kreaturen, Kodex, aktive Krise sowie Chronik und Gen-Trends enthält und die Welt beim Öffnen fortsetzt. |
+| **Welt-Link kopieren** | Kopiert einen kompakten Link mit `#w=…`, der Seed, Regler (inkl. Krisenhäufigkeit und -stärke), Tick, Wetter, Kamera, Spieler-Edits, Kreaturen, Kodex, aktive Krise samt Vorbote, Chronik, Gen-Trends, Linien, Kadaver, Brandnarben und Arten-Monitor enthält und die Welt beim Öffnen fortsetzt. |
 | **Dynamische Ereignisse** | Schalter für Krisen (Standard: an). Ausgeschaltet bleibt die Welt ruhig; eine laufende Krise endet sofort. |
+| **Krisenhäufigkeit** | 50 % – 200 %, Schritt 10 %, Standard 100 %. Skaliert den Abstand bis zur nächsten Krise (200 % = doppelt so häufig). |
+| **Krisenstärke** | 50 % – 150 %, Schritt 10 %, Standard 100 %. Skaliert Dauer, Schaden, Dürrewachstum, Kälte-/Algenfaktor, Flammengröße und Viehbestand der Krise. |
 | **Einstieg erneut zeigen** | Blendet die Einstiegs-Checkliste wieder ein und setzt ihre fünf Schritte zurück. |
 
 - Regler und Pinselgröße wirken sofort auf die laufende Simulation.
 - Der Spielstand wird automatisch alle 6 Sekunden und beim Verlassen/Wechsel des Tabs gespeichert; die letzte Speicherung beim Schließen wird auch im Worker-Modus zugestellt. Ein Statusfeld zeigt Speichern, Laden und Share-Ergebnisse an.
 - **Seed- und Welt-Links überschreiben keinen vorhandenen Spielstand**: Ist für den Seed bereits ein Spielstand gespeichert, bleibt er beim Öffnen eines Links erhalten und wird nicht automatisch überschrieben. Erst manuelles Speichern oder ein Neustart ersetzt ihn. Gibt es noch keinen Spielstand, speichert der Autosave die geöffnete Link-Welt nach 6 Sekunden. So bleiben bestehende Spielstände sicher, und alte Spielstände laden weiter.
-- **Enter** im Seed-Feld startet neu. Nach **Neustart** oder **Zufall** schließt sich das Seitenfach und die Karte ist wieder frei.
+- **Weltarchiv „Meine Welten“**: Jeder Seed hat einen Hauptstand (`pixellife.world.v1:<seed>`) und bis zu drei Sicherungen (global höchstens zwölf). Vor **Neustart**, **Zufall**, **Laden** und **Import** wird der aktuelle Stand automatisch gesichert. Jede Welt und jede Sicherung lässt sich als JSON exportieren; **Import** liest eine solche Datei wieder ein und lädt die Welt. Sichern, Laden und Exportieren gehen auch direkt im Archiv. Alte Spielstände und alte Welt-Links laden weiter; fehlende neue Felder werden mit Standardwerten ergänzt.
+- **Enter** im Seed-Feld startet neu (mit Sicherung). Nach **Neustart** oder **Zufall** schließt sich das Seitenfach und die Karte ist wieder frei.
 - Tempo und Pause werden bei einem Neustart zurückgesetzt (1×, läuft).
 - Pause und Tempo liegen immer oben rechts: **Pause/Weiter** und **1× / 5× / 20×**. Die Schrittweite bleibt fest (60 Schritte/Sekunde), nur die Darstellung beschleunigt sich.
 
@@ -188,12 +197,14 @@ Er zeigt:
 - **Name** und **ID** (#Nummer).
 - **Farbfeld** (entspricht dem Farb-Gen).
 - **Status-Badge**: Artname (z. B. „Feldhase“) oder „Pausiert“ / „Verstorben“.
-- **Zustand**: Flieht, Frisst, Jagt Beute, Sucht Partner, Ruht, Belagert Dorf (Nachtmonster), Streift umher (bzw. Pausiert (Chunk entladen) / Verstorben).
+- **Zustand**: Flieht, Frisst, Frisst Aas, Jagt Beute, Sucht Partner, Ruht, **Winterruhe** (Braunbär/Abendsegler im Winter), **Krank** (bei laufender Krankheitswelle), Belagert Dorf (Nachtmonster), Streift umher (bzw. Pausiert (Chunk entladen) / Verstorben).
 - **Energie**: aktuell / Maximum und Balken (rot < 25 %, gelb 25–55 %, grün ≥ 55 %).
 - **Generation**, **Alter** (mm:ss), **Nachkommen**.
 - **Beute** (Raubtiere und Nachtmonster): Anzahl getöteter Tiere.
 - **Merkmale**: Zeigt erkannte Marker (z. B. „Schnell“, „Groß“, „Scharfäugig“), sobald ein Gen deutlich über dem Art-Standard liegt.
-- **Abstammung**: Linie (Gründer oder Gen mit Eltern-IDs und Todestag), klickbare **Eltern**- und **Kinder**-Chips sowie die **Mutationen** dieses Tieres (Merkmal und Änderung, z. B. „Tempo +0.08“ oder „Farbe 94° → 102°“).
+- **Abstammung**: Stammbaumzeile (Gründer oder Gen mit Eltern-IDs und Todestag), klickbare **Eltern**- und **Kinder**-Chips sowie die **Mutationen** dieses Tieres (Merkmal und Änderung, z. B. „Tempo +0.08“ oder „Farbe 94° → 102°“).
+- **Linie**: Name der Gründerlinie mit Eingabefeld und **Umbenennen**-Button; die Benennung wirkt sofort und wird gespeichert/geteilt.
+- **Ahnentafel**: SVG-Diagramm mit drei Generationen (Tier, Eltern, Großeltern), verbunden durch Linien; fehlende Vorfahren erscheinen als „?“. Farben zeigen die Gattung, Text zeigt ID, Art, Generation und Status.
 - **6 Gene** mit Balken (normiert auf ihren Wertebereich) und Zahlenwert.
 - Hinweis: Jeder Vorteil kostet laufend Energie; Mutationen verändern Werte bei der Weitergabe.
 
@@ -208,15 +219,17 @@ Das Menü **Arten** in der rechten Leiste öffnet den Kodex mit allen **28 Arten
 - **Entdecken**: Wähle eine Kreatur mit **Auswahl** aus, setze eine Art mit dem Werkzeug **Tier** aus oder beobachte sie bei mindestens **150 % Zoom** im sichtbaren Kartenbereich. Golems werden per Auswahl oder Beobachtung entdeckt. Jede Art zählt einmal.
 - **Karten**: Unentdeckte Arten zeigen eine Silhouette, ihre Rolle und eine Lebensraum-Spur. Entdeckte Arten zeigen Pixel-Sprite, Name, aktive Anzahl in der geladenen Welt, Tag der ersten Sichtung, Lebensraum und Nahrung.
 - **Ziele (8)**: Erste Sichtung (1 Art), Forscherblick (5), Zehn Arten (10), Halbe Wildnis (15), Fast vollständig (20), Alle Arten (28), Generation 5 und Generation 10. Erreichte Ziele werden einmal im Ereignisprotokoll gemeldet.
+- **Nahrungsnetz & Rollen**: Oben im Kodex fasst eine Übersicht das Nahrungsnetz zusammen: Pflanzen → Pflanzenfresser, Jäger und ihre Beute, Aasfresser → Kadaver, Bestäuber → Pflanzenwachstum, Rudeljagd → gemeinsamer Angriff, Winterruhe → Energiesparen. Unentdeckte Arten sind blass dargestellt.
 - **Rückwärtskompatibel**: Der Kodex ist nur Metadatum und beeinflusst weder Simulation noch Zufall. Alte Spielstände und alte Welt-Links starten mit leerem Kodex; erreichte Generationsziele werden beim nächsten Prüfen nachgetragen. Spielstand und Welt-Link speichern den Kodex optional mit.
 
 ---
 
 ## 11. Chronik, Gen-Trends und Merkmale
 
-Das Menü **Chronik** in der rechten Leiste öffnet das siebte Seitenfach. Es hat drei Bereiche:
+Das Menü **Chronik** in der rechten Leiste öffnet das siebte Seitenfach. Es hat vier Bereiche:
 
-- **Meilensteine**: Bis zu 60 Einträge, neueste oben. Festgehalten werden der Chronik-Start, die erste Mutation (mit Merkmal und Änderung), neue Gen-Rekorde, die schnellste Läuferin bzw. der schnellste Läufer (sobald ein Tick-Ziel überschritten ist) sowie die Generationen 5, 10, 15 und 20. Wichtige Meilensteine erscheinen zusätzlich im Ereignisprotokoll unter **Leben**.
+- **Meilensteine**: Bis zu 60 Einträge, neueste oben. Festgehalten werden der Chronik-Start, die erste Mutation (mit Merkmal und Änderung), neue Gen-Rekorde, die schnellste Läuferin bzw. der schnellste Läufer (sobald ein Tick-Ziel überschritten ist), die Generationen 5, 10, 15 und 20 sowie **Linien-Meilensteine** und Überlebende besonderer Krisen. Wichtige Meilensteine erscheinen zusätzlich im Ereignisprotokoll unter **Leben**.
+- **Erfolgreichste Linien**: Die acht stärksten Gründerlinien nach lebenden und gesamten Tieren, mit Art, Gründer-ID und Gründungstag. Die Namen kommen aus dem Kreatur-Fach (Umbenennen).
 - **Gen-Trends pro Art**: Alle 15 Sekunden (900 Ticks) wird für jede gesichtete wilde Art der Durchschnitt von Tempo, Sichtweite, Größe, Stoffwechsel und Fruchtbarkeit als normierter Wert (0–1000) gespeichert; aufbewahrt werden die letzten 40 Samples (10 Minuten). Wähle oben eine Art. Jede Zeile zeigt den aktuellen Durchschnitt, einen Balken im Wertebereich des Gens und die Veränderung seit dem ältesten Sample (▲/▼). Die Zusammenfassung nennt die stärkste Verschiebung. Ist eine Art gerade nicht gesichtet, zeigt die Zeile den letzten Messwert.
 - **Merkmale am Tier**: Schalter **Hervorheben** für die Marker auf der Karte (Tempo: goldene Schweifspur, Größe: kräftige Silhouette und breiterer Schatten, Sichtweite: heller Leuchtpunkt nach vorn; Farbe kommt aus dem Farb-Gen). Die Einstellung wird im Browser gespeichert.
 
@@ -226,21 +239,22 @@ Chronik und Trends sind reines Metadatum und verbrauchen keine Zufallszahlen. Si
 
 ## 12. Dynamische Ereignisse
 
-Bei eingeschaltetem Schalter prüft die Simulation alle 60 Ticks, ob eine Krise beginnt. Welche Krise kommt, entscheidet `sim.rng` aus den aktuell geladenen Chunks und Beständen. Die erste Krise kommt nach 30–70 Sekunden (bei 1×), danach folgt die nächste einige Sekunden nach dem Ende der vorherigen. Der Krisen-Chip oben links auf der Karte zeigt Name und Restzeit; die Hilfe steht als Tooltip und im Ereignisprotokoll unter **Krise** (bernstein).
+Bei eingeschaltetem Schalter plant die Simulation Krisen deterministisch aus Seed, Tick und Bestand. Jede Krise läuft in drei Phasen: **Vorbote** (10 s Vorwarnung, `OMEN_TICKS = 600`), **Ausbreitung/Wirkung** und **Nachwirkung**. Der Krisen-Chip oben links zeigt in der Vorbotenphase `⏳ Vorbote: Name · Restzeit` (gestrichelter Rand), danach `⚠ Name · Restzeit`. Die Hilfe steht als Tooltip und im Ereignisprotokoll unter **Krise** (bernstein).
 
-| Krise | Wirkung | Dauer |
-|---|---|---|
-| **Tierwanderung** | Eine Herde einer vorhandenen Pflanzenfresser-Art zieht ins Gebiet (6–10 Tiere). | 15 s |
-| **Krankheitswelle** | Eine häufige Art wird krank: Tiere verlieren Energie und können sterben (höchstens 35 % des Bestands). Futter hält die Energie hoch. | 25–35 s |
-| **Dürrekatastrophe** | Pflanzen wachsen nur 45 % so schnell und trocknen alle 10 Ticks leicht aus. Regen, Wasser und Wiese helfen. | 35 s |
-| **Waldbrand** | Flammen fressen Pflanzen im Radius 3–8 Felder und töten Tiere in der Nähe (höchstens 10). Regen schwächt die Flammen, Wasser im Gebiet löscht sie. | 14 s |
-| **Kälteeinbruch** | Landtiere und Amphibien verbrauchen 55 % mehr Energie; Iglus schützen auch bei Kälteeinbruch. | 30–35 s |
-| **Algenblüte** | Wassertiere verbrauchen 35 % mehr Energie und können sterben (höchstens 30 % der Wassertiere). Mehr Wasser verdünnt die Blüte. | 30 s |
-| **Invasionsart** | Eine gebietsfremde Pflanzenfresser-Art breitet sich aus (7–10 Tiere). Räuber, Fels oder Meteorite begrenzen sie. | 25 s |
+| Krise | Vorbote | Wirkung | Nachwirkung |
+|---|---|---|---|
+| **Tierwanderung** | Herde zieht heran | Bei Beginn treffen 6–10 Pflanzenfresser einer vorhandenen Art ein. | Herde verteilt sich. |
+| **Krankheitswelle** | Erste Tiere wirken geschwächt | Bei Beginn werden 2–3 Tiere einer Art am Ort infiziert; Kranke verlieren Energie, stecken Artgenossen im Umkreis von 5 Feldern an und können sterben (höchstens 35 % des Bestands × Stärke). Futter hält die Energie hoch. | Überlebende sind 60 s (3600 Ticks) immun; höchstens 3 Linien mit mindestens 2 Überlebenden werden in der Chronik vermerkt. |
+| **Dürrekatastrophe** | Wiese trocknet aus (Tönung) | Pflanzen wachsen nur noch 45 % (× Stärke) so schnell und trocknen alle 10 Schritte aus; die Karte ist sichtbar orange getönt. Regen beendet die Dürre. | Pflanzen erholen sich. |
+| **Waldbrand** | Rauch steigt am Ort auf | Eine **Flammenfront** als Ring läuft nach außen (Radius 3 bis 8 × Stärke) und frisst Pflanzen; Tiere im Ring können sterben (höchstens 10). Regen schwächt die Flammen, Wasser im Gebiet löscht sie. | **Brandnarben** bleiben 90 s; dort wachsen Pflanzen nur mit 25 % Geschwindigkeit nach. |
+| **Kälteeinbruch** | Kalte Luft zieht auf | Landtiere und Amphibien verbrauchen 55 % × Stärke mehr Energie; Iglus schützen weiterhin. | Tiere erholen sich. |
+| **Algenblüte** | Wasser trübt sich | Wassertiere verbrauchen 35 % × Stärke mehr Energie und können sterben (höchstens 30 % × Stärke der Wassertiere). Mehr Wasser verdünnt die Blüte. | Algenblüte endet. |
+| **Invasionsart** | Fremde Art nähert sich | Bei Beginn treffen 7–10 Pflanzenfresser einer gebietsfremden Art ein. Räuber, Fels oder Meteorite begrenzen sie. | Je nach Restbestand zurückgedrängt oder etabliert. |
 
-- **Schalter**: In **Optionen** unter **Ereignisse** schaltest du **Dynamische Ereignisse** ein oder aus (Standard: an). Ausschalten beendet eine laufende Krise sofort und verhindert neue Krisen; der normale Simulationszufall läuft weiter. Einschalten plant die nächste Krise nach 20–40 Sekunden.
+- **Schalter und Regler**: In **Optionen** unter **Ereignisse** schaltest du **Dynamische Ereignisse** ein oder aus (Standard: an). **Krisenhäufigkeit** (50–200 %) skaliert die Abstände zwischen Krisen, **Krisenstärke** (50–150 %) skaliert Dauer, Schaden, Faktoren, Flammengröße und Viehbestand. Ausschalten beendet eine laufende Krise sofort (auch im Vorboten) und verhindert neue; Einschalten plant die nächste Krise nach 20–40 s (geteilt durch die Häufigkeit).
+- **Ungültige Vorhersagen**: Kann eine Krise nicht starten (z. B. keine passende Art oder kein Ort), wird sie im Vorboten abgesagt und neu geplant.
 - **Deterministisch**: Start, Typ, Ziel und Verlauf hängen nur von Seed, Tick und Bestand ab und nutzen ausschließlich `sim.rng`. Bei ausgeschaltetem Schalter verbrauchen Krisen keine Zufallszahlen.
-- **Rückwärtskompatibel**: Alte Spielstände und alte Welt-Links starten mit **Dynamische Ereignisse: an**, ohne laufende Krise und mit geplanter nächster Krise. Spielstand und Welt-Link speichern den Schalter, die laufende Krise und den nächsten Krisenzeitpunkt optional mit.
+- **Rückwärtskompatibel**: Alte Spielstände und alte Welt-Links starten mit **Dynamische Ereignisse: an**, ohne laufende Krise und mit geplanter nächster Krise. Eine dort gespeicherte laufende Krise ohne Vorboten-Feld gilt als bereits begonnen (`begun`-Standard 1). Fehlende Regler stehen auf 100 %. Spielstand und Welt-Link speichern Schalter, Häufigkeit, Stärke, laufende Krise (inkl. Vorbote), nächsten Krisenzeitpunkt sowie Kadaver, Brandnarben, Linien und Monitor optional mit.
 
 ---
 
@@ -255,7 +269,8 @@ In der oberen Leiste stehen vier Zähler mit Symbol und Farbe:
 
 Das Menü **Statistik** in der rechten Leiste öffnet das Seitenfach mit Details, Diagrammen und Karten-Overlays:
 
-- **Karten-Overlay**: **Aus**, **Bevölkerung** (Dichte und Pflanzenfresser-/Raubtieranteil pro Chunk), **Pflanzen** (durchschnittliche Pflanzendecke pro Chunk) oder **Merkmale** (Hotspot eines wählbaren Gens für Pflanzenfresser oder Raubtiere). Bei „Merkmale“ wählst du das Merkmal im Auswahlfeld; die Art kommt aus dem Umschalter im Gen-Diagramm. Das aktive Overlay steht als Chip auf der Karte.
+- **Karten-Overlay**: **Aus**, **Bevölkerung** (Dichte und Pflanzenfresser-/Raubtieranteil pro Chunk), **Pflanzen** (durchschnittliche Pflanzendecke pro Chunk), **Merkmale** (Hotspot eines wählbaren Gens für Pflanzenfresser oder Raubtiere) oder **Art** (Verbreitung einer wählbaren wilden Art pro Chunk). Bei „Merkmale“ wählst du das Merkmal im Auswahlfeld; die Art kommt aus dem Umschalter im Gen-Diagramm. Bei „Art“ wählst du die Art im zweiten Auswahlfeld. Das aktive Overlay steht als Chip auf der Karte und färbt Chunks auch in der vereinfachten LOD-Ansicht.
+- **Arten-Monitor**: Liste je wilder Art mit Status (**Ausgestorben**, **Gefährdet**, **Selten**, **Stabil**, **Unentdeckt**), Bestandstrend (▲/▼/± gegenüber dem letzten Monitor-Sample alle 900 Ticks) und Ursachenhinweis (z. B. Einzeltier, keine paarungsbereiten Tiere, Pflanzendecke niedrig, keine Beute, Energie niedrig, Gebiet/Gewässer voll, Vorbote/aktive Krise, Winterruhe). Jeder Eintrag hat die Buttons **Karte** (öffnet das Art-Overlay) und **Aussetzen** (wählt die Art für das Tier-Werkzeug). Mit **Alle Arten zeigen** erscheinen auch noch nie gesichtete Arten. Der Monitor speichert bis zu 40 kompakte Samples (10 Minuten) und meldet das Verschwinden einer Art (vorher ≥ 3, jetzt 0) im Ereignisprotokoll.
 - **Pflanzenfresser**: Ø Generation.
 - **Raubtiere**: Ø Generation.
 - **Nachtmonster / Golems**: aktive Nachtmonster und lebende Golems.
@@ -285,7 +300,7 @@ Das Menü **Ereignisse** öffnet die Liste der letzten 90 Ereignisse mit Zeitste
 - Wetter (blau): Wetterwechsel (Regen, Sturm, Dürre, Schnee, Klar).
 - Gefahr (rot): Aussterben einer Art, Meteorit.
 - Krise (bernstein): Beginn und Ende dynamischer Ereignisse (Tierwanderung, Krankheitswelle, Dürre, Waldbrand, Kälteeinbruch, Algenblüte, Invasionsart), inklusive Opfern und Ausgang.
-- Leben (grün): Höchststand, neue Generation, neue Kodex-Art, Kodex-Ziel erreicht, Fledermäuse verlassen eine Mine, Chronik-Meilensteine.
+- Leben (grün): Höchststand, neue Generation, neue Kodex-Art, Kodex-Ziel erreicht, Fledermäuse verlassen eine Mine, Chronik- und Linien-Meilensteine.
 - Werkzeug (violett): Tiere aussetzen, Futter verteilen, Fels/Wasser/Wiese setzen.
 
 ---
@@ -293,7 +308,7 @@ Das Menü **Ereignisse** öffnet die Liste der letzten 90 Ereignisse mit Zeitste
 ## 16. HUD auf der Karte
 
 - Links oben: **Tag X · Jahreszeit · HH:MM** (bei Nacht wird der Punkt blau). Darunter der Lauf-Status: **Tempo × · LÄUFT** bzw. **PAUSE · Tempo ×** (gelb).
-- Ebenfalls oben links: Chips für **Biom**, **Wetter**, bei aktiver Krise **⚠ Name · Restzeit** (bernstein), das aktive **Karten-Overlay** und – beim Werkzeug **Tier** – die Artenauswahl mit Farbsymbol, Gruppen und Namen.
+- Ebenfalls oben links: Chips für **Biom**, **Wetter**, bei Krise **⏳ Vorbote: Name · Restzeit** (gestrichelt, bernstein) bzw. **⚠ Name · Restzeit** (bernstein), das aktive **Karten-Overlay** und – beim Werkzeug **Tier** – die Artenauswahl mit Farbsymbol, Gruppen und Namen.
 - Über der Karte: Beschriftungen entdeckter Orte mit Namen und Symbol (Dorf, Tempel, Ruine, Hexenhütte, Iglus, Mine, Turm); nachts erscheinen Nachtmonster und Golems im Geschehen.
 - Rechts oben: Zoom-Leiste mit **−**, Prozentanzeige, **+** und **Einpassen**.
 - Oben mittig, nur beim Verfolgen: Chip **VERFOLGT Art #ID** mit **✕** zum Beenden. Er sitzt immer über dem sichtbaren Kartenbereich, nicht hinter einem offenen Seitenfach.
@@ -320,8 +335,8 @@ Das Menü **Ereignisse** öffnet die Liste der letzten 90 Ereignisse mit Zeitste
 
 - Gleicher Seed plus gleiche Eingaben (Werkzeuge, Regler) ergeben denselben Lauf.
 - Zufall basiert auf Mulberry32 aus einem Hash des Seed-Strings. Der komplette RNG-Zustand wird gespeichert und geladen.
-- Alle Zufallszahlen kommen aus `sim.rng`. Kein `Math.random`.
-- Chunk-Erzeugung, Biome, Artenpläne, Strukturen, Wildbestand, Golem- und Nachtmonster-Aktionen, Wetterwechsel, Pflanzenwachstum, Geburten und Mutationen sind deterministisch. Ortsfunktionen nutzen nur vorhandene Ortsdaten (Turm-Aufdeckung ohne Zufall). Der Arten-Kodex, die Chronik und die Gen-Trends sind reines Metadatum und verbrauchen keine Zufallszahlen. Dynamische Ereignisse nutzen ausschließlich `sim.rng`; ihr Zeitplan wird beim Start und Laden aus Seed und Tick abgeleitet, nicht aus `Math.random`. Die Simulation läuft in einem Web Worker mit fester 60-Hz-Taktung und Reihenfolge; fällt der Worker aus, läuft derselbe Kern im Hauptthread weiter.
+- Alle Zufallszahlen kommen aus `sim.rng`. Kein `Math.random` im Kern.
+- Chunk-Erzeugung, Biome, Artenpläne, Strukturen, Wildbestand, Golem- und Nachtmonster-Aktionen, Wetterwechsel, Pflanzenwachstum, Geburten und Mutationen sind deterministisch. Ortsfunktionen nutzen nur vorhandene Ortsdaten (Turm-Aufdeckung ohne Zufall). Der Arten-Kodex, die Chronik, die Gen-Trends und der Arten-Monitor sind reines Metadatum und verbrauchen keine Zufallszahlen. Gründerlinien, Kadaver, Brandnarben, Bestäubung und Aasfressen laufen deterministisch (nur vorhandene Daten, Abstände und `sim.rng` für Krisen/Wanderung). Dynamische Ereignisse nutzen ausschließlich `sim.rng`; ihr Zeitplan wird beim Start und Laden aus Seed und Tick abgeleitet, nicht aus `Math.random`. Die Simulation läuft in einem Web Worker mit fester 60-Hz-Taktung und Reihenfolge; fällt der Worker aus, läuft derselbe Kern im Hauptthread weiter.
 - Bildschirmgröße, Kamera und Framerate beeinflussen die Simulation nicht: Das Simulationsfenster ist fest (13×9 Chunks), gerendert wird nur der sichtbare Ausschnitt. Der Kartenausschnitt wird im Spielstand gespeichert, damit die geladenen Tiere erhalten bleiben.
 
 ---
@@ -350,7 +365,10 @@ Das Menü **Ereignisse** öffnet die Liste der letzten 90 Ereignisse mit Zeitste
 - Entdeckte Dörfer, Tempel, Ruinen, Hexenhütten, Iglus, Mineneingänge und Türme findest du im Menü **Orte** und springst per Klick hin. Jeder Ortstyp hat dort eine eigene Umgebungswirkung.
 - Für den Arten-Kodex reichen Auswahl, Aussetzen oder Beobachten ab 150 % Zoom. Türme decken beim Entdecken weitere Orte im Umkreis von drei Rasterzellen auf – ein Rundgang lohnt sich.
 - Ein Blick in die **Chronik** lohnt sich: Die Gen-Trends zeigen, welche Merkmale in einer Art gerade steigen oder fallen, und die Marker auf der Karte machen schnelle, große und scharfäugige Tiere sofort sichtbar.
-- Bei **Dürre** helfen Regen, Wasser und Wiese; bei **Waldbrand** löscht Wasser im Gebiet die Flammen; bei **Kälte** schützen Iglus; bei **Krankheit** und **Algenblüte** hilft Futter bzw. mehr Wasser. Wenn du deine Welt ruhig halten willst, schalte **Dynamische Ereignisse** in den Optionen aus.
+- Bei **Dürre** helfen Regen, Wasser und Wiese; bei **Waldbrand** löscht Wasser im Gebiet die Flammen; bei **Kälte** schützen Iglus; bei **Krankheit** und **Algenblüte** hilft Futter bzw. mehr Wasser. Wenn du deine Welt ruhig halten willst, schalte **Dynamische Ereignisse** in den Optionen aus oder senke Häufigkeit und Stärke.
+- Der **Arten-Monitor** in der Statistik ist die schnellste Diagnose: Gefährdete und ausgestorbene Arten stehen oben, mit Ursache und Bestandstrend. **Karte** zeigt das Verbreitungs-Overlay, **Aussetzen** wählt die Art direkt fürs Tier-Werkzeug.
+- **Meine Welten** (in den Optionen unter Spielstand) sichern, exportieren und importieren ganze Welten. Vor Neustart und Zufall wird automatisch eine Sicherung angelegt; so bleibt ein wertvoller Lauf erhalten.
+- Aasfresser finden Kadaver von selbst; Bestäuber lassen Wiesen rund um Bienen und Distelfalter schneller nachwachsen. Wölfe jagen im Rudel stärker – einzelne Wölfe sind deutlich schwächer.
 
 ---
 
